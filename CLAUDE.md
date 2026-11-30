@@ -106,6 +106,25 @@ streamlit run interfaz/ver_estructura.py   # modelo de AlphaFold coloreado
 
 Cuando lleguen sus documentos o scripts, van en `documentos/` (por ejemplo `documentos/bioinformatica/`) y se deben integrar al repositorio.
 
+### Carpeta `Proyecto_Bioinfo/` (agregada el 30 de noviembre; trabajo de las compañeras)
+
+Copiada tal cual; **todavía no está integrada** al resto del repositorio (tiene su propia estructura y nombres).
+
+| Ruta | Contenido |
+|---|---|
+| `Proyecto_Bioinfo/Bitácoras/` | `Inicio_de _Proyecto_7_Nov.docx` y `Informe_analisis_VUS_TCR_CD3.docx`: los dos documentos resumidos arriba. Son `.docx`: para leerlos usar `pandoc archivo.docx -t markdown` o python-docx |
+| `Proyecto_Bioinfo/Carpetas_Datos_Generados/Proyecto_Bioinfo/` | Proyecto de María José (Bioinformática): `data/reference/` (UniProt) y `data/clinvar/` |
+| `Proyecto_Bioinfo/Carpetas_Datos_Generados/proyecto_TCR_CD3/` | Análisis de VUS (ver abajo) |
+| `.../proyecto_TCR_CD3/scripts/` | `analizar_conservacion.py` (hay también un `.py.save`, copia de respaldo del editor), `anotar_regiones.py`, `analizar_cruce.py`, `analizar_cambios_aa.py`, `mapear_posicion_ITAM.py`, `analizar_motivo_ITAM.py` |
+| `.../proyecto_TCR_CD3/datos/` | Tablas intermedias de ClinVar en `.txt`, varias aparentemente duplicadas (`todas_variantes.txt` y `todas_variantes_CD3.txt`, `variantes_GRCh38.txt` y `variantes_GRCh38_CD3.txt`, del mismo tamaño) |
+| `.../proyecto_TCR_CD3/resultados/secuencias/` | FASTA humanos de los 4 genes (**incluye CD3G y CD247**, que faltan en `datos/referencias/`) y ortólogos de **ratón y rata** |
+| `.../proyecto_TCR_CD3/resultados/alineamientos/` | Alineamientos MAFFT humano/ratón/rata por gen |
+| `.../proyecto_TCR_CD3/resultados/` | Conservación de las VUS missense, anotación por regiones y las 50 VUS conservadas en ITAM con su mapeo en el motivo |
+
+Hay **dos copias más de ClinVar** (`.../datos_crudos/variant_summary.txt.gz.1` y `.../data/clinvar/variant_summary.txt.gz`, 437 MB cada una), ignoradas por git. Es la misma descarga que `datos/clinvar/`; sobran.
+
+Para la auditoría: revisar si los scripts corren, de qué archivos dependen (rutas), cómo definen "conservado", si usan las mismas regiones que `regiones.csv`, y qué parte se puede integrar a `analisis/` como paso reproducible. Las 3 especies son humano, ratón y rata: muy cercanas, por eso "conservado 3/3" es poco informativo; conviene agregar especies más lejanas (ave, anfibio, pez).
+
 ## Pendientes
 
 **Programación**
@@ -116,11 +135,11 @@ Cuando lleguen sus documentos o scripts, van en `documentos/` (por ejemplo `docu
 - [ ] Anotar variantes que no están en ClinVar (coordenada genómica → cambio de proteína; VEP de Ensembl o código propio con el transcrito).
 - [ ] Rango de genes en `reporte.py`: hoy se aproxima con las posiciones de ClinVar; reemplazar por el BED de Bioinformática.
 - [ ] Capa de riesgo: Random Forest de patogenicidad y/o modelo bayesiano.
-- [ ] Pasar el análisis de conservación (MAFFT) a un script y agregar una columna `conservacion`; regla de prioridad "ITAM + conservada".
+- [ ] Integrar los scripts de `Proyecto_Bioinfo/.../proyecto_TCR_CD3/scripts/` (conservación con MAFFT) a `analisis/` y agregar una columna `conservacion`; regla de prioridad "ITAM + conservada".
 - [ ] Borrar `datos/clinvar/clinvar_CD3E.tsv` (ya no se usa).
 
 **Datos**
-- [ ] FASTA de CD3G y CD247 en `datos/referencias/`.
+- [ ] FASTA de CD3G y CD247 en `datos/referencias/` (ya existen en `Proyecto_Bioinfo/.../proyecto_TCR_CD3/resultados/secuencias/`; verificar que sean la canónica de UniProt y copiarlos).
 - [ ] Confirmar transcritos MANE Select en NCBI.
 - [ ] `sitios_importantes.csv` (puentes disulfuro, glicosilaciones, fosfositios curados en UniProt).
 - [ ] Confirmar qué son los *Modified residue* de CD247 en UniProt.

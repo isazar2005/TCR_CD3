@@ -1,0 +1,939 @@
+CD247	1005445	Uncertain significance
+CD247	1025806	Uncertain significance
+CD247	1035756	Uncertain significance
+CD247	1038153	Uncertain significance
+CD247	1040612	Uncertain significance
+CD247	1055965	Conflicting classifications of pathogenicity
+CD247	1057409	Uncertain significance
+CD247	1064375	Uncertain significance
+CD247	1064382	Uncertain significance
+CD247	1093434	Likely benign
+CD247	1105601	Likely benign
+CD247	1111477	Likely benign
+CD247	1115496	Likely benign
+CD247	1121431	Likely benign
+CD247	1130102	Likely benign
+CD247	1166019	Benign/Likely benign
+CD247	1169301	Benign/Likely benign
+CD247	1170137	Benign
+CD247	1178674	Likely benign
+CD247	1179252	Benign
+CD247	1188114	Likely benign
+CD247	1192703	Benign
+CD247	1203968	Likely benign
+CD247	1213169	Likely benign
+CD247	1217835	Likely benign
+CD247	1223432	Likely benign
+CD247	1234236	Benign
+CD247	1237879	Benign
+CD247	1248909	Benign
+CD247	1258083	Benign
+CD247	1258636	Benign
+CD247	1259945	Benign
+CD247	1265565	Benign
+CD247	1266856	Benign
+CD247	12749	Pathogenic
+CD247	12750	Pathogenic
+CD247	12751	Pathogenic
+CD247	12752	Pathogenic
+CD247	1275568	Benign
+CD247	1276831	Benign
+CD247	1281371	Benign
+CD247	1281408	Benign
+CD247	1287203	Benign
+CD247	1291551	Benign
+CD247	1292233	Benign
+CD247	1364326	Uncertain significance
+CD247	1367517	Pathogenic
+CD247	1385849	Uncertain significance
+CD247	1394874	Uncertain significance
+CD247	1416361	Uncertain significance
+CD247	1428563	Uncertain significance
+CD247	1440885	Uncertain significance
+CD247	1447805	Uncertain significance
+CD247	1463121	Likely benign
+CD247	1468834	Uncertain significance
+CD247	1484636	Uncertain significance
+CD247	1516957	Uncertain significance
+CD247	1540888	Likely benign
+CD247	1545926	Likely benign
+CD247	1546664	Likely benign
+CD247	1550889	Likely benign
+CD247	1582179	Likely benign
+CD247	1584592	Likely benign
+CD247	1586717	Likely benign
+CD247	1589228	Likely benign
+CD247	1598416	Likely benign
+CD247	1600956	Benign/Likely benign
+CD247	1605344	Likely benign
+CD247	1606797	Likely benign
+CD247	1615348	Likely benign
+CD247	1616752	Likely benign
+CD247	1617310	Likely benign
+CD247	162005	Pathogenic
+CD247	1633467	Likely benign
+CD247	1704630	Uncertain significance
+CD247	1706749	Likely benign
+CD247	1707340	Likely benign
+CD247	190989	Conflicting classifications of pathogenicity
+CD247	1927347	Uncertain significance
+CD247	1935351	Uncertain significance
+CD247	1944212	Likely benign
+CD247	1947257	Likely benign
+CD247	1958146	Likely benign
+CD247	1964649	Uncertain significance
+CD247	1966588	Likely benign
+CD247	1966651	Uncertain significance
+CD247	1976780	Uncertain significance
+CD247	1990728	Likely benign
+CD247	2013577	Likely benign
+CD247	2061545	Uncertain significance
+CD247	2066425	Likely benign
+CD247	2070856	Uncertain significance
+CD247	2078653	Likely benign
+CD247	2082521	Likely benign
+CD247	2085064	Uncertain significance
+CD247	2094859	Uncertain significance
+CD247	2104434	Likely benign
+CD247	2105314	Likely benign
+CD247	2112523	Uncertain significance
+CD247	2115357	Uncertain significance
+CD247	2120320	Uncertain significance
+CD247	2153072	Likely benign
+CD247	2160781	Likely benign
+CD247	2162606	Likely benign
+CD247	2164051	Likely benign
+CD247	2164056	Likely benign
+CD247	2167681	Uncertain significance
+CD247	2196646	Uncertain significance
+CD247	2316414	Uncertain significance
+CD247	2427629	Pathogenic
+CD247	2427630	Uncertain significance
+CD247	2427631	Uncertain significance
+CD247	2485079	Uncertain significance
+CD247	2681708	Likely benign
+CD247	2696644	Likely benign
+CD247	2701235	Likely benign
+CD247	2730319	Likely benign
+CD247	2757304	Likely benign
+CD247	2783835	Uncertain significance
+CD247	279740	Uncertain significance
+CD247	2837523	Likely benign
+CD247	2840093	Likely benign
+CD247	2845215	Likely benign
+CD247	2884483	Likely benign
+CD247	2892432	Likely benign
+CD247	2902914	Likely benign
+CD247	2973985	Likely benign
+CD247	3001144	Likely benign
+CD247	3009080	Likely benign
+CD247	3010713	Likely benign
+CD247	3015133	Likely benign
+CD247	3017378	Likely benign
+CD247	3264783	Uncertain significance
+CD247	3336382	Uncertain significance
+CD247	3339434	Uncertain significance
+CD247	3487974	Uncertain significance
+CD247	3652525	Likely benign
+CD247	3657785	Likely benign
+CD247	3679413	Likely benign
+CD247	3690142	Likely benign
+CD247	3716617	Likely benign
+CD247	419227	Pathogenic/Likely pathogenic
+CD247	4222737	Uncertain significance
+CD247	4318807	-
+CD247	4318809	-
+CD247	4318812	-
+CD247	450604	Uncertain significance
+CD247	4650542	Uncertain significance
+CD247	466352	Benign/Likely benign
+CD247	466353	Benign
+CD247	466354	Benign/Likely benign
+CD247	466355	Likely benign
+CD247	466356	Benign
+CD247	466357	Likely benign
+CD247	466358	Uncertain significance
+CD247	4691975	Likely benign
+CD247	4703499	Likely benign
+CD247	4704537	Likely benign
+CD247	4708915	Likely benign
+CD247	4713588	Likely benign
+CD247	4721831	Likely benign
+CD247	4735344	Likely benign
+CD247	4736537	Likely benign
+CD247	4750883	Likely benign
+CD247	4763615	Likely benign
+CD247	4772734	Likely benign
+CD247	4781339	Likely benign
+CD247	4799389	Likely benign
+CD247	4805036	Likely benign
+CD247	4805925	Likely benign
+CD247	4820995	Likely benign
+CD247	4881701	Uncertain significance
+CD247	4920431	Uncertain significance
+CD247	4920438	Likely pathogenic
+CD247	4920455	Uncertain significance
+CD247	4920466	Uncertain significance
+CD247	4920469	Likely benign
+CD247	4920485	Uncertain significance
+CD247	534695	Pathogenic/Likely pathogenic
+CD247	534696	Likely benign
+CD247	534697	Likely benign
+CD247	534698	Likely benign
+CD247	534699	Likely benign
+CD247	575487	Uncertain significance
+CD247	575904	Uncertain significance
+CD247	581037	Uncertain significance
+CD247	626075	Uncertain significance
+CD247	643887	Uncertain significance
+CD247	644174	Uncertain significance
+CD247	665272	Likely benign
+CD247	703238	Likely benign
+CD247	704386	Likely benign
+CD247	705623	Benign/Likely benign
+CD247	723755	Benign/Likely benign
+CD247	757680	Likely benign
+CD247	762586	Likely benign
+CD247	799755	Likely benign
+CD247	835176	Uncertain significance
+CD247	845328	Likely benign
+CD247	863731	Uncertain significance
+CD247	935732	Likely benign
+CD247	935817	Uncertain significance
+CD247	937259	Uncertain significance
+CD247	937736	Uncertain significance
+CD247	939907	Uncertain significance
+CD247	944598	Uncertain significance
+CD247	946910	Uncertain significance
+CD247	947324	Uncertain significance
+CD247	947935	Uncertain significance
+CD247	948788	Uncertain significance
+CD247	951502	Uncertain significance
+CD247	952188	Uncertain significance
+CD247	953720	Uncertain significance
+CD247	992558	Uncertain significance
+CD3D	1016811	Uncertain significance
+CD3D	1017550	Uncertain significance
+CD3D	1020817	Uncertain significance
+CD3D	1022082	Uncertain significance
+CD3D	1037829	Likely benign
+CD3D	1042647	Uncertain significance
+CD3D	1043193	Uncertain significance
+CD3D	1043227	Uncertain significance
+CD3D	1056415	Uncertain significance
+CD3D	1075708	Pathogenic
+CD3D	1090761	Likely benign
+CD3D	1120579	Likely benign
+CD3D	1127956	Likely benign
+CD3D	1128088	Likely benign
+CD3D	1132213	Likely benign
+CD3D	1134284	Likely benign
+CD3D	1170068	Benign
+CD3D	1203803	Likely benign
+CD3D	1204731	Likely benign
+CD3D	1215407	Likely benign
+CD3D	1257778	Benign
+CD3D	1267430	Benign
+CD3D	12747	Pathogenic
+CD3D	12748	Pathogenic
+CD3D	1276534	Benign
+CD3D	1286140	Benign
+CD3D	1287661	Benign
+CD3D	1291549	Benign
+CD3D	1291558	Benign
+CD3D	1357662	Uncertain significance
+CD3D	136688	Benign
+CD3D	1367674	Uncertain significance
+CD3D	1368266	Uncertain significance
+CD3D	1370612	Likely benign
+CD3D	1375889	Uncertain significance
+CD3D	1391251	Uncertain significance
+CD3D	1395852	Uncertain significance
+CD3D	1402654	Uncertain significance
+CD3D	1403823	Uncertain significance
+CD3D	1415416	Uncertain significance
+CD3D	1421439	Conflicting classifications of pathogenicity
+CD3D	1430925	Uncertain significance
+CD3D	1468778	Likely pathogenic
+CD3D	1471490	Uncertain significance
+CD3D	1475297	Uncertain significance
+CD3D	1479199	Uncertain significance
+CD3D	1493596	Uncertain significance
+CD3D	1499666	Likely benign
+CD3D	1500528	Uncertain significance
+CD3D	1502045	Uncertain significance
+CD3D	1503308	Uncertain significance
+CD3D	1508408	Likely pathogenic
+CD3D	1519670	Uncertain significance
+CD3D	1520953	Uncertain significance
+CD3D	1534048	Likely benign
+CD3D	1555319	Likely benign
+CD3D	1565732	Likely benign
+CD3D	1567417	Likely benign
+CD3D	1586194	Likely benign
+CD3D	1589056	Likely benign
+CD3D	1614860	Likely benign
+CD3D	1626019	Likely benign
+CD3D	1634334	Likely benign
+CD3D	1635601	Likely benign
+CD3D	1662389	Likely benign
+CD3D	1713613	Uncertain significance
+CD3D	180674	Pathogenic/Likely pathogenic
+CD3D	1904316	Uncertain significance
+CD3D	1929050	Likely benign
+CD3D	1945367	Likely benign
+CD3D	2006756	Uncertain significance
+CD3D	2024186	Likely benign
+CD3D	2098680	Likely benign
+CD3D	2115956	Likely benign
+CD3D	2116511	Uncertain significance
+CD3D	2126383	Uncertain significance
+CD3D	2133603	Likely benign
+CD3D	2133775	Uncertain significance
+CD3D	2150111	Uncertain significance
+CD3D	2152873	Uncertain significance
+CD3D	2159334	Likely benign
+CD3D	2173729	Likely benign
+CD3D	2192122	Likely benign
+CD3D	2275702	Uncertain significance
+CD3D	2425706	Likely benign
+CD3D	2439818	Uncertain significance
+CD3D	2445767	Uncertain significance
+CD3D	2460273	Uncertain significance
+CD3D	252496	Uncertain significance
+CD3D	2605830	Likely benign
+CD3D	2691273	Pathogenic
+CD3D	2697867	Pathogenic
+CD3D	2701304	Likely benign
+CD3D	2704297	Likely benign
+CD3D	2716434	Likely benign
+CD3D	2717911	Likely benign
+CD3D	2733308	Likely benign
+CD3D	2736334	Likely benign
+CD3D	2739601	Pathogenic/Likely pathogenic
+CD3D	2740560	Likely benign
+CD3D	2741424	Likely benign
+CD3D	2743634	Likely benign
+CD3D	2745999	Likely benign
+CD3D	2746145	Likely benign
+CD3D	2753154	Likely benign
+CD3D	2754021	Pathogenic
+CD3D	2759883	Likely pathogenic
+CD3D	2765131	Likely benign
+CD3D	2766936	Pathogenic
+CD3D	2767048	Likely benign
+CD3D	2769563	Likely benign
+CD3D	2771923	Likely benign
+CD3D	2772015	Likely benign
+CD3D	2772341	Pathogenic
+CD3D	2777074	Likely benign
+CD3D	2778650	Likely benign
+CD3D	2792778	Likely benign
+CD3D	2802159	Likely benign
+CD3D	2804258	Likely benign
+CD3D	2810710	Likely pathogenic
+CD3D	2811315	Likely benign
+CD3D	2815726	Likely benign
+CD3D	2821002	Likely benign
+CD3D	2822544	Likely benign
+CD3D	2822781	Likely benign
+CD3D	2824653	Likely benign
+CD3D	2829609	Likely benign
+CD3D	2831423	Likely benign
+CD3D	2836217	Likely benign
+CD3D	2838513	Likely benign
+CD3D	2839166	Likely benign
+CD3D	2843821	Likely benign
+CD3D	2845934	Likely benign
+CD3D	2859520	Likely benign
+CD3D	2860774	Likely benign
+CD3D	2865305	Likely benign
+CD3D	2869561	Pathogenic
+CD3D	2871336	Likely benign
+CD3D	2881716	Likely benign
+CD3D	2893415	Likely benign
+CD3D	2903627	Likely benign
+CD3D	2909574	Likely benign
+CD3D	2909914	Likely benign
+CD3D	2912701	Likely benign
+CD3D	2960196	Likely benign
+CD3D	2960765	Likely benign
+CD3D	2962597	Likely benign
+CD3D	2966146	Likely benign
+CD3D	2967760	Likely benign
+CD3D	2971957	Uncertain significance
+CD3D	2982303	Likely benign
+CD3D	3000531	Likely benign
+CD3D	3003540	Likely benign
+CD3D	302669	Benign
+CD3D	302670	Conflicting classifications of pathogenicity
+CD3D	302671	Uncertain significance
+CD3D	302672	Uncertain significance
+CD3D	302674	Uncertain significance
+CD3D	302675	Uncertain significance
+CD3D	302676	Uncertain significance
+CD3D	302677	Uncertain significance
+CD3D	3068902	Uncertain significance
+CD3D	3140578	Likely benign
+CD3D	3140579	Uncertain significance
+CD3D	3140582	Uncertain significance
+CD3D	3140583	Uncertain significance
+CD3D	35805	Conflicting classifications of pathogenicity
+CD3D	3599120	Likely pathogenic
+CD3D	3613340	Benign
+CD3D	3633445	Likely benign
+CD3D	3640767	Likely benign
+CD3D	3642774	Likely benign
+CD3D	3654958	Likely benign
+CD3D	3674913	Likely benign
+CD3D	3699321	Likely benign
+CD3D	3708488	Uncertain significance
+CD3D	3829565	Uncertain significance
+CD3D	389289	Likely benign
+CD3D	3998251	Uncertain significance
+CD3D	420806	Uncertain significance
+CD3D	4222904	Uncertain significance
+CD3D	4368084	-
+CD3D	4368085	-
+CD3D	4368086	-
+CD3D	4368087	-
+CD3D	4368088	-
+CD3D	4368089	-
+CD3D	4607946	Uncertain significance
+CD3D	4607955	Uncertain significance
+CD3D	4695852	Uncertain significance
+CD3D	4696463	Likely benign
+CD3D	4697729	Likely benign
+CD3D	4723307	Likely benign
+CD3D	4729451	Likely benign
+CD3D	474829	Uncertain significance
+CD3D	4853026	Pathogenic
+CD3D	4914213	Uncertain significance
+CD3D	506971	Benign/Likely benign
+CD3D	518236	Benign
+CD3D	541671	Likely benign
+CD3D	541672	Uncertain significance
+CD3D	541673	Uncertain significance
+CD3D	541674	Uncertain significance
+CD3D	541675	Likely benign
+CD3D	636432	Uncertain significance
+CD3D	639952	Uncertain significance
+CD3D	643120	Pathogenic
+CD3D	645619	Uncertain significance
+CD3D	653087	Uncertain significance
+CD3D	656796	Uncertain significance
+CD3D	658379	Uncertain significance
+CD3D	722807	Likely benign
+CD3D	742068	Likely benign
+CD3D	755525	Likely benign
+CD3D	761076	Likely benign
+CD3D	763721	Likely benign
+CD3D	764400	Likely benign
+CD3D	840028	Uncertain significance
+CD3D	842296	Uncertain significance
+CD3D	844932	Uncertain significance
+CD3D	845145	Uncertain significance
+CD3D	846720	Uncertain significance
+CD3D	848861	Uncertain significance
+CD3D	849523	Uncertain significance
+CD3D	877885	Uncertain significance
+CD3D	877886	Uncertain significance
+CD3D	879824	Conflicting classifications of pathogenicity
+CD3D	940758	Conflicting classifications of pathogenicity
+CD3D	952605	Uncertain significance
+CD3D	962292	Uncertain significance
+CD3D	970636	Uncertain significance
+CD3E	1023154	Uncertain significance
+CD3E	1032457	Uncertain significance
+CD3E	1037281	Uncertain significance
+CD3E	1041496	Uncertain significance
+CD3E	1051198	Uncertain significance
+CD3E	1056205	Uncertain significance
+CD3E	1085774	Likely benign
+CD3E	1095783	Likely benign
+CD3E	1120334	Likely benign
+CD3E	1128884	Likely benign
+CD3E	1144224	Likely benign
+CD3E	1145633	Likely benign
+CD3E	1178693	Benign
+CD3E	1228519	Benign
+CD3E	1235448	Benign
+CD3E	1241178	Benign
+CD3E	1241608	Benign
+CD3E	1257079	Benign
+CD3E	1264033	Benign
+CD3E	1264272	Benign
+CD3E	12744	Likely pathogenic
+CD3E	12745	Pathogenic
+CD3E	12746	Pathogenic
+CD3E	1290102	Benign
+CD3E	1291548	Benign
+CD3E	1291552	Benign
+CD3E	1291553	Benign
+CD3E	1294692	Benign
+CD3E	1300877	Likely benign
+CD3E	1321578	Likely benign
+CD3E	1321599	Likely benign
+CD3E	1343501	Uncertain significance
+CD3E	1345430	Uncertain significance
+CD3E	1347171	Likely benign
+CD3E	1362616	Uncertain significance
+CD3E	136689	Benign
+CD3E	136690	Benign
+CD3E	1375041	Uncertain significance
+CD3E	1378748	Uncertain significance
+CD3E	1388033	Uncertain significance
+CD3E	1389596	Uncertain significance
+CD3E	1396554	Likely benign
+CD3E	1408843	Uncertain significance
+CD3E	1414672	Conflicting classifications of pathogenicity
+CD3E	1420019	Uncertain significance
+CD3E	1421470	Uncertain significance
+CD3E	1428378	Uncertain significance
+CD3E	1450776	Uncertain significance
+CD3E	1465746	Uncertain significance
+CD3E	1475194	Conflicting classifications of pathogenicity
+CD3E	1487121	Uncertain significance
+CD3E	1498546	Uncertain significance
+CD3E	1499134	Uncertain significance
+CD3E	1499195	Uncertain significance
+CD3E	1517459	Uncertain significance
+CD3E	1528356	Likely benign
+CD3E	1540333	Likely benign
+CD3E	1544848	Likely benign
+CD3E	1556622	Likely benign
+CD3E	1557542	Likely benign
+CD3E	1560854	Likely benign
+CD3E	1561836	Likely benign
+CD3E	1562665	Likely benign
+CD3E	1570470	Likely benign
+CD3E	1584625	Likely benign
+CD3E	1599656	Benign/Likely benign
+CD3E	1603037	Likely benign
+CD3E	1623065	Benign
+CD3E	1625193	Likely benign
+CD3E	1636628	Likely benign
+CD3E	1641973	Likely benign
+CD3E	1650023	Likely benign
+CD3E	1655990	Likely benign
+CD3E	1707210	Likely benign
+CD3E	1898925	Uncertain significance
+CD3E	1900278	Likely benign
+CD3E	1926981	Likely benign
+CD3E	1946914	Uncertain significance
+CD3E	1978349	Likely benign
+CD3E	1994075	Uncertain significance
+CD3E	2003558	Uncertain significance
+CD3E	2017358	Likely benign
+CD3E	2035419	Likely benign
+CD3E	2036511	Likely benign
+CD3E	2052117	Likely benign
+CD3E	2075515	Likely benign
+CD3E	2103577	Likely benign
+CD3E	2110085	Uncertain significance
+CD3E	2119063	Likely benign
+CD3E	2126530	Likely benign
+CD3E	2132936	Likely benign
+CD3E	2141765	Likely benign
+CD3E	2171796	Likely benign
+CD3E	2178334	Likely benign
+CD3E	2179376	Likely benign
+CD3E	2194142	Uncertain significance
+CD3E	2196664	Uncertain significance
+CD3E	2233779	Uncertain significance
+CD3E	2236975	Uncertain significance
+CD3E	2421112	Likely benign
+CD3E	2423383	Pathogenic
+CD3E	2445836	Pathogenic/Likely pathogenic
+CD3E	2585418	Uncertain significance
+CD3E	2694429	Likely benign
+CD3E	2695048	Pathogenic/Likely pathogenic
+CD3E	2700001	Likely pathogenic
+CD3E	2704450	Likely benign
+CD3E	2704456	Pathogenic
+CD3E	2707619	Likely benign
+CD3E	2708519	Likely benign
+CD3E	2708832	Likely pathogenic
+CD3E	2725198	Likely benign
+CD3E	2730318	Likely benign
+CD3E	2732572	Likely benign
+CD3E	2735762	Pathogenic
+CD3E	2735763	Pathogenic
+CD3E	2738174	Likely benign
+CD3E	2740600	Likely benign
+CD3E	2741018	Likely benign
+CD3E	2742449	Likely benign
+CD3E	2746183	Likely benign
+CD3E	2746790	Likely benign
+CD3E	2751785	Benign
+CD3E	2752961	Likely benign
+CD3E	2753427	Likely benign
+CD3E	2756645	Likely benign
+CD3E	2758738	Likely benign
+CD3E	2761719	Likely benign
+CD3E	2764809	Likely benign
+CD3E	2767567	Benign
+CD3E	2772253	Likely benign
+CD3E	2772675	Likely benign
+CD3E	2779915	Likely benign
+CD3E	2786487	Pathogenic
+CD3E	2787892	Likely benign
+CD3E	2788273	Likely benign
+CD3E	2791634	Benign
+CD3E	2792883	Likely benign
+CD3E	2795747	Uncertain significance
+CD3E	2804949	Likely benign
+CD3E	2806266	Likely benign
+CD3E	2813201	Likely benign
+CD3E	2814303	Likely benign
+CD3E	2817581	Likely benign
+CD3E	2819194	Likely benign
+CD3E	2822144	Likely benign
+CD3E	2825452	Likely benign
+CD3E	2826886	Likely benign
+CD3E	2827117	Likely benign
+CD3E	2827500	Likely benign
+CD3E	2840462	Likely benign
+CD3E	2845278	Likely benign
+CD3E	2848574	Likely benign
+CD3E	2849705	Likely benign
+CD3E	2856311	Likely benign
+CD3E	2861545	Likely benign
+CD3E	2862295	Likely benign
+CD3E	2864291	Pathogenic
+CD3E	2870121	Likely benign
+CD3E	2872888	Likely benign
+CD3E	2874211	Likely benign
+CD3E	2875694	Likely benign
+CD3E	2877731	Likely benign
+CD3E	2899332	Likely benign
+CD3E	2901635	Likely benign
+CD3E	2902865	Likely benign
+CD3E	2905509	Likely benign
+CD3E	2908914	Likely benign
+CD3E	2909719	Likely benign
+CD3E	2914630	Likely benign
+CD3E	2917480	Likely benign
+CD3E	2962946	Benign
+CD3E	2963757	Likely benign
+CD3E	2967725	Likely benign
+CD3E	2973170	Likely benign
+CD3E	2974433	Likely benign
+CD3E	2976594	Likely benign
+CD3E	2978439	Likely benign
+CD3E	2979335	Likely benign
+CD3E	2980179	Likely benign
+CD3E	2983402	Likely benign
+CD3E	2991683	Likely benign
+CD3E	2995886	Likely benign
+CD3E	2999914	Likely benign
+CD3E	3001819	Likely benign
+CD3E	3002893	Likely benign
+CD3E	3004598	Likely benign
+CD3E	3006536	Likely benign
+CD3E	3009131	Likely benign
+CD3E	3009432	Likely benign
+CD3E	3011383	Likely benign
+CD3E	302656	Uncertain significance
+CD3E	302657	Benign
+CD3E	302658	Uncertain significance
+CD3E	302659	Benign
+CD3E	302660	Uncertain significance
+CD3E	302661	Benign/Likely benign
+CD3E	302662	Conflicting classifications of pathogenicity
+CD3E	302663	Uncertain significance
+CD3E	302664	Uncertain significance
+CD3E	302665	Benign
+CD3E	302666	Benign
+CD3E	302667	Uncertain significance
+CD3E	302668	Uncertain significance
+CD3E	3064927	Uncertain significance
+CD3E	3244672	Pathogenic
+CD3E	3244674	Uncertain significance
+CD3E	3251734	Uncertain significance
+CD3E	3340358	Pathogenic
+CD3E	3355378	Uncertain significance
+CD3E	3375017	Uncertain significance
+CD3E	3488086	Uncertain significance
+CD3E	3488087	Uncertain significance
+CD3E	35806	Benign/Likely benign
+CD3E	35807	Benign/Likely benign
+CD3E	35808	Uncertain significance
+CD3E	35809	Uncertain significance
+CD3E	35810	Uncertain significance
+CD3E	3610943	Likely benign
+CD3E	3635757	Likely pathogenic
+CD3E	3637438	Likely benign
+CD3E	3639429	Likely benign
+CD3E	3643234	Likely benign
+CD3E	3647560	Pathogenic
+CD3E	3656958	Likely benign
+CD3E	3661687	Likely benign
+CD3E	3674909	Likely benign
+CD3E	3675955	Likely benign
+CD3E	3683078	Likely benign
+CD3E	3687898	Likely benign
+CD3E	3691055	Likely benign
+CD3E	3696225	Likely benign
+CD3E	3704733	Likely benign
+CD3E	3717696	Uncertain significance
+CD3E	3722195	Likely benign
+CD3E	3727918	Likely benign
+CD3E	3829566	Uncertain significance
+CD3E	3998252	Uncertain significance
+CD3E	4222905	Uncertain significance
+CD3E	4222908	Uncertain significance
+CD3E	426577	Conflicting classifications of pathogenicity
+CD3E	4368076	-
+CD3E	4368077	-
+CD3E	4368078	-
+CD3E	4368079	-
+CD3E	4368080	-
+CD3E	4368081	-
+CD3E	4368083	-
+CD3E	4689608	Uncertain significance
+CD3E	4691417	Likely benign
+CD3E	4721598	Pathogenic
+CD3E	4730190	Likely benign
+CD3E	4730755	Uncertain significance
+CD3E	4739608	Likely benign
+CD3E	474802	Benign
+CD3E	4781182	Likely benign
+CD3E	4838961	Uncertain significance
+CD3E	4847052	Conflicting classifications of pathogenicity
+CD3E	4848022	Likely benign
+CD3E	4853024	Pathogenic
+CD3E	4914206	Uncertain significance
+CD3E	4914208	Uncertain significance
+CD3E	4914209	Likely benign
+CD3E	4914210	Likely benign
+CD3E	4914212	Uncertain significance
+CD3E	496074	Conflicting classifications of pathogenicity
+CD3E	541657	Conflicting classifications of pathogenicity
+CD3E	541658	Conflicting classifications of pathogenicity
+CD3E	569657	Likely benign
+CD3E	570046	Likely pathogenic
+CD3E	632739	Uncertain significance
+CD3E	645439	Uncertain significance
+CD3E	646469	Uncertain significance
+CD3E	646902	Uncertain significance
+CD3E	652168	Uncertain significance
+CD3E	735308	Likely benign
+CD3E	739300	Likely benign
+CD3E	744708	Conflicting classifications of pathogenicity
+CD3E	755526	Likely benign
+CD3E	757751	Likely benign
+CD3E	763727	Likely benign
+CD3E	766150	Likely benign
+CD3E	792968	Likely benign
+CD3E	835442	Likely pathogenic
+CD3E	838943	Uncertain significance
+CD3E	841090	Uncertain significance
+CD3E	847887	Pathogenic
+CD3E	847888	Pathogenic
+CD3E	855359	Uncertain significance
+CD3E	856082	Uncertain significance
+CD3E	860753	Uncertain significance
+CD3E	862305	Uncertain significance
+CD3E	877840	Uncertain significance
+CD3E	877841	Benign/Likely benign
+CD3E	877842	Conflicting classifications of pathogenicity
+CD3E	877998	Conflicting classifications of pathogenicity
+CD3E	877999	Uncertain significance
+CD3E	878000	Uncertain significance
+CD3E	879461	Uncertain significance
+CD3E	879462	Uncertain significance
+CD3E	879463	Uncertain significance
+CD3E	879464	Likely benign
+CD3E	879465	Uncertain significance
+CD3E	879466	Uncertain significance
+CD3E	879821	Uncertain significance
+CD3E	879822	Uncertain significance
+CD3E	879823	Uncertain significance
+CD3E	951896	Uncertain significance
+CD3E	967299	Uncertain significance
+CD3G	100626	Pathogenic
+CD3G	1010005	Uncertain significance
+CD3G	1020660	Uncertain significance
+CD3G	1053355	Uncertain significance
+CD3G	1056865	Uncertain significance
+CD3G	1059596	Likely benign
+CD3G	1062542	Uncertain significance
+CD3G	1070478	Pathogenic
+CD3G	1104403	Likely benign
+CD3G	1110222	Likely benign
+CD3G	1114340	Likely benign
+CD3G	1116724	Likely benign
+CD3G	1134617	Likely benign
+CD3G	1139841	Likely benign
+CD3G	1140354	Likely benign
+CD3G	1153228	Likely benign
+CD3G	1156640	Likely benign
+CD3G	1168135	Benign/Likely benign
+CD3G	12753	Pathogenic/Likely pathogenic
+CD3G	12754	Pathogenic
+CD3G	1354605	Uncertain significance
+CD3G	1359225	Uncertain significance
+CD3G	1365816	Uncertain significance
+CD3G	1381729	Uncertain significance
+CD3G	1382299	Uncertain significance
+CD3G	1387582	Uncertain significance
+CD3G	1397672	Uncertain significance
+CD3G	1399463	Uncertain significance
+CD3G	1408937	Uncertain significance
+CD3G	1430850	Uncertain significance
+CD3G	1435289	Uncertain significance
+CD3G	1452317	Pathogenic
+CD3G	1457956	Pathogenic
+CD3G	1461017	Uncertain significance
+CD3G	1473494	Uncertain significance
+CD3G	1485385	Uncertain significance
+CD3G	1491711	Uncertain significance
+CD3G	1492719	Uncertain significance
+CD3G	1504218	Uncertain significance
+CD3G	1548064	Likely benign
+CD3G	1557905	Likely benign
+CD3G	1560346	Likely benign
+CD3G	1574168	Likely benign
+CD3G	1577378	Likely benign
+CD3G	1610668	Likely benign
+CD3G	1611526	Likely benign
+CD3G	1612448	Likely benign
+CD3G	1617739	Likely benign
+CD3G	1621225	Likely benign
+CD3G	1640592	Likely benign
+CD3G	1648592	Likely benign
+CD3G	1658819	Likely benign
+CD3G	1671299	Benign
+CD3G	1696073	Uncertain significance
+CD3G	1696074	Likely pathogenic
+CD3G	1705260	Likely pathogenic
+CD3G	1895976	Likely benign
+CD3G	1911451	Uncertain significance
+CD3G	1942058	Uncertain significance
+CD3G	1945363	Likely benign
+CD3G	1954180	Likely benign
+CD3G	1964376	Likely pathogenic
+CD3G	1970078	Likely benign
+CD3G	1993104	Pathogenic
+CD3G	1997728	Uncertain significance
+CD3G	1999516	Uncertain significance
+CD3G	2004804	Uncertain significance
+CD3G	2010246	Likely benign
+CD3G	2026619	Likely benign
+CD3G	2026620	Likely benign
+CD3G	2026621	Likely benign
+CD3G	2026622	Likely benign
+CD3G	2027150	Uncertain significance
+CD3G	2053595	Pathogenic
+CD3G	2080151	Likely benign
+CD3G	2097316	Uncertain significance
+CD3G	2110132	Uncertain significance
+CD3G	2113843	Uncertain significance
+CD3G	2139858	Likely benign
+CD3G	2163727	Likely benign
+CD3G	2172334	Uncertain significance
+CD3G	2197642	Likely benign
+CD3G	2338859	Uncertain significance
+CD3G	2413366	Likely benign
+CD3G	2429328	Likely pathogenic
+CD3G	2431635	Likely pathogenic
+CD3G	2612612	Uncertain significance
+CD3G	2620636	Uncertain significance
+CD3G	2642412	Likely benign
+CD3G	2696545	Likely benign
+CD3G	2703772	Likely benign
+CD3G	2825288	Likely benign
+CD3G	2833798	Pathogenic
+CD3G	2848491	Likely benign
+CD3G	302679	Conflicting classifications of pathogenicity
+CD3G	302680	Uncertain significance
+CD3G	302681	Conflicting classifications of pathogenicity
+CD3G	302682	Likely benign
+CD3G	302683	Conflicting classifications of pathogenicity
+CD3G	302684	Benign/Likely benign
+CD3G	302685	Benign/Likely benign
+CD3G	302686	Conflicting classifications of pathogenicity
+CD3G	302687	Uncertain significance
+CD3G	302688	Benign
+CD3G	302689	Uncertain significance
+CD3G	302690	Uncertain significance
+CD3G	302691	Uncertain significance
+CD3G	302693	Benign
+CD3G	302694	Uncertain significance
+CD3G	3140585	Uncertain significance
+CD3G	3488088	Uncertain significance
+CD3G	3599122	Likely pathogenic
+CD3G	3599123	Likely pathogenic
+CD3G	3605020	Likely benign
+CD3G	3612883	Likely benign
+CD3G	3623325	Uncertain significance
+CD3G	3652400	Likely pathogenic
+CD3G	3696742	Likely benign
+CD3G	3704059	Likely benign
+CD3G	3725233	Likely benign
+CD3G	3728645	Likely benign
+CD3G	3729882	Likely benign
+CD3G	3829568	Uncertain significance
+CD3G	4222909	Uncertain significance
+CD3G	4368090	-
+CD3G	4368091	-
+CD3G	4368092	-
+CD3G	4368093	-
+CD3G	4368094	-
+CD3G	445361	Conflicting classifications of pathogenicity
+CD3G	4709890	Pathogenic
+CD3G	4712950	Likely pathogenic
+CD3G	4720195	Likely benign
+CD3G	4725672	Likely benign
+CD3G	4735146	Likely benign
+CD3G	4736059	Likely benign
+CD3G	4738867	Likely pathogenic
+CD3G	4743761	Likely benign
+CD3G	4746233	Likely benign
+CD3G	474799	Benign
+CD3G	474800	Benign/Likely benign
+CD3G	474801	Conflicting classifications of pathogenicity
+CD3G	4753621	Uncertain significance
+CD3G	4762663	Likely benign
+CD3G	4772835	Likely benign
+CD3G	4797269	Likely benign
+CD3G	4805115	Likely benign
+CD3G	4806498	Likely benign
+CD3G	4845742	Likely pathogenic
+CD3G	4914216	Uncertain significance
+CD3G	5020698	Uncertain significance
+CD3G	541653	Uncertain significance
+CD3G	541654	Pathogenic/Likely pathogenic
+CD3G	541655	Conflicting classifications of pathogenicity
+CD3G	541656	Conflicting classifications of pathogenicity
+CD3G	572829	Conflicting classifications of pathogenicity
+CD3G	580586	Pathogenic/Likely pathogenic
+CD3G	580921	Conflicting classifications of pathogenicity
+CD3G	640654	Uncertain significance
+CD3G	643291	Conflicting classifications of pathogenicity
+CD3G	644192	Uncertain significance
+CD3G	648713	Uncertain significance
+CD3G	649896	Conflicting classifications of pathogenicity
+CD3G	661539	Uncertain significance
+CD3G	661867	Uncertain significance
+CD3G	756049	Likely benign
+CD3G	794659	Likely benign
+CD3G	796059	Likely benign
+CD3G	845191	Uncertain significance
+CD3G	849416	Uncertain significance
+CD3G	863273	Uncertain significance
+CD3G	877939	Uncertain significance
+CD3G	877940	Uncertain significance
+CD3G	878050	Conflicting classifications of pathogenicity
+CD3G	879514	Uncertain significance
+CD3G	879515	Uncertain significance
+CD3G	879516	Uncertain significance
+CD3G	879878	Uncertain significance
+CD3G	879879	Uncertain significance
+CD3G	879880	Uncertain significance
+CD3G	879881	Uncertain significance
+CD3G	937048	Uncertain significance
+CD3G	949724	Likely benign
+CD3G	950997	Uncertain significance
+CD3G	965164	Pathogenic

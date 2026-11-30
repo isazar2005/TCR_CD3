@@ -30,3 +30,6 @@ desktop.ini
 
 # --- Claves de API (por ejemplo OMIM) ---
 .env
+# --- Copias de descargas (wget agrega .1, .2... si el archivo ya existe) ---
+*.gz.*
+**/datos_crudos/

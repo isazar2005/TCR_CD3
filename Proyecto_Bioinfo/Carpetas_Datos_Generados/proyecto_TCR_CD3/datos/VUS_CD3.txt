@@ -1,0 +1,313 @@
+GeneSymbol	VariationID	Type	Name	ClinicalSignificance	Assembly
+CD3E	35808	Deletion	NM_000733.4(CD3E):c.567+65_567+66del	Uncertain significance	GRCh37
+CD3E	35809	Deletion	NM_000733.4(CD3E):c.70+4del	Uncertain significance	GRCh37
+CD3E	35810	Duplication	NM_000733.4(CD3E):c.*98_*101dup	Uncertain significance	GRCh37
+CD3D	252496	single nucleotide variant	NM_000732.6(CD3D):c.62C>A (p.Pro21His)	Uncertain significance	GRCh37
+CD247	279740	single nucleotide variant	NM_198053.3(CD247):c.162+6T>C	Uncertain significance	GRCh37
+CD3E	302658	single nucleotide variant	NM_000733.4(CD3E):c.-73T>C	Uncertain significance	GRCh37
+CD3D	302676	single nucleotide variant	NM_000732.6(CD3D):c.-93C>T	Uncertain significance	GRCh37
+CD3G	302680	single nucleotide variant	NM_000073.3(CD3G):c.32T>C (p.Ile11Thr)	Uncertain significance	GRCh37
+CD3G	302691	single nucleotide variant	NM_000073.3(CD3G):c.*450T>G	Uncertain significance	GRCh37
+CD3E	302660	single nucleotide variant	NM_000733.4(CD3E):c.73A>G (p.Asn25Asp)	Uncertain significance	GRCh37
+CD3D	302671	single nucleotide variant	NM_000732.6(CD3D):c.274+4C>T	Uncertain significance	GRCh37
+CD3D	302675	single nucleotide variant	NM_000732.6(CD3D):c.-46T>C	Uncertain significance	GRCh37
+CD3G	302694	single nucleotide variant	NM_000073.3(CD3G):c.*500G>A	Uncertain significance	GRCh37
+CD3E	302663	single nucleotide variant	NM_000733.4(CD3E):c.458A>C (p.Lys153Thr)	Uncertain significance	GRCh37
+CD3E	302667	single nucleotide variant	NM_000733.4(CD3E):c.*441C>T	Uncertain significance	GRCh37
+CD3D	302674	single nucleotide variant	NM_000732.6(CD3D):c.-44G>A	Uncertain significance	GRCh37
+CD3G	302687	single nucleotide variant	NM_000073.3(CD3G):c.*112C>T	Uncertain significance	GRCh37
+CD3G	302690	Duplication	NM_000073.3(CD3G):c.*450dup	Uncertain significance	GRCh37
+CD3E	302656	single nucleotide variant	NM_000733.3(CD3E):c.-166G>A	Uncertain significance	GRCh37
+CD3E	302664	single nucleotide variant	NM_000733.4(CD3E):c.580G>A (p.Gly194Ser)	Uncertain significance	GRCh37
+CD3E	302668	single nucleotide variant	NM_000733.4(CD3E):c.*535C>G	Uncertain significance	GRCh37
+CD3D	302672	single nucleotide variant	NM_000732.6(CD3D):c.121A>G (p.Ile41Val)	Uncertain significance	GRCh37
+CD3D	302677	single nucleotide variant	NM_000732.4(CD3D):c.-128G>T	Uncertain significance	GRCh37
+CD3G	302689	single nucleotide variant	NM_000073.3(CD3G):c.*308G>A	Uncertain significance	GRCh37
+CD3D	420806	single nucleotide variant	NM_000732.6(CD3D):c.416C>T (p.Thr139Ile)	Uncertain significance	GRCh37
+CD247	450604	single nucleotide variant	NM_198053.3(CD247):c.356T>C (p.Met119Thr)	Uncertain significance	GRCh37
+CD247	466358	single nucleotide variant	NM_198053.3(CD247):c.427C>T (p.Gln143Ter)	Uncertain significance	GRCh37
+CD3D	474829	single nucleotide variant	NM_000732.6(CD3D):c.463C>T (p.Arg155Ter)	Uncertain significance	GRCh37
+CD3D	541672	single nucleotide variant	NM_000732.6(CD3D):c.76A>G (p.Ile26Val)	Uncertain significance	GRCh37
+CD3G	541653	single nucleotide variant	NM_000073.3(CD3G):c.170A>C (p.Lys57Thr)	Uncertain significance	GRCh37
+CD3D	541673	single nucleotide variant	NM_000732.6(CD3D):c.418C>A (p.Gln140Lys)	Uncertain significance	GRCh37
+CD3D	541674	single nucleotide variant	NM_000732.6(CD3D):c.244A>G (p.Lys82Glu)	Uncertain significance	GRCh37
+CD247	581037	single nucleotide variant	NM_198053.3(CD247):c.250G>C (p.Asp84His)	Uncertain significance	GRCh37
+CD247	575487	single nucleotide variant	NM_198053.3(CD247):c.128G>T (p.Gly43Val)	Uncertain significance	GRCh37
+CD247	575904	single nucleotide variant	NM_198053.3(CD247):c.394C>T (p.Arg132Cys)	Uncertain significance	GRCh37
+CD247	626075	single nucleotide variant	NM_198053.3(CD247):c.491G>A (p.Arg164His)	Uncertain significance	GRCh37
+CD3E	632739	single nucleotide variant	NM_000733.4(CD3E):c.281G>C (p.Gly94Ala)	Uncertain significance	GRCh37
+CD3D	636432	single nucleotide variant	NM_000732.6(CD3D):c.386A>G (p.Glu129Gly)	Uncertain significance	GRCh37
+CD247	644174	single nucleotide variant	NM_198053.3(CD247):c.275G>A (p.Arg92Gln)	Uncertain significance	GRCh37
+CD247	643887	single nucleotide variant	NM_198053.3(CD247):c.263A>G (p.Lys88Arg)	Uncertain significance	GRCh37
+CD3E	646902	single nucleotide variant	NM_000733.4(CD3E):c.298C>A (p.Pro100Thr)	Uncertain significance	GRCh37
+CD3E	645439	single nucleotide variant	NM_000733.4(CD3E):c.499G>A (p.Gly167Ser)	Uncertain significance	GRCh37
+CD3E	646469	single nucleotide variant	NM_000733.4(CD3E):c.575G>A (p.Arg192Gln)	Uncertain significance	GRCh37
+CD3E	652168	single nucleotide variant	NM_000733.4(CD3E):c.617G>A (p.Arg206His)	Uncertain significance	GRCh37
+CD3D	639952	single nucleotide variant	NM_000732.6(CD3D):c.485A>T (p.His162Leu)	Uncertain significance	GRCh37
+CD3D	653087	single nucleotide variant	NM_000732.6(CD3D):c.457C>G (p.Arg153Gly)	Uncertain significance	GRCh37
+CD3D	645619	single nucleotide variant	NM_000732.6(CD3D):c.440A>G (p.Gln147Arg)	Uncertain significance	GRCh37
+CD3D	656796	single nucleotide variant	NM_000732.6(CD3D):c.211T>C (p.Tyr71His)	Uncertain significance	GRCh37
+CD3D	658379	single nucleotide variant	NM_000732.6(CD3D):c.60C>G (p.Ser20Arg)	Uncertain significance	GRCh37
+CD3G	661867	single nucleotide variant	NM_000073.3(CD3G):c.122C>T (p.Ser41Leu)	Uncertain significance	GRCh37
+CD3G	648713	single nucleotide variant	NM_000073.3(CD3G):c.128T>C (p.Leu43Pro)	Uncertain significance	GRCh37
+CD3G	640654	single nucleotide variant	NM_000073.3(CD3G):c.273G>C (p.Gln91His)	Uncertain significance	GRCh37
+CD3G	644192	single nucleotide variant	NM_000073.3(CD3G):c.326A>G (p.Glu109Gly)	Uncertain significance	GRCh37
+CD3G	661539	Indel	NM_000073.3(CD3G):c.389_391delinsTCT (p.Ala130_Val131delinsValPhe)	Uncertain significance	GRCh37
+CD247	835176	single nucleotide variant	NM_198053.3(CD247):c.112A>G (p.Ile38Val)	Uncertain significance	GRCh37
+CD247	863731	single nucleotide variant	NM_198053.3(CD247):c.37C>A (p.Gln13Lys)	Uncertain significance	GRCh37
+CD3E	841090	single nucleotide variant	NM_000733.4(CD3E):c.17A>C (p.His6Pro)	Uncertain significance	GRCh37
+CD3E	838943	single nucleotide variant	NM_000733.4(CD3E):c.202G>A (p.Gly68Ser)	Uncertain significance	GRCh37
+CD3E	862305	single nucleotide variant	NM_000733.4(CD3E):c.292T>C (p.Cys98Arg)	Uncertain significance	GRCh37
+CD3E	860753	single nucleotide variant	NM_000733.4(CD3E):c.360G>C (p.Glu120Asp)	Uncertain significance	GRCh37
+CD3E	856082	single nucleotide variant	NM_000733.4(CD3E):c.500G>T (p.Gly167Val)	Uncertain significance	GRCh37
+CD3E	855359	Deletion	NM_000733.4(CD3E):c.530del (p.Lys177fs)	Uncertain significance	GRCh37
+CD3D	849523	single nucleotide variant	NM_000732.6(CD3D):c.455T>C (p.Leu152Pro)	Uncertain significance	GRCh37
+CD3D	846720	single nucleotide variant	NM_000732.6(CD3D):c.403G>A (p.Gly135Arg)	Uncertain significance	GRCh37
+CD3D	840028	single nucleotide variant	NM_000732.6(CD3D):c.317G>A (p.Gly106Asp)	Uncertain significance	GRCh37
+CD3D	844932	single nucleotide variant	NM_000732.6(CD3D):c.262G>A (p.Val88Ile)	Uncertain significance	GRCh37
+CD3D	842296	single nucleotide variant	NM_000732.6(CD3D):c.247G>A (p.Glu83Lys)	Uncertain significance	GRCh37
+CD3D	845145	single nucleotide variant	NM_000732.6(CD3D):c.114T>A (p.Asn38Lys)	Uncertain significance	GRCh37
+CD3D	848861	single nucleotide variant	NM_000732.6(CD3D):c.112A>G (p.Asn38Asp)	Uncertain significance	GRCh37
+CD3G	845191	single nucleotide variant	NM_000073.3(CD3G):c.37G>A (p.Ala13Thr)	Uncertain significance	GRCh37
+CD3G	849416	single nucleotide variant	NM_000073.3(CD3G):c.353T>C (p.Phe118Ser)	Uncertain significance	GRCh37
+CD3G	863273	single nucleotide variant	NM_000073.3(CD3G):c.79+4G>A	Uncertain significance	GRCh37
+CD3E	877840	single nucleotide variant	NM_000733.4(CD3E):c.82A>C (p.Met28Leu)	Uncertain significance	GRCh37
+CD3E	877999	single nucleotide variant	NM_000733.4(CD3E):c.611A>G (p.Gln204Arg)	Uncertain significance	GRCh37
+CD3E	878000	single nucleotide variant	NM_000733.4(CD3E):c.*196C>G	Uncertain significance	GRCh37
+CD3E	879461	single nucleotide variant	NM_000733.4(CD3E):c.*247C>T	Uncertain significance	GRCh37
+CD3E	879462	single nucleotide variant	NM_000733.4(CD3E):c.*311C>T	Uncertain significance	GRCh37
+CD3E	879463	single nucleotide variant	NM_000733.4(CD3E):c.*383C>T	Uncertain significance	GRCh37
+CD3E	879465	single nucleotide variant	NM_000733.4(CD3E):c.*522C>G	Uncertain significance	GRCh37
+CD3E	879466	single nucleotide variant	NM_000733.4(CD3E):c.*557T>C	Uncertain significance	GRCh37
+CD3E	879821	single nucleotide variant	NM_000733.4(CD3E):c.*559G>C	Uncertain significance	GRCh37
+CD3E	879822	single nucleotide variant	NM_000733.4(CD3E):c.*604G>T	Uncertain significance	GRCh37
+CD3D	877885	single nucleotide variant	NM_000732.6(CD3D):c.-8G>A	Uncertain significance	GRCh37
+CD3D	877886	single nucleotide variant	NM_000732.6(CD3D):c.-77G>A	Uncertain significance	GRCh37
+CD3G	879514	single nucleotide variant	NM_000073.3(CD3G):c.467A>G (p.Asn156Ser)	Uncertain significance	GRCh37
+CD3G	879515	single nucleotide variant	NM_000073.3(CD3G):c.*141G>A	Uncertain significance	GRCh37
+CD3G	879516	single nucleotide variant	NM_000073.3(CD3G):c.*216C>A	Uncertain significance	GRCh37
+CD3G	879878	single nucleotide variant	NM_000073.3(CD3G):c.*253G>A	Uncertain significance	GRCh37
+CD3G	879879	single nucleotide variant	NM_000073.3(CD3G):c.*363C>T	Uncertain significance	GRCh37
+CD3G	879880	single nucleotide variant	NM_000073.3(CD3G):c.*426T>G	Uncertain significance	GRCh37
+CD3G	879881	single nucleotide variant	NM_000073.3(CD3G):c.*551C>T	Uncertain significance	GRCh37
+CD3G	877939	single nucleotide variant	NM_000073.3(CD3G):c.*617G>T	Uncertain significance	GRCh37
+CD3G	877940	single nucleotide variant	NM_000073.3(CD3G):c.*650C>T	Uncertain significance	GRCh37
+CD3E	879823	single nucleotide variant	NM_000733.3(CD3E):c.*639T>C	Uncertain significance	GRCh37
+CD247	947935	single nucleotide variant	NM_198053.3(CD247):c.490C>T (p.Arg164Cys)	Uncertain significance	GRCh37
+CD247	951502	single nucleotide variant	NM_198053.3(CD247):c.359C>T (p.Ala120Val)	Uncertain significance	GRCh37
+CD247	952188	single nucleotide variant	NM_198053.3(CD247):c.300G>A (p.Pro100=)	Uncertain significance	GRCh37
+CD247	946910	single nucleotide variant	NM_198053.3(CD247):c.288G>T (p.Met96Ile)	Uncertain significance	GRCh37
+CD247	947324	single nucleotide variant	NM_198053.3(CD247):c.268C>T (p.Arg90Cys)	Uncertain significance	GRCh37
+CD247	948788	single nucleotide variant	NM_198053.3(CD247):c.235C>G (p.Arg79Gly)	Uncertain significance	GRCh37
+CD247	944598	single nucleotide variant	NM_198053.3(CD247):c.187G>C (p.Ala63Pro)	Uncertain significance	GRCh37
+CD3E	951896	single nucleotide variant	NM_000733.4(CD3E):c.398T>C (p.Ile133Thr)	Uncertain significance	GRCh37
+CD3D	952605	single nucleotide variant	NM_000732.6(CD3D):c.356C>T (p.Ala119Val)	Uncertain significance	GRCh37
+CD3G	950997	single nucleotide variant	NM_000073.3(CD3G):c.11G>T (p.Gly4Val)	Uncertain significance	GRCh37
+CD247	939907	single nucleotide variant	NM_198053.3(CD247):c.495A>C (p.Ter165Tyr)	Uncertain significance	GRCh37
+CD247	937736	single nucleotide variant	NM_198053.3(CD247):c.463G>A (p.Ala155Thr)	Uncertain significance	GRCh37
+CD247	937259	single nucleotide variant	NM_198053.3(CD247):c.386A>G (p.Lys129Arg)	Uncertain significance	GRCh37
+CD247	935817	single nucleotide variant	NM_198053.3(CD247):c.370A>T (p.Ser124Cys)	Uncertain significance	GRCh37
+CD3G	937048	single nucleotide variant	NM_000073.3(CD3G):c.223G>A (p.Gly75Arg)	Uncertain significance	GRCh37
+CD3D	962292	single nucleotide variant	NM_000732.6(CD3D):c.505C>T (p.Arg169Trp)	Uncertain significance	GRCh37
+CD3E	967299	Deletion	NM_000733.4(CD3E):c.202_228del (p.Gly68_Gly76del)	Uncertain significance	GRCh37
+CD3D	970636	single nucleotide variant	NM_000732.6(CD3D):c.382C>A (p.His128Asn)	Uncertain significance	GRCh37
+CD247	953720	single nucleotide variant	NM_198053.3(CD247):c.300+3A>G	Uncertain significance	GRCh37
+CD247	992558	single nucleotide variant	NM_198053.3(CD247):c.398G>A (p.Arg133Gln)	Uncertain significance	GRCh37
+CD247	1005445	single nucleotide variant	NM_198053.3(CD247):c.148T>C (p.Phe50Leu)	Uncertain significance	GRCh37
+CD3G	1010005	single nucleotide variant	NM_000073.3(CD3G):c.437G>C (p.Arg146Thr)	Uncertain significance	GRCh37
+CD247	1025806	single nucleotide variant	NM_198053.3(CD247):c.220-3T>C	Uncertain significance	GRCh37
+CD3E	1023154	single nucleotide variant	NM_000733.4(CD3E):c.469G>T (p.Ala157Ser)	Uncertain significance	GRCh37
+CD3D	1016811	single nucleotide variant	NM_000732.6(CD3D):c.506G>A (p.Arg169Gln)	Uncertain significance	GRCh37
+CD3D	1022082	single nucleotide variant	NM_000732.6(CD3D):c.412G>A (p.Asp138Asn)	Uncertain significance	GRCh37
+CD3D	1020817	single nucleotide variant	NM_000732.6(CD3D):c.187C>T (p.Arg63Cys)	Uncertain significance	GRCh37
+CD3D	1017550	single nucleotide variant	NM_000732.6(CD3D):c.152T>C (p.Leu51Pro)	Uncertain significance	GRCh37
+CD3G	1020660	single nucleotide variant	NM_000073.3(CD3G):c.79+3A>G	Uncertain significance	GRCh37
+CD3E	1032457	single nucleotide variant	NM_000733.4(CD3E):c.221A>C (p.Asn74Thr)	Uncertain significance	GRCh37
+CD247	1035756	single nucleotide variant	NM_198053.3(CD247):c.310A>G (p.Lys104Glu)	Uncertain significance	GRCh37
+CD247	1040612	single nucleotide variant	NM_198053.3(CD247):c.274C>T (p.Arg92Trp)	Uncertain significance	GRCh37
+CD247	1038153	single nucleotide variant	NM_198053.3(CD247):c.250G>T (p.Asp84Tyr)	Uncertain significance	GRCh37
+CD3E	1041496	single nucleotide variant	NM_000733.4(CD3E):c.99G>C (p.Gln33His)	Uncertain significance	GRCh37
+CD3E	1037281	single nucleotide variant	NM_000733.4(CD3E):c.230G>A (p.Ser77Asn)	Uncertain significance	GRCh37
+CD3D	1042647	single nucleotide variant	NM_000732.6(CD3D):c.285C>A (p.Ser95Arg)	Uncertain significance	GRCh37
+CD3D	1043193	single nucleotide variant	NM_000732.6(CD3D):c.77T>C (p.Ile26Thr)	Uncertain significance	GRCh37
+CD3D	1043227	single nucleotide variant	NM_000732.6(CD3D):c.19C>T (p.Leu7Phe)	Uncertain significance	GRCh37
+CD247	1064382	Duplication	NC_000001.10:g.(?_167400898)_(167487722_?)dup	Uncertain significance	GRCh37
+CD247	1057409	single nucleotide variant	NM_198053.3(CD247):c.397C>T (p.Arg133Trp)	Uncertain significance	GRCh37
+CD247	1064375	single nucleotide variant	NM_198053.3(CD247):c.350A>G (p.Asp117Gly)	Uncertain significance	GRCh37
+CD3E	1051198	single nucleotide variant	NM_000733.4(CD3E):c.239A>C (p.Asp80Ala)	Uncertain significance	GRCh37
+CD3E	1056205	single nucleotide variant	NM_000733.4(CD3E):c.255G>T (p.Lys85Asn)	Uncertain significance	GRCh37
+CD3D	1056415	single nucleotide variant	NM_000732.6(CD3D):c.28C>G (p.Leu10Val)	Uncertain significance	GRCh37
+CD3G	1062542	single nucleotide variant	NM_000073.3(CD3G):c.38C>T (p.Ala13Val)	Uncertain significance	GRCh37
+CD3G	1053355	single nucleotide variant	NM_000073.3(CD3G):c.152A>G (p.Lys51Arg)	Uncertain significance	GRCh37
+CD3G	1056865	single nucleotide variant	NM_000073.3(CD3G):c.521T>C (p.Leu174Pro)	Uncertain significance	GRCh37
+CD3E	1343501	single nucleotide variant	NM_000733.4(CD3E):c.8C>T (p.Ser3Leu)	Uncertain significance	GRCh37
+CD3G	1504218	single nucleotide variant	NM_000073.3(CD3G):c.294A>T (p.Gln98His)	Uncertain significance	GRCh37
+CD3G	1381729	single nucleotide variant	NM_000073.3(CD3G):c.41T>A (p.Ile14Asn)	Uncertain significance	GRCh37
+CD3G	1491711	single nucleotide variant	NM_000073.3(CD3G):c.338C>T (p.Ala113Val)	Uncertain significance	GRCh37
+CD3E	1450776	single nucleotide variant	NM_000733.4(CD3E):c.409G>T (p.Asp137Tyr)	Uncertain significance	GRCh37
+CD3G	1397672	single nucleotide variant	NM_000073.3(CD3G):c.259T>C (p.Cys87Arg)	Uncertain significance	GRCh37
+CD3E	1465746	single nucleotide variant	NM_000733.4(CD3E):c.116C>A (p.Ser39Tyr)	Uncertain significance	GRCh37
+CD3D	1493596	single nucleotide variant	NM_000732.6(CD3D):c.91G>A (p.Asp31Asn)	Uncertain significance	GRCh37
+CD3G	1359225	single nucleotide variant	NM_000073.3(CD3G):c.16G>C (p.Gly6Arg)	Uncertain significance	GRCh37
+CD247	1468834	single nucleotide variant	NM_198053.3(CD247):c.269G>A (p.Arg90His)	Uncertain significance	GRCh37
+CD247	1440885	single nucleotide variant	NM_198053.3(CD247):c.26C>T (p.Ala9Val)	Uncertain significance	GRCh37
+CD3G	1399463	single nucleotide variant	NM_000073.3(CD3G):c.529A>G (p.Asn177Asp)	Uncertain significance	GRCh37
+CD3D	1357662	single nucleotide variant	NM_000732.6(CD3D):c.163A>C (p.Ile55Leu)	Uncertain significance	GRCh37
+CD3E	1362616	single nucleotide variant	NM_000733.4(CD3E):c.448T>C (p.Tyr150His)	Uncertain significance	GRCh37
+CD3E	1388033	single nucleotide variant	NM_000733.4(CD3E):c.439C>G (p.Leu147Val)	Uncertain significance	GRCh37
+CD3D	1415416	single nucleotide variant	NM_000732.6(CD3D):c.373T>C (p.Phe125Leu)	Uncertain significance	GRCh37
+CD3E	1389596	single nucleotide variant	NM_000733.4(CD3E):c.323C>A (p.Ala108Glu)	Uncertain significance	GRCh37
+CD3E	1428378	single nucleotide variant	NM_000733.4(CD3E):c.464G>A (p.Arg155Lys)	Uncertain significance	GRCh37
+CD247	1428563	single nucleotide variant	NM_198053.3(CD247):c.155G>A (p.Arg52Lys)	Uncertain significance	GRCh37
+CD247	1416361	single nucleotide variant	NM_198053.3(CD247):c.289G>A (p.Gly97Arg)	Uncertain significance	GRCh37
+CD247	1364326	single nucleotide variant	NM_198053.3(CD247):c.253G>A (p.Val85Ile)	Uncertain significance	GRCh37
+CD3D	1391251	single nucleotide variant	NM_000732.6(CD3D):c.435T>A (p.Asn145Lys)	Uncertain significance	GRCh37
+CD3G	1473494	single nucleotide variant	NM_000073.3(CD3G):c.122C>G (p.Ser41Trp)	Uncertain significance	GRCh37
+CD3E	1498546	single nucleotide variant	NM_000733.4(CD3E):c.85+4A>G	Uncertain significance	GRCh37
+CD3G	1365816	single nucleotide variant	NM_000073.3(CD3G):c.161C>T (p.Thr54Ile)	Uncertain significance	GRCh37
+CD3D	1503308	single nucleotide variant	NM_000732.6(CD3D):c.41C>G (p.Thr14Ser)	Uncertain significance	GRCh37
+CD3D	1367674	single nucleotide variant	NM_000732.6(CD3D):c.491G>C (p.Gly164Ala)	Uncertain significance	GRCh37
+CD247	1447805	single nucleotide variant	NM_198053.3(CD247):c.28G>T (p.Ala10Ser)	Uncertain significance	GRCh37
+CD3D	1475297	single nucleotide variant	NM_000732.6(CD3D):c.275T>C (p.Met92Thr)	Uncertain significance	GRCh37
+CD3E	1487121	single nucleotide variant	NM_000733.4(CD3E):c.424G>C (p.Gly142Arg)	Uncertain significance	GRCh37
+CD3E	1378748	single nucleotide variant	NM_000733.4(CD3E):c.548T>C (p.Val183Ala)	Uncertain significance	GRCh37
+CD3D	1500528	single nucleotide variant	NM_000732.6(CD3D):c.278G>A (p.Cys93Tyr)	Uncertain significance	GRCh37
+CD3D	1502045	single nucleotide variant	NM_000732.6(CD3D):c.167C>T (p.Thr56Ile)	Uncertain significance	GRCh37
+CD247	1394874	single nucleotide variant	NM_198053.3(CD247):c.167G>T (p.Ser56Ile)	Uncertain significance	GRCh37
+CD3G	1461017	single nucleotide variant	NM_000073.3(CD3G):c.466A>C (p.Asn156His)	Uncertain significance	GRCh37
+CD3E	1517459	single nucleotide variant	NM_000733.4(CD3E):c.508G>A (p.Gly170Ser)	Uncertain significance	GRCh37
+CD3G	1435289	single nucleotide variant	NM_000073.3(CD3G):c.163T>A (p.Trp55Arg)	Uncertain significance	GRCh37
+CD3E	1421470	single nucleotide variant	NM_000733.4(CD3E):c.313C>A (p.Pro105Thr)	Uncertain significance	GRCh37
+CD3D	1368266	single nucleotide variant	NM_000732.6(CD3D):c.67A>C (p.Lys23Gln)	Uncertain significance	GRCh37
+CD3D	1395852	single nucleotide variant	NM_000732.6(CD3D):c.418C>G (p.Gln140Glu)	Uncertain significance	GRCh37
+CD3D	1479199	single nucleotide variant	NM_000732.6(CD3D):c.343A>T (p.Thr115Ser)	Uncertain significance	GRCh37
+CD3G	1354605	Deletion	NM_000073.3(CD3G):c.368del (p.Ile123fs)	Uncertain significance	GRCh37
+CD3G	1382299	single nucleotide variant	NM_000073.3(CD3G):c.458T>C (p.Leu153Pro)	Uncertain significance	GRCh37
+CD3E	1345430	single nucleotide variant	NM_000733.4(CD3E):c.211G>A (p.Asp71Asn)	Uncertain significance	GRCh37
+CD3D	1520953	single nucleotide variant	NM_000732.6(CD3D):c.202C>G (p.Arg68Gly)	Uncertain significance	GRCh37
+CD247	1385849	single nucleotide variant	NM_198053.3(CD247):c.250G>A (p.Asp84Asn)	Uncertain significance	GRCh37
+CD3E	1375041	single nucleotide variant	NM_000733.4(CD3E):c.542C>G (p.Pro181Arg)	Uncertain significance	GRCh37
+CD3D	1403823	single nucleotide variant	NM_000732.6(CD3D):c.140C>T (p.Thr47Met)	Uncertain significance	GRCh37
+CD3G	1430850	single nucleotide variant	NM_000073.3(CD3G):c.497G>A (p.Arg166Gln)	Uncertain significance	GRCh37
+CD3D	1430925	Deletion	NM_000732.6(CD3D):c.235_237del (p.Tyr79del)	Uncertain significance	GRCh37
+CD3D	1375889	single nucleotide variant	NM_000732.6(CD3D):c.383A>T (p.His128Leu)	Uncertain significance	GRCh37
+CD3G	1485385	single nucleotide variant	NM_000073.3(CD3G):c.101A>G (p.Tyr34Cys)	Uncertain significance	GRCh37
+CD3G	1387582	single nucleotide variant	NM_000073.3(CD3G):c.245G>A (p.Arg82Gln)	Uncertain significance	GRCh37
+CD3D	1402654	single nucleotide variant	NM_000732.6(CD3D):c.406+5G>A	Uncertain significance	GRCh37
+CD247	1484636	single nucleotide variant	NM_198053.3(CD247):c.175G>A (p.Ala59Thr)	Uncertain significance	GRCh37
+CD3D	1471490	single nucleotide variant	NM_000732.6(CD3D):c.148A>T (p.Thr50Ser)	Uncertain significance	GRCh37
+CD3E	1499134	single nucleotide variant	NM_000733.4(CD3E):c.520+5G>A	Uncertain significance	GRCh37
+CD3E	1499195	Duplication	NM_000733.4(CD3E):c.202_228dup (p.Gly68_Gly76dup)	Uncertain significance	GRCh37
+CD247	1516957	single nucleotide variant	NM_198053.3(CD247):c.251A>C (p.Asp84Ala)	Uncertain significance	GRCh37
+CD3E	1408843	single nucleotide variant	NM_000733.4(CD3E):c.59G>T (p.Trp20Leu)	Uncertain significance	GRCh37
+CD3G	1408937	Duplication	NC_000011.9:g.(?_118209877)_(118219785_?)dup	Uncertain significance	GRCh37
+CD3E	1420019	single nucleotide variant	NM_000733.4(CD3E):c.119T>C (p.Ile40Thr)	Uncertain significance	GRCh37
+CD3G	1492719	single nucleotide variant	NM_000073.3(CD3G):c.484C>A (p.Pro162Thr)	Uncertain significance	GRCh37
+CD3D	1519670	single nucleotide variant	NM_000732.6(CD3D):c.356C>A (p.Ala119Asp)	Uncertain significance	GRCh37
+CD3G	1696073	single nucleotide variant	NM_000073.3(CD3G):c.431A>G (p.Gln144Arg)	Uncertain significance	GRCh37
+CD247	1704630	Microsatellite	NM_198053.3(CD247):c.59-3_59-2del	Uncertain significance	GRCh37
+CD3D	1713613	single nucleotide variant	NM_000732.6(CD3D):c.239A>G (p.Lys80Arg)	Uncertain significance	GRCh37
+CD3D	2150111	single nucleotide variant	NM_000732.6(CD3D):c.344C>A (p.Thr115Asn)	Uncertain significance	GRCh37
+CD3D	2152873	single nucleotide variant	NM_000732.6(CD3D):c.458G>A (p.Arg153Gln)	Uncertain significance	GRCh37
+CD247	2167681	single nucleotide variant	NM_198053.3(CD247):c.182C>T (p.Ala61Val)	Uncertain significance	GRCh37
+CD3G	2172334	single nucleotide variant	NM_000073.3(CD3G):c.364G>A (p.Glu122Lys)	Uncertain significance	GRCh37
+CD3E	2194142	single nucleotide variant	NM_000733.4(CD3E):c.481C>G (p.Pro161Ala)	Uncertain significance	GRCh37
+CD247	2196646	single nucleotide variant	NM_198053.3(CD247):c.488C>G (p.Pro163Arg)	Uncertain significance	GRCh37
+CD3E	2196664	single nucleotide variant	NM_000733.4(CD3E):c.490C>G (p.Arg164Gly)	Uncertain significance	GRCh37
+CD247	2427630	Duplication	NC_000001.10:g.(?_167400918)_(167410024_?)dup	Uncertain significance	GRCh37
+CD247	2427631	Duplication	NC_000001.10:g.(?_167400918)_(168282240_?)dup	Uncertain significance	GRCh37
+CD3E	1898925	single nucleotide variant	NM_000733.4(CD3E):c.587G>A (p.Arg196Gln)	Uncertain significance	GRCh37
+CD3D	1904316	single nucleotide variant	NM_000732.6(CD3D):c.233T>C (p.Ile78Thr)	Uncertain significance	GRCh37
+CD3G	1911451	single nucleotide variant	NM_000073.3(CD3G):c.214T>A (p.Trp72Arg)	Uncertain significance	GRCh37
+CD247	1927347	single nucleotide variant	NM_198053.3(CD247):c.308G>A (p.Arg103Lys)	Uncertain significance	GRCh37
+CD247	1935351	single nucleotide variant	NM_198053.3(CD247):c.25G>A (p.Ala9Thr)	Uncertain significance	GRCh37
+CD3G	1942058	single nucleotide variant	NM_000073.3(CD3G):c.245G>C (p.Arg82Pro)	Uncertain significance	GRCh37
+CD3E	1946914	single nucleotide variant	NM_000733.4(CD3E):c.71G>T (p.Gly24Val)	Uncertain significance	GRCh37
+CD247	1976780	single nucleotide variant	NM_198053.3(CD247):c.365C>G (p.Ala122Gly)	Uncertain significance	GRCh37
+CD247	1964649	single nucleotide variant	NM_198053.3(CD247):c.45G>C (p.Gln15His)	Uncertain significance	GRCh37
+CD247	1966651	single nucleotide variant	NM_198053.3(CD247):c.44A>T (p.Gln15Leu)	Uncertain significance	GRCh37
+CD3E	2003558	single nucleotide variant	NM_000733.4(CD3E):c.89G>C (p.Gly30Ala)	Uncertain significance	GRCh37
+CD3G	1997728	single nucleotide variant	NM_000073.3(CD3G):c.338C>G (p.Ala113Gly)	Uncertain significance	GRCh37
+CD3G	1999516	single nucleotide variant	NM_000073.3(CD3G):c.168T>G (p.Phe56Leu)	Uncertain significance	GRCh37
+CD3G	2004804	single nucleotide variant	NM_000073.3(CD3G):c.174T>A (p.Asp58Glu)	Uncertain significance	GRCh37
+CD3E	1994075	single nucleotide variant	NM_000733.4(CD3E):c.575G>C (p.Arg192Pro)	Uncertain significance	GRCh37
+CD3D	2006756	single nucleotide variant	NM_000732.6(CD3D):c.11G>A (p.Ser4Asn)	Uncertain significance	GRCh37
+CD3G	2027150	Indel	NM_000073.3(CD3G):c.55+11_55+23delinsGGCTATCATTCTTCTTCAAGGTAAGGGCCTTC	Uncertain significance	GRCh37
+CD247	2061545	single nucleotide variant	NM_198053.3(CD247):c.395G>A (p.Arg132His)	Uncertain significance	GRCh37
+CD247	2070856	single nucleotide variant	NM_198053.3(CD247):c.206A>C (p.Asn69Thr)	Uncertain significance	GRCh37
+CD247	2085064	single nucleotide variant	NM_198053.3(CD247):c.58+6G>T	Uncertain significance	GRCh37
+CD3G	2097316	single nucleotide variant	NM_000073.3(CD3G):c.98T>C (p.Val33Ala)	Uncertain significance	GRCh37
+CD247	2094859	single nucleotide variant	NM_198053.3(CD247):c.191A>G (p.Tyr64Cys)	Uncertain significance	GRCh37
+CD3E	2110085	single nucleotide variant	NM_000733.4(CD3E):c.58T>G (p.Trp20Gly)	Uncertain significance	GRCh37
+CD3G	2110132	single nucleotide variant	NM_000073.3(CD3G):c.386T>G (p.Leu129Arg)	Uncertain significance	GRCh37
+CD247	2115357	single nucleotide variant	NM_198053.3(CD247):c.430-6C>A	Uncertain significance	GRCh37
+CD247	2112523	single nucleotide variant	NM_198053.3(CD247):c.394-19T>G	Uncertain significance	GRCh37
+CD3G	2113843	single nucleotide variant	NM_000073.3(CD3G):c.136T>C (p.Cys46Arg)	Uncertain significance	GRCh37
+CD247	2120320	single nucleotide variant	NM_198053.3(CD247):c.401G>A (p.Arg134Lys)	Uncertain significance	GRCh37
+CD3D	2116511	single nucleotide variant	NM_000732.6(CD3D):c.174G>A (p.Leu58=)	Uncertain significance	GRCh37
+CD3D	2126383	single nucleotide variant	NM_000732.6(CD3D):c.407C>G (p.Ala136Gly)	Uncertain significance	GRCh37
+CD3D	2133775	single nucleotide variant	NM_000732.6(CD3D):c.343A>C (p.Thr115Pro)	Uncertain significance	GRCh37
+CD3E	2233779	single nucleotide variant	NM_000733.4(CD3E):c.145T>A (p.Cys49Ser)	Uncertain significance	GRCh37
+CD3E	2236975	single nucleotide variant	NM_000733.4(CD3E):c.386C>T (p.Ser129Leu)	Uncertain significance	GRCh37
+CD3D	2275702	single nucleotide variant	NM_000732.6(CD3D):c.256G>A (p.Val86Met)	Uncertain significance	GRCh37
+CD247	2316414	single nucleotide variant	NM_198053.3(CD247):c.415G>A (p.Asp139Asn)	Uncertain significance	GRCh37
+CD3G	2338859	single nucleotide variant	NM_000073.3(CD3G):c.334G>A (p.Ala112Thr)	Uncertain significance	GRCh37
+CD3D	2439818	single nucleotide variant	NM_000732.6(CD3D):c.236A>G (p.Tyr79Cys)	Uncertain significance	GRCh37
+CD3D	2445767	single nucleotide variant	NM_000732.6(CD3D):c.55+6G>C	Uncertain significance	GRCh37
+CD3D	2460273	single nucleotide variant	NM_000732.6(CD3D):c.188G>A (p.Arg63His)	Uncertain significance	GRCh37
+CD247	2485079	single nucleotide variant	NM_198053.3(CD247):c.315C>A (p.Asn105Lys)	Uncertain significance	GRCh37
+CD3E	2585418	single nucleotide variant	NM_000733.4(CD3E):c.409G>A (p.Asp137Asn)	Uncertain significance	GRCh37
+CD3G	2612612	single nucleotide variant	NM_000073.3(CD3G):c.199G>A (p.Glu67Lys)	Uncertain significance	GRCh37
+CD3G	2620636	single nucleotide variant	NM_000073.3(CD3G):c.515G>T (p.Ser172Ile)	Uncertain significance	GRCh37
+CD247	2783835	single nucleotide variant	NM_198053.3(CD247):c.390C>T (p.Gly130=)	Uncertain significance	GRCh37
+CD3E	2795747	single nucleotide variant	NM_000733.4(CD3E):c.475G>T (p.Ala159Ser)	Uncertain significance	GRCh37
+CD3D	2971957	single nucleotide variant	NM_000732.6(CD3D):c.404G>A (p.Gly135Glu)	Uncertain significance	GRCh37
+CD3E	3064927	single nucleotide variant	NM_000733.4(CD3E):c.521-1G>A	Uncertain significance	GRCh37
+CD3D	3068902	Deletion	NM_000732.6(CD3D):c.453_454del (p.Leu152fs)	Uncertain significance	GRCh37
+CD3D	3140579	single nucleotide variant	NM_000732.6(CD3D):c.167C>G (p.Thr56Arg)	Uncertain significance	GRCh37
+CD3D	3140582	single nucleotide variant	NM_000732.6(CD3D):c.248A>G (p.Glu83Gly)	Uncertain significance	GRCh37
+CD3D	3140583	single nucleotide variant	NM_000732.6(CD3D):c.461A>G (p.Asp154Gly)	Uncertain significance	GRCh37
+CD3G	3140585	single nucleotide variant	NM_000073.3(CD3G):c.409G>T (p.Ala137Ser)	Uncertain significance	GRCh37
+CD3E	3244674	Duplication	NC_000011.9:g.(?_118175668)_(118186257_?)dup	Uncertain significance	GRCh37
+CD3E	3251734	Duplication	NM_000733.4(CD3E):c.*99_*102dup	Uncertain significance	GRCh37
+CD247	3264783	single nucleotide variant	NM_198053.3(CD247):c.474G>A (p.Met158Ile)	Uncertain significance	GRCh37
+CD247	3336382	single nucleotide variant	NM_198053.3(CD247):c.301C>A (p.Gln101Lys)	Uncertain significance	GRCh37
+CD247	3339434	single nucleotide variant	NM_198053.3(CD247):c.429+5G>A	Uncertain significance	GRCh37
+CD3E	3355378	single nucleotide variant	NM_000733.4(CD3E):c.577A>G (p.Lys193Glu)	Uncertain significance	GRCh37
+CD3E	3375017	single nucleotide variant	NM_000733.4(CD3E):c.550C>T (p.Pro184Ser)	Uncertain significance	GRCh37
+CD247	3487974	single nucleotide variant	NM_198053.3(CD247):c.410G>A (p.Gly137Glu)	Uncertain significance	GRCh37
+CD3E	3488086	single nucleotide variant	NM_000733.4(CD3E):c.547G>T (p.Val183Phe)	Uncertain significance	GRCh37
+CD3E	3488087	single nucleotide variant	NM_000733.4(CD3E):c.185A>T (p.Asn62Ile)	Uncertain significance	GRCh37
+CD3G	3488088	single nucleotide variant	NM_000073.3(CD3G):c.160A>G (p.Thr54Ala)	Uncertain significance	GRCh37
+CD3G	3623325	single nucleotide variant	NM_000073.3(CD3G):c.220C>G (p.Leu74Val)	Uncertain significance	GRCh37
+CD3D	3708488	Indel	NM_000732.6(CD3D):c.56-17_56-16delinsGC	Uncertain significance	GRCh37
+CD3E	3717696	single nucleotide variant	NM_000733.4(CD3E):c.334C>A (p.Leu112Ile)	Uncertain significance	GRCh37
+CD3D	3829565	single nucleotide variant	NM_000732.6(CD3D):c.203G>A (p.Arg68Gln)	Uncertain significance	GRCh37
+CD3E	3829566	single nucleotide variant	NM_000733.4(CD3E):c.563A>G (p.Tyr188Cys)	Uncertain significance	GRCh37
+CD3G	3829568	single nucleotide variant	NM_000073.3(CD3G):c.455C>T (p.Thr152Ile)	Uncertain significance	GRCh37
+CD3D	3998251	single nucleotide variant	NM_000732.6(CD3D):c.221A>G (p.Asn74Ser)	Uncertain significance	GRCh37
+CD3E	3998252	single nucleotide variant	NM_000733.4(CD3E):c.235G>A (p.Glu79Lys)	Uncertain significance	GRCh37
+CD247	4222737	single nucleotide variant	NM_198053.3(CD247):c.479C>T (p.Ala160Val)	Uncertain significance	GRCh37
+CD3D	4222904	single nucleotide variant	NM_000732.6(CD3D):c.466G>C (p.Asp156His)	Uncertain significance	GRCh37
+CD3E	4222905	single nucleotide variant	NM_000733.4(CD3E):c.404T>C (p.Ile135Thr)	Uncertain significance	GRCh37
+CD3E	4222908	single nucleotide variant	NM_000733.4(CD3E):c.121T>C (p.Ser41Pro)	Uncertain significance	GRCh37
+CD3G	4222909	single nucleotide variant	NM_000073.3(CD3G):c.322A>T (p.Ile108Phe)	Uncertain significance	GRCh37
+CD3D	4607946	single nucleotide variant	NM_000732.6(CD3D):c.222T>A (p.Asn74Lys)	Uncertain significance	GRCh37
+CD3D	4607955	single nucleotide variant	NM_000732.6(CD3D):c.227C>T (p.Thr76Ile)	Uncertain significance	GRCh37
+CD247	4650542	single nucleotide variant	NM_198053.3(CD247):c.329T>A (p.Leu110Gln)	Uncertain significance	GRCh37
+CD3E	4689608	single nucleotide variant	NM_000733.4(CD3E):c.567G>A (p.Glu189=)	Uncertain significance	GRCh37
+CD3D	4695852	single nucleotide variant	NM_000732.6(CD3D):c.266A>G (p.His89Arg)	Uncertain significance	GRCh37
+CD3E	4730755	single nucleotide variant	NM_000733.4(CD3E):c.278G>A (p.Ser93Asn)	Uncertain significance	GRCh37
+CD3G	4753621	single nucleotide variant	NM_000073.3(CD3G):c.494A>G (p.Asp165Gly)	Uncertain significance	GRCh37
+CD3E	4838961	single nucleotide variant	NM_000733.4(CD3E):c.367A>T (p.Met123Leu)	Uncertain significance	GRCh37
+CD247	4881701	single nucleotide variant	NM_198053.3(CD247):c.121A>G (p.Ile41Val)	Uncertain significance	GRCh37
+CD3E	4914206	single nucleotide variant	NM_000733.4(CD3E):c.50-1G>C	Uncertain significance	GRCh37
+CD3E	4914208	single nucleotide variant	NM_000733.4(CD3E):c.208G>A (p.Glu70Lys)	Uncertain significance	GRCh37
+CD3E	4914212	single nucleotide variant	NM_000733.4(CD3E):c.593T>G (p.Leu198Arg)	Uncertain significance	GRCh37
+CD3D	4914213	Deletion	NM_000732.6(CD3D):c.459_470del (p.Asp154_Asp157del)	Uncertain significance	GRCh37
+CD3G	4914216	single nucleotide variant	NM_000073.3(CD3G):c.-18C>T	Uncertain significance	GRCh37
+CD247	4920431	single nucleotide variant	NM_198053.3(CD247):c.484C>T (p.Pro162Ser)	Uncertain significance	GRCh37
+CD247	4920455	single nucleotide variant	NM_198053.3(CD247):c.220-10T>C	Uncertain significance	GRCh37
+CD247	4920466	single nucleotide variant	NM_198053.3(CD247):c.125A>G (p.Tyr42Cys)	Uncertain significance	GRCh37
+CD247	4920485	single nucleotide variant	NM_198053.3(CD247):c.-6G>C	Uncertain significance	GRCh37
+CD3G	5020698	single nucleotide variant	NM_000073.3(CD3G):c.202G>A (p.Asp68Asn)	Uncertain significance	GRCh37
