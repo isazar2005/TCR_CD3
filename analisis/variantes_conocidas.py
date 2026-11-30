@@ -195,6 +195,32 @@ def tirosinas_canonicas_itam(regiones, secuencias):
     return resultado
 
 
+def nucleo_itam(tirosinas, secuencias):
+    """
+    Posiciones del núcleo de cada YxxL/I → {gen: {posición: etiqueta}}.
+    La tirosina (Y) se fosforila y la L/I en Y+3 es parte de lo que reconoce
+    ZAP-70. Cada ITAM tiene dos: el primero (Y1, L/I1) y el segundo (Y2, L/I2).
+    """
+    resultado = {}
+    for gen, posiciones in tirosinas.items():
+        sec = secuencias[gen]
+        ordenadas = sorted(posiciones)
+        for i, y in enumerate(ordenadas):
+            # En cada ITAM las tirosinas van en pares: 1.ª y 2.ª, 3.ª y 4.ª...
+            n = 1 if i % 2 == 0 else 2
+            resultado.setdefault(gen, {})[y] = f"Y{n}"
+            resultado[gen][y + 3] = f"{sec[y + 2]}{n}"   # L o I, en Y+3
+    return resultado
+
+
+def marcar_nucleo(fila, nucleo):
+    """Etiqueta del núcleo del ITAM que cambia la variante ('' si no toca ninguno)."""
+    pos = fila["posicion_proteina"]
+    if pd.isna(pos) or str(fila["hgvs_p"]).endswith("="):
+        return ""   # sin posición, o sinónima (el aminoácido no cambia)
+    return nucleo.get(fila["GeneSymbol"], {}).get(int(pos), "")
+
+
 def anotar_regiones(fila, regiones):
     """Lista de regiones del CSV en las que cae la posición (pueden ser varias)."""
     pos = fila["posicion_proteina"]
@@ -288,13 +314,15 @@ def main():
     tirosinas = tirosinas_canonicas_itam(regiones, secuencias)
     tabla["regiones"] = tabla.apply(anotar_regiones, axis=1, regiones=regiones)
     tabla["tirosina_ITAM"] = tabla.apply(tirosina_itam, axis=1, tirosinas=tirosinas)
+    nucleo = nucleo_itam(tirosinas, secuencias)
+    tabla["nucleo_ITAM"] = tabla.apply(marcar_nucleo, axis=1, nucleo=nucleo)
     tabla["revision_fasta"] = tabla.apply(revisar_fasta, axis=1, secuencias=secuencias)
 
     columnas_salida = [
         "GeneSymbol", "VariationID", "Name", "transcrito", "hgvs_c", "hgvs_p",
         "aa_ref", "posicion_proteina", "consecuencia", "grupo",
         "ClinicalSignificance", "ReviewStatus", "regiones", "tirosina_ITAM",
-        "revision_fasta", "PhenotypeList", "Chromosome", "PositionVCF",
+        "nucleo_ITAM", "revision_fasta", "PhenotypeList", "Chromosome", "PositionVCF",
         "ReferenceAlleleVCF", "AlternateAlleleVCF",
     ]
     SALIDA.mkdir(parents=True, exist_ok=True)
@@ -312,9 +340,10 @@ def main():
         posiciones = ", ".join(f"Y{p}" for p in sorted(tirosinas.get(gen, [])))
         print(f"  {gen}: {posiciones or 'sin secuencia'}  (secuencia de {origen.get(gen, '—')})")
     print(f"Variantes que cambian una de esas tirosinas: {tabla['tirosina_ITAM'].sum()}")
-    itam = tabla[tabla["tirosina_ITAM"]]
+    itam = tabla[tabla["nucleo_ITAM"] != ""]
+    print(f"Variantes en el núcleo del ITAM (Y o L/I de cada YxxL/I): {len(itam)}")
     for _, x in itam.iterrows():
-        print(f"  {x['GeneSymbol']} {x['hgvs_p']} · {x['grupo']}")
+        print(f"  {x['GeneSymbol']} {x['hgvs_p']} · {x['nucleo_ITAM']} · {x['grupo']}")
     print("\nRevisión contra el FASTA canónico:")
     print(tabla["revision_fasta"].value_counts().to_string())
     transcritos = tabla.dropna(subset=["transcrito"]).groupby("GeneSymbol")["transcrito"].unique()

@@ -65,7 +65,9 @@ variantes = pd.DataFrame({
     "grupo": todas_gen["grupo"],
     "clasificacion": todas_gen["ClinicalSignificance"],
     "estrellas": todas_gen["ReviewStatus"].map(ESTRELLAS),
-    "tirosina_ITAM": todas_gen["tirosina_ITAM"],
+    # Núcleo del ITAM: Y o L/I de un YxxL/I ("Y1", "L2"...; vacío si no toca ninguno)
+    "nucleo_ITAM": todas_gen["nucleo_ITAM"].fillna("") if "nucleo_ITAM" in todas_gen
+                   else todas_gen["tirosina_ITAM"].map({True: "Y"}).fillna(""),
     "condicion": todas_gen["PhenotypeList"],
     "cambio_c": todas_gen["hgvs_c"],
     "clinvar_id": todas_gen["VariationID"],
@@ -106,7 +108,7 @@ grupos_elegidos = casillas("Grupo clínico", ETIQUETAS_GRUPO, GRUPOS_POR_DEFECTO
 consecuencias_elegidas = casillas("Consecuencia", ETIQUETAS_CONSECUENCIA,
                                   [c for c in CON_POSICION if c != "sinonima"])
 st.sidebar.subheader("Otros")
-solo_itam = st.sidebar.checkbox("Solo las que cambian una tirosina del ITAM")
+solo_itam = st.sidebar.checkbox("Solo las del núcleo del ITAM (Y o L/I de YxxL/I)")
 
 # Las variantes sin cambio en la proteína (splicing, intrónicas, UTR) no se
 # pueden ubicar en el dibujo: se cuentan aparte
@@ -117,7 +119,7 @@ variantes["posicion_aa"] = variantes["posicion_aa"].astype(int)
 variantes = variantes[variantes["grupo"].isin(grupos_elegidos)
                       & variantes["consecuencia"].isin(consecuencias_elegidas)]
 if solo_itam:
-    variantes = variantes[variantes["tirosina_ITAM"]]
+    variantes = variantes[variantes["nucleo_ITAM"] != ""]
 
 if variantes.empty:
     st.warning("Ninguna variante cumple los filtros elegidos.")
@@ -193,8 +195,8 @@ for consecuencia, grupo in variantes.groupby("consecuencia"):
         x=grupo["posicion_aa"],
         y=grupo["altura"],
         mode="markers",
-        marker=dict(size=[16 if t else 10 for t in grupo["tirosina_ITAM"]],
-                    symbol=["star" if t else "circle" for t in grupo["tirosina_ITAM"]],
+        marker=dict(size=[16 if t else 10 for t in grupo["nucleo_ITAM"]],
+                    symbol=["star" if t else "circle" for t in grupo["nucleo_ITAM"]],
                     color=COLORES_CONSECUENCIA.get(consecuencia, "#888888"),
                     line=dict(width=1, color="white")),
         name=ETIQUETAS_CONSECUENCIA.get(consecuencia, consecuencia),
@@ -228,7 +230,8 @@ fig.update_xaxes(row=2, col=1, title_text="Posición (aminoácido)",
                  range=[0, regiones_gen["fin"].max() + 5])
 
 st.plotly_chart(fig)
-st.caption("★ = la variante cambia una tirosina del ITAM.")
+st.caption("★ = la variante cambia el núcleo de un ITAM: la tirosina (Y) o la L/I "
+           "tres posiciones después, en el patrón YxxL/I.")
 
 # ---------------------------------------------------------------
 # 6. Resumen y tablas
@@ -266,7 +269,7 @@ st.header("Ver una variante en la estructura 3D")
 # 7a. Elegir la variante
 # ---------------------------------------------------------------
 variantes_ordenadas = variantes.reset_index(drop=True)
-etiquetas = [f"{'★ ' if v['tirosina_ITAM'] else ''}{v['cambio_p']}  ·  {v['consecuencia']}  ·  {v['grupo']}"
+etiquetas = [f"{'★ ' if v['nucleo_ITAM'] else ''}{v['cambio_p']}  ·  {v['consecuencia']}  ·  {v['grupo']}"
              for _, v in variantes_ordenadas.iterrows()]
 eleccion = st.selectbox("Variante", range(len(etiquetas)), format_func=lambda i: etiquetas[i])
 variante = variantes_ordenadas.iloc[eleccion]
@@ -494,8 +497,12 @@ with pestana_variante:
                 st.warning("La confianza del modelo en esta zona es baja: el entorno 3D no es confiable.")
             if original == "CYS":
                 st.info("Es una cisteína: si forma un puente disulfuro, el cambio podría romperlo.")
-            if variante["tirosina_ITAM"]:
-                st.info("Es una tirosina del ITAM: sin ella no se puede fosforilar ni unir ZAP-70.")
+            if variante["nucleo_ITAM"].startswith("Y"):
+                st.info(f"Es una tirosina del ITAM ({variante['nucleo_ITAM']}): sin ella no se "
+                        "puede fosforilar ni unir ZAP-70.")
+            elif variante["nucleo_ITAM"]:
+                st.info(f"Es la L/I del YxxL/I ({variante['nucleo_ITAM']}), tres posiciones después "
+                        "de la tirosina: ayuda a que ZAP-70 reconozca el ITAM fosforilado.")
 
             st.caption("El entorno se calcula sobre la cadena sola. En el complejo real, un residuo "
                        "de la superficie puede quedar enterrado en el contacto con otras cadenas.")

@@ -1,0 +1,20 @@
+##fileformat=VCFv4.2
+##reference=GRCh38
+##source=Paciente simulado para probar analisis/reporte.py (variantes reales de ClinVar + 3 casos de control)
+##contig=<ID=chr1>
+##contig=<ID=chr11>
+##contig=<ID=chr17>
+##FILTER=<ID=LowQual,Description="Calidad baja">
+##INFO=<ID=DP,Number=1,Type=Integer,Description="Profundidad total">
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotipo">
+##FORMAT=<ID=DP,Number=1,Type=Integer,Description="Profundidad de la muestra">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	PACIENTE_01
+chr11	118312166	.	G	C	9	LowQual	DP=4	GT:DP	0/1:4
+chr11	118313000	.	C	T	45	PASS	DP=27	GT:DP	0/1:27
+chr11	118313852	.	G	A	60	PASS	DP=38	GT:DP	0/1:38
+chr11	118313876	.	T	C	52	PASS	DP=28	GT:DP	0/1:28
+chr11	118314490	.	A	G	58	PASS	DP=35	GT:DP	0/1:35
+chr11	118339223	.	A	G	55	PASS	DP=33	GT:DP	0/1:33
+chr11	118339837	.	G	T	41	PASS	DP=31	GT:DP	0/1:31
+chr11	118352433	.	C	G	60	PASS	DP=40	GT:DP	1/1:40
+chr17	7676154	.	G	C	60	PASS	DP=44	GT:DP	0/1:44
