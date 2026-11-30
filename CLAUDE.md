@@ -54,7 +54,7 @@ streamlit run interfaz/ver_estructura.py   # modelo de AlphaFold coloreado
 | `interfaz/ver_estructura.py` | Modelo de AlphaFold por pLDDT o por regiones; resalta tirosinas canónicas del ITAM |
 | `interfaz/app.py` | **Desactualizado:** primera prueba con datos inventados. Pendiente: convertirlo en la app principal con menú |
 | `datos/regiones_funcionales/regiones.csv` | Regiones de las 4 proteínas, **curado a mano desde UniProt**. Es la única carpeta de `datos/` que se edita a mano |
-| `datos/referencias/` | FASTA canónicos de UniProt. **Faltan CD3G y CD247** (el código usa la secuencia de AlphaFold mientras tanto) |
+| `datos/referencias/` | FASTA canónicos de UniProt de las 4 proteínas (`<gen>_proteina.fasta`). CD3G y CD247 vienen de la descarga de Bioinformática (`Proyecto_Bioinfo/.../data/reference/`). Si falta uno, el código usa la secuencia de AlphaFold |
 | `datos/estructuras/` | Modelos de AlphaFold `AF-<UniProt>-F1-model_v6.pdb` de las 4 proteínas |
 | `datos/ejemplos/` | Generados: `variantes_conocidas.csv/.vcf`; y `paciente_prueba.vcf` (paciente simulado, 9 variantes) |
 | `datos/clinvar/` | `variant_summary.txt.gz` (ignorado por git). `clinvar_CD3E.tsv` es una exportación vieja que ya no usa nadie |
@@ -84,7 +84,7 @@ streamlit run interfaz/ver_estructura.py   # modelo de AlphaFold coloreado
   | CD3γ | Y160, L163, Y171, L174 |
   | CD3ζ | Y72/L75, Y83/L86, Y111/L114, Y123/I126, Y142/L145, Y153/L156 |
 
-- **Validación de numeración:** ClinVar, UniProt, `regiones.csv` y AlphaFold coinciden en los 4 genes (510 `ok` y 0 desajustes contra FASTA o, para CD3G y CD247, contra la secuencia de AlphaFold).
+- **Validación de numeración:** ClinVar, UniProt, `regiones.csv` y AlphaFold coinciden en los 4 genes (510 `ok` y 0 desajustes contra el FASTA canónico, en los 4 genes; las 4 secuencias son idénticas a las de AlphaFold).
 - **AlphaFold** (monómero por proteína): sirve para Ig-like y transmembrana. La cola citoplasmática (donde están los ITAM) tiene pLDDT bajo y es desordenada: ahí se interpreta con la región, no con la forma 3D.
 - **Genoma (WGS) y no transcriptoma:** los genes CD3 solo se expresan en linfocitos T. Mapear contra **GRCh38 completo** y después extraer la región; mapear solo contra los 4 genes genera variantes falsas. CD3D, CD3E y CD3G están juntos en 11q23.3; CD247 en 1q24.2.
 - **Machine learning:** con los 4 genes no hay datos (3 missense patogénicas y 10 benignas). Plan: Random Forest **entrenado con las missense de todo ClinVar** (patogénica/probablemente patogénica contra benigna/probablemente benigna), con características del cambio de aminoácido (BLOSUM62, Grantham, tamaño, hidrofobicidad, carga, Pro/Gly/Cys, posición relativa), validado con `GroupKFold` por gen y ROC-AUC, y aplicado a las VUS de CD3. Para lo demográfico (sugerencia del profesor): modelo **bayesiano** con datos públicos agregados (prevalencia por población como previa, *odds ratios* de SNP de riesgo del GWAS Catalog y frecuencias de gnomAD). Ojo: las patogénicas de ClinVar en CD3D/E/G causan inmunodeficiencias monogénicas raras (tipo SCID); el riesgo poblacional aplica a SNP comunes (CD247 tiene asociaciones con autoinmunidad), que son otro tipo de variante.
@@ -117,7 +117,7 @@ Copiada tal cual; **todavía no está integrada** al resto del repositorio (tien
 | `Proyecto_Bioinfo/Carpetas_Datos_Generados/proyecto_TCR_CD3/` | Análisis de VUS (ver abajo) |
 | `.../proyecto_TCR_CD3/scripts/` | `analizar_conservacion.py` (hay también un `.py.save`, copia de respaldo del editor), `anotar_regiones.py`, `analizar_cruce.py`, `analizar_cambios_aa.py`, `mapear_posicion_ITAM.py`, `analizar_motivo_ITAM.py` |
 | `.../proyecto_TCR_CD3/datos/` | Tablas intermedias de ClinVar en `.txt`, varias aparentemente duplicadas (`todas_variantes.txt` y `todas_variantes_CD3.txt`, `variantes_GRCh38.txt` y `variantes_GRCh38_CD3.txt`, del mismo tamaño) |
-| `.../proyecto_TCR_CD3/resultados/secuencias/` | FASTA humanos de los 4 genes (**incluye CD3G y CD247**, que faltan en `datos/referencias/`) y ortólogos de **ratón y rata** |
+| `.../proyecto_TCR_CD3/resultados/secuencias/` | FASTA humanos de los 4 genes (de RefSeq, idénticos a los de UniProt) y ortólogos de **ratón y rata** |
 | `.../proyecto_TCR_CD3/resultados/alineamientos/` | Alineamientos MAFFT humano/ratón/rata por gen |
 | `.../proyecto_TCR_CD3/resultados/` | Conservación de las VUS missense, anotación por regiones y las 50 VUS conservadas en ITAM con su mapeo en el motivo |
 
@@ -127,13 +127,14 @@ Para la auditoría: revisar si los scripts corren, de qué archivos dependen (ru
 
 ## Pendientes
 
-**Hecho el 30 de noviembre (auditoría inicial; sin commit todavía)**
+**Hecho el 30 de noviembre (auditoría inicial; commit `172d4f9`, salvo lo marcado)**
 - [x] Auditoría del repositorio y de `Proyecto_Bioinfo/`. Los 2 scripts de `analisis/` y los 5 de Bioinformática corren y reproducen sus salidas.
 - [x] `consecuencia()`: `perdida_inicio` solo para `p.Met1` (antes `p.Met119Thr`, `p.Met158Ile` y `p.Met123Leu` salían como pérdida del inicio y con prioridad Alta).
 - [x] `leer_clinvar()`: acepta símbolos múltiples como `CD3G;LOC126861358` (+3 VUS de CD3G).
 - [x] `nucleo_itam()`: empareja Y1/Y2 dentro de cada ITAM y avisa si un ITAM no tiene exactamente 2 YxxL/I.
 - [x] `prioridad()`: `perdida_stop` → Media ("la proteína se alarga"); `solo_genomica` y `otra` → Media ("revisar a mano"); solo sinónimas, intrónicas y UTR dicen "no cambia la proteína".
 - [x] `ver_variantes.py`: "sin revisión" en lugar de "nan ★" cuando ClinVar no trae nivel de revisión.
+- [x] *(Sin commit todavía.)* `CD3G_proteina.fasta` y `CD247_proteina.fasta` en `datos/referencias/`, copiados de `Proyecto_Bioinfo/.../data/reference/` (UniProt P09693 y P20963, isoforma canónica, 182 y 164 aa). Las 4 proteínas usan ahora "secuencia de FASTA"; `variantes_conocidas.csv` y `.vcf` no cambian.
 
 **Programación**
 - [ ] `reporte.py`, genotipos: con `GT=0/2` marca como heterocigotos los dos ALT (leer GT por índice de alelo); descartar filas `0/0` (hoy salen como variantes); marcar "sin datos de calidad" si QUAL o DP faltan (hoy pasan el filtro).
@@ -158,7 +159,6 @@ Para la auditoría: revisar si los scripts corren, de qué archivos dependen (ru
 - [ ] Bitácoras (a cargo de las compañeras): el informe de VUS ya puede llenar su sección 8 con los scripts; corregir "inmediatamente después de Y" (es Y+3); en "Inicio de Proyecto" completar "[versión]" de BLAST y reescribir las frases en segunda persona copiadas del chat. Falta el script que une conservación y regiones (`VUS_missense_conservacion_regiones_GRCh38_CD3.txt`) y los comandos de ClinVar, ortólogos y MAFFT.
 
 **Datos**
-- [ ] FASTA de CD3G y CD247 en `datos/referencias/`: copiar los de `Proyecto_Bioinfo/.../Proyecto_Bioinfo/data/reference/` (descarga de UniProt; verificado que son idénticos a AlphaFold), como `CD3G_proteina.fasta` y `CD247_proteina.fasta`.
 - [ ] Confirmar transcritos MANE Select en NCBI. ClinVar usa además `NM_000732.4` y `NM_000733.3` en 5 variantes de UTR (su numeración `c.` puede diferir de la versión actual).
 - [ ] `sitios_importantes.csv` (puentes disulfuro, glicosilaciones, fosfositios curados en UniProt).
 - [ ] Confirmar qué son los *Modified residue* de CD247 en UniProt.
