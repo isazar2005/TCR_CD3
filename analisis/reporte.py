@@ -154,6 +154,7 @@ def anotar(vcf, conocidas):
 # 4. Prioridad (reglas simples; base para el puntaje bayesiano más adelante)
 # ---------------------------------------------------------------------------
 TRUNCANTES = {"nonsense", "frameshift", "splicing", "perdida_inicio"}
+SIN_CAMBIO_PROTEINA = {"sinonima", "intronica", "UTR_5", "UTR_3"}
 REGIONES_CLAVE = {"ITAM", "transmembrana", "Ig-like", "peptido_senal"}
 
 
@@ -183,7 +184,12 @@ def prioridad(fila):
         return "Media", f"{consecuencia} en una región clave ({', '.join(sorted(regiones & REGIONES_CLAVE))})"
     if consecuencia in ("missense", "inframe_indel"):
         return "Media", f"{consecuencia} de significado incierto"
-    return "Baja", f"{consecuencia}: no cambia la proteína"
+    if consecuencia == "perdida_stop":
+        return "Media", "Pérdida del codón de parada: la proteína se alarga"
+    if consecuencia in SIN_CAMBIO_PROTEINA:
+        return "Baja", f"{consecuencia}: no cambia la proteína"
+    # solo_genomica u otra: no sabemos qué le pasa a la proteína
+    return "Media", f"{consecuencia}: efecto en la proteína sin determinar (revisar a mano)"
 
 
 ORDEN_PRIORIDAD = ["Alta", "Media", "Baja", "No evaluable", "Fuera de los genes"]

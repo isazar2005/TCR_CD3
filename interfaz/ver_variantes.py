@@ -64,7 +64,9 @@ variantes = pd.DataFrame({
     "consecuencia": todas_gen["consecuencia"],
     "grupo": todas_gen["grupo"],
     "clasificacion": todas_gen["ClinicalSignificance"],
-    "estrellas": todas_gen["ReviewStatus"].map(ESTRELLAS),
+    # Si ClinVar no trae nivel de revisión ("-"), se dice en palabras y no "nan ★"
+    "estrellas": todas_gen["ReviewStatus"].map(ESTRELLAS).map(
+        lambda n: f"{int(n)} ★" if pd.notna(n) else "sin revisión"),
     # Núcleo del ITAM: Y o L/I de un YxxL/I ("Y1", "L2"...; vacío si no toca ninguno)
     "nucleo_ITAM": todas_gen["nucleo_ITAM"].fillna("") if "nucleo_ITAM" in todas_gen
                    else todas_gen["tirosina_ITAM"].map({True: "Y"}).fillna(""),
@@ -202,7 +204,7 @@ for consecuencia, grupo in variantes.groupby("consecuencia"):
         name=ETIQUETAS_CONSECUENCIA.get(consecuencia, consecuencia),
         customdata=grupo[["cambio_p", "clasificacion", "estrellas", "regiones", "condicion"]],
         hovertemplate=("<b>%{customdata[0]}</b><br>%{customdata[1]} "
-                       "(%{customdata[2]} ★)<br>Región: %{customdata[3]}"
+                       "(%{customdata[2]})<br>Región: %{customdata[3]}"
                        "<br>%{customdata[4]}<extra></extra>"),
     ), row=1, col=1)
 

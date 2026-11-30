@@ -84,17 +84,17 @@ streamlit run interfaz/ver_estructura.py   # modelo de AlphaFold coloreado
   | CD3γ | Y160, L163, Y171, L174 |
   | CD3ζ | Y72/L75, Y83/L86, Y111/L114, Y123/I126, Y142/L145, Y153/L156 |
 
-- **Validación de numeración:** ClinVar, UniProt, `regiones.csv` y AlphaFold coinciden en los 4 genes (293 `ok` y 0 desajustes contra FASTA; todas las variantes coinciden con AlphaFold).
+- **Validación de numeración:** ClinVar, UniProt, `regiones.csv` y AlphaFold coinciden en los 4 genes (510 `ok` y 0 desajustes contra FASTA o, para CD3G y CD247, contra la secuencia de AlphaFold).
 - **AlphaFold** (monómero por proteína): sirve para Ig-like y transmembrana. La cola citoplasmática (donde están los ITAM) tiene pLDDT bajo y es desordenada: ahí se interpreta con la región, no con la forma 3D.
 - **Genoma (WGS) y no transcriptoma:** los genes CD3 solo se expresan en linfocitos T. Mapear contra **GRCh38 completo** y después extraer la región; mapear solo contra los 4 genes genera variantes falsas. CD3D, CD3E y CD3G están juntos en 11q23.3; CD247 en 1q24.2.
 - **Machine learning:** con los 4 genes no hay datos (3 missense patogénicas y 10 benignas). Plan: Random Forest **entrenado con las missense de todo ClinVar** (patogénica/probablemente patogénica contra benigna/probablemente benigna), con características del cambio de aminoácido (BLOSUM62, Grantham, tamaño, hidrofobicidad, carga, Pro/Gly/Cys, posición relativa), validado con `GroupKFold` por gen y ROC-AUC, y aplicado a las VUS de CD3. Para lo demográfico (sugerencia del profesor): modelo **bayesiano** con datos públicos agregados (prevalencia por población como previa, *odds ratios* de SNP de riesgo del GWAS Catalog y frecuencias de gnomAD). Ojo: las patogénicas de ClinVar en CD3D/E/G causan inmunodeficiencias monogénicas raras (tipo SCID); el riesgo poblacional aplica a SNP comunes (CD247 tiene asociaciones con autoinmunidad), que son otro tipo de variante.
 
 ## Resultados actuales (ClinVar, noviembre de 2026)
 
-927 variantes en los 4 genes (GRCh38): 68 patogénicas, 500 benignas, 307 VUS, 31 en conflicto y 21 sin clasificar.
+930 variantes en los 4 genes (GRCh38): 68 patogénicas, 500 benignas, 310 VUS, 31 en conflicto y 21 sin clasificar. Son 927 + 3 de CD3G que ClinVar lista como `CD3G;LOC126861358` (incluidas desde el 30 de noviembre).
 
 - Patogénicas: 22 nonsense, 19 *splicing*, 17 frameshift, 4 pérdida del inicio, **solo 3 missense**.
-- **231 missense VUS** (+3 de pérdida del inicio = 234): el aporte principal de la herramienta es ayudar a interpretarlas.
+- **236 missense VUS** (las 234 de Bioinformática + CD3G p.Val124Gly y p.Tyr134His): el aporte principal de la herramienta es ayudar a interpretarlas. Ninguna VUS es de pérdida del inicio (antes se contaban 3 por error: p.Met119Thr, p.Met158Ile, p.Met123Leu).
 - 6 variantes descritas solo en coordenadas genómicas (`solo_genomica`), una patogénica en CD3G (`NC_000011.10:g.118349744_118349760del`).
 - En el núcleo del ITAM: CD3E p.Tyr188Cys (Y1, VUS), CD3D p.Leu152Pro (L1, VUS), CD3G p.Leu174Pro (L2, VUS), CD3G p.Tyr171His (Y2, conflicto), CD3G p.Tyr171Ter (Y2, patogénica), CD3D p.Leu152fs (L1, VUS).
 
@@ -102,7 +102,7 @@ streamlit run interfaz/ver_estructura.py   # modelo de AlphaFold coloreado
 
 **"Inicio de Proyecto 7 Nov" (Bioinformática, María José).** Ambiente `bioinfo` (Python 3.11, pandas, Biopython, requests, BLAST); estructura `data/`, `src/`, `results/`; descarga por API de UniProt (FASTA y JSON) de los 4 genes; conteo de ClinVar con `awk` (927, igual que aquí). Pendiente suyo: OMIM (requiere clave de API; mientras tanto `PhenotypeList` de ClinVar trae la enfermedad).
 
-**Informe de análisis de VUS.** De 307 VUS → 234 missense → conservación con ortólogos y MAFFT (3 especies: 145 conservadas 3/3, 35 en 2/3, 54 no) → 65 en ITAM → **50 conservadas 3/3 y en ITAM** → análisis fisicoquímico → 3 en el núcleo del motivo: CD3D p.Leu152Pro, CD3G p.Leu174Pro, CD3E p.Tyr188Cys. **Los conteos coinciden con `variantes_conocidas.csv`.** Problemas: no hay scripts ni comandos registrados (especies, accesiones, versión y parámetros de MAFFT, regla de "conservado"); 3 especies es poco informativo; dice "residuo inmediatamente después de Y" cuando la L/I está en Y+3; está redactado en tercera persona.
+**Informe de análisis de VUS.** De 307 VUS → 234 missense → conservación con ortólogos y MAFFT (3 especies: 145 conservadas 3/3, 35 en 2/3, 54 no) → 65 en ITAM → **50 conservadas 3/3 y en ITAM** → análisis fisicoquímico → 3 en el núcleo del motivo: CD3D p.Leu152Pro, CD3G p.Leu174Pro, CD3E p.Tyr188Cys. **Sus 234 VUS missense son las mismas de `variantes_conocidas.csv` (verificado por VariationID)**; el CSV tiene además las 2 de `CD3G;LOC126861358`. Problemas: no hay scripts ni comandos registrados (especies, accesiones, versión y parámetros de MAFFT, regla de "conservado"); 3 especies es poco informativo; dice "residuo inmediatamente después de Y" cuando la L/I está en Y+3; está redactado en tercera persona.
 
 Cuando lleguen sus documentos o scripts, van en `documentos/` (por ejemplo `documentos/bioinformatica/`) y se deben integrar al repositorio.
 
@@ -121,26 +121,45 @@ Copiada tal cual; **todavía no está integrada** al resto del repositorio (tien
 | `.../proyecto_TCR_CD3/resultados/alineamientos/` | Alineamientos MAFFT humano/ratón/rata por gen |
 | `.../proyecto_TCR_CD3/resultados/` | Conservación de las VUS missense, anotación por regiones y las 50 VUS conservadas en ITAM con su mapeo en el motivo |
 
-Hay **dos copias más de ClinVar** (`.../datos_crudos/variant_summary.txt.gz.1` y `.../data/clinvar/variant_summary.txt.gz`, 437 MB cada una), ignoradas por git. Es la misma descarga que `datos/clinvar/`; sobran.
+Hay **dos copias más de ClinVar** (`.../datos_crudos/variant_summary.txt.gz.1` y `.../data/clinvar/variant_summary.txt.gz`, 437 MB cada una), ignoradas por git. Son iguales entre sí (versión del 1 de noviembre) pero **no** a la de `datos/clinvar/` (23 de noviembre); dan los mismos 927 registros. Sobran.
 
 Para la auditoría: revisar si los scripts corren, de qué archivos dependen (rutas), cómo definen "conservado", si usan las mismas regiones que `regiones.csv`, y qué parte se puede integrar a `analisis/` como paso reproducible. Las 3 especies son humano, ratón y rata: muy cercanas, por eso "conservado 3/3" es poco informativo; conviene agregar especies más lejanas (ave, anfibio, pez).
 
 ## Pendientes
 
+**Hecho el 30 de noviembre (auditoría inicial; sin commit todavía)**
+- [x] Auditoría del repositorio y de `Proyecto_Bioinfo/`. Los 2 scripts de `analisis/` y los 5 de Bioinformática corren y reproducen sus salidas.
+- [x] `consecuencia()`: `perdida_inicio` solo para `p.Met1` (antes `p.Met119Thr`, `p.Met158Ile` y `p.Met123Leu` salían como pérdida del inicio y con prioridad Alta).
+- [x] `leer_clinvar()`: acepta símbolos múltiples como `CD3G;LOC126861358` (+3 VUS de CD3G).
+- [x] `nucleo_itam()`: empareja Y1/Y2 dentro de cada ITAM y avisa si un ITAM no tiene exactamente 2 YxxL/I.
+- [x] `prioridad()`: `perdida_stop` → Media ("la proteína se alarga"); `solo_genomica` y `otra` → Media ("revisar a mano"); solo sinónimas, intrónicas y UTR dicen "no cambia la proteína".
+- [x] `ver_variantes.py`: "sin revisión" en lugar de "nan ★" cuando ClinVar no trae nivel de revisión.
+
 **Programación**
-- [ ] Auditoría inicial del repositorio (primera tarea en Claude Code).
+- [ ] `reporte.py`, genotipos: con `GT=0/2` marca como heterocigotos los dos ALT (leer GT por índice de alelo); descartar filas `0/0` (hoy salen como variantes); marcar "sin datos de calidad" si QUAL o DP faltan (hoy pasan el filtro).
+- [ ] `reporte.py`, indels: solo coinciden con ClinVar si el VCF está normalizado. Exigirlo en el contrato con Bioinformática (`bcftools norm -m -any -f GRCh38.fa`) y documentarlo.
+- [ ] Pruebas automáticas (`pruebas/`) con los casos límite de la auditoría: multialélica, `0/0`, indel sin normalizar, `p.Met1` contra `p.Met119`.
 - [ ] Reporte en Streamlit: subir un VCF y ver las fichas (usar `generar_reporte` de `analisis/reporte.py`).
 - [ ] App única con menú (`interfaz/app.py`) que junte las páginas.
 - [ ] Juntar `COLORES`, `CARRILES` y `nombre_region` (repetidos en 3 scripts) en un módulo compartido.
+- [ ] Streamlit avisa que `st.components.v1.html` está obsoleto: cambiarlo por `st.iframe` en `ver_variantes.py` y `ver_estructura.py`.
 - [ ] Anotar variantes que no están en ClinVar (coordenada genómica → cambio de proteína; VEP de Ensembl o código propio con el transcrito).
 - [ ] Rango de genes en `reporte.py`: hoy se aproxima con las posiciones de ClinVar; reemplazar por el BED de Bioinformática.
-- [ ] Capa de riesgo: Random Forest de patogenicidad y/o modelo bayesiano.
-- [ ] Integrar los scripts de `Proyecto_Bioinfo/.../proyecto_TCR_CD3/scripts/` (conservación con MAFFT) a `analisis/` y agregar una columna `conservacion`; regla de prioridad "ITAM + conservada".
+- [ ] Capa de riesgo: Random Forest de patogenicidad y/o modelo bayesiano. Usar BLOSUM62/Grantham en vez de la clasificación de `analizar_cambios_aa.py` (dice que Leu→Pro es "misma clase").
+- [ ] README: quitar `pruebas/` (si no se crea) y `app.py` como página principal; agregar `reporte.py`, `ver_variantes.py` y `Proyecto_Bioinfo/`.
 - [ ] Borrar `datos/clinvar/clinvar_CD3E.tsv` (ya no se usa).
 
+**Integración de `Proyecto_Bioinfo/`** (decidido en la auditoría)
+- [ ] `analisis/conservacion.py` a partir de `analizar_conservacion.py`: sin ruta fija (hoy usa `~/proyecto_TCR_CD3`), N especies, huecos contados aparte (no como "no conservado"); columna `conservacion` en `variantes_conocidas.csv`; regla de prioridad "ITAM + conservada".
+- [ ] Ortólogos rehechos en `datos/ortologos/`: la rata de CD247 es `NP_001192233.1` (isoforma 2, sin las posiciones 74–100, incluye Y83/L86) y por eso 13 VUS quedaron en "2/3", 7 de ellas en el ITAM1; el ratón de CD3G también es isoforma 2. Usar isoformas canónicas y agregar especies lejanas (ave, anfibio, pez); alineamiento con script que guarde versión y comando de MAFFT.
+- [ ] Columna `posicion_en_ITAM` (antes de Y1 / entre Y1 y Y2 / después de Y2), idea de `analizar_motivo_ITAM.py`, y resumen tipo `analizar_cruce.py` con `pd.crosstab`.
+- [ ] No integrar: `anotar_regiones.py` y `mapear_posicion_ITAM.py` (repiten `regiones.csv`; la columna `Inmediatamente_despues_de_Y` es Y+1 y es el origen del error del informe), `analizar_cambios_aa.py`, `datos/*.txt` (ya los reproduce `variantes_conocidas.py`).
+- [ ] Borrar el `.py.save` y las 2 copias de `variant_summary` (unos 870 MB).
+- [ ] Bitácoras (a cargo de las compañeras): el informe de VUS ya puede llenar su sección 8 con los scripts; corregir "inmediatamente después de Y" (es Y+3); en "Inicio de Proyecto" completar "[versión]" de BLAST y reescribir las frases en segunda persona copiadas del chat. Falta el script que une conservación y regiones (`VUS_missense_conservacion_regiones_GRCh38_CD3.txt`) y los comandos de ClinVar, ortólogos y MAFFT.
+
 **Datos**
-- [ ] FASTA de CD3G y CD247 en `datos/referencias/` (ya existen en `Proyecto_Bioinfo/.../proyecto_TCR_CD3/resultados/secuencias/`; verificar que sean la canónica de UniProt y copiarlos).
-- [ ] Confirmar transcritos MANE Select en NCBI.
+- [ ] FASTA de CD3G y CD247 en `datos/referencias/`: copiar los de `Proyecto_Bioinfo/.../Proyecto_Bioinfo/data/reference/` (descarga de UniProt; verificado que son idénticos a AlphaFold), como `CD3G_proteina.fasta` y `CD247_proteina.fasta`.
+- [ ] Confirmar transcritos MANE Select en NCBI. ClinVar usa además `NM_000732.4` y `NM_000733.3` en 5 variantes de UTR (su numeración `c.` puede diferir de la versión actual).
 - [ ] `sitios_importantes.csv` (puentes disulfuro, glicosilaciones, fosfositios curados en UniProt).
 - [ ] Confirmar qué son los *Modified residue* de CD247 en UniProt.
 
@@ -148,7 +167,8 @@ Para la auditoría: revisar si los scripts corren, de qué archivos dependen (ru
 - [ ] Datos públicos de Nanopore de humano (genoma). Candidato para validar: HG002 de Genome in a Bottle.
 - [ ] Pipeline: NanoPlot/chopper → minimap2 → samtools (BED) → Clair3 o bcftools → VCF; reporte de cobertura.
 - [ ] Documentar los filtros del llamado de variantes.
-- [ ] Unificar los ambientes `tcrcd3` y `bioinfo` en `environment.yml`.
+- [ ] Unificar los ambientes `tcrcd3` y `bioinfo` en `environment.yml` (agregar `mafft`; fijar versiones).
+- [ ] Entregar el VCF normalizado (`bcftools norm`) y justificar los filtros QUAL/DP para Nanopore (hoy QUAL ≥ 20 y DP ≥ 10 sin justificación; los errores típicos de Nanopore son indels en homopolímeros).
 
 **Por definir**
 - [ ] Confirmar con el profesor que el repositorio puede ser público.

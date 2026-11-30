@@ -52,13 +52,28 @@ AA3 = {
 # ---------------------------------------------------------------------------
 # 1. Leer y filtrar ClinVar
 # ---------------------------------------------------------------------------
+def gen_cd3(simbolos):
+    """
+    El gen CD3 de un GeneSymbol de ClinVar, o None si no hay ninguno.
+    A veces ClinVar lista varios símbolos separados por ";"
+    (ej. "CD3G;LOC126861358": el gen y un elemento regulador que se solapa con él).
+    """
+    for simbolo in str(simbolos).split(";"):
+        if simbolo in GENES:
+            return simbolo
+    return None
+
+
 def leer_clinvar(ruta):
     """Lee ClinVar por pedazos y se queda solo con los 4 genes en GRCh38."""
     pedazos = []
     for pedazo in pd.read_csv(ruta, sep="\t", usecols=COLUMNAS, dtype=str,
                               chunksize=200_000):
-        filtro = (pedazo["Assembly"] == ENSAMBLAJE) & pedazo["GeneSymbol"].isin(GENES)
-        pedazos.append(pedazo[filtro])
+        # Primero un filtro rápido por texto; después se revisa cada símbolo
+        candidatas = pedazo[(pedazo["Assembly"] == ENSAMBLAJE)
+                            & pedazo["GeneSymbol"].str.contains("CD3|CD247", na=False)].copy()
+        candidatas["GeneSymbol"] = candidatas["GeneSymbol"].apply(gen_cd3)
+        pedazos.append(candidatas.dropna(subset=["GeneSymbol"]))
     return pd.concat(pedazos, ignore_index=True)
 
 
@@ -122,7 +137,8 @@ def consecuencia(hgvs_c, hgvs_p):
             return "perdida_stop"  # ej. p.Ter208GlnextTer5: se pierde el codón de parada
         if "Ter" in p or p.endswith("*"):
             return "nonsense"
-        if p.startswith("p.Met1"):
+        # Solo la metionina 1: "p.Met1Val" sí, "p.Met119Thr" no (es missense)
+        if re.match(r"p\.Met1(?!\d)", p):
             return "perdida_inicio"
         if re.search(r"del|ins|dup", p):
             return "inframe_indel"
@@ -177,6 +193,19 @@ def leer_secuencias(regiones):
     return secuencias, origen
 
 
+def tirosinas_yxxl(fila, secuencia):
+    """
+    Posiciones de las tirosinas que siguen el patrón YxxL/I dentro de un ITAM
+    (una fila de regiones.csv), en orden.
+    """
+    posiciones = []
+    for pos in range(fila["inicio"], fila["fin"] + 1):
+        # pos está numerada desde 1; en Python la cadena empieza en 0
+        if secuencia[pos - 1] == "Y" and pos + 2 < len(secuencia) and secuencia[pos + 2] in "LI":
+            posiciones.append(pos)
+    return posiciones
+
+
 def tirosinas_canonicas_itam(regiones, secuencias):
     """
     Tirosinas de los ITAM que siguen el patrón YxxL/I → {gen: {posiciones}}.
@@ -188,26 +217,28 @@ def tirosinas_canonicas_itam(regiones, secuencias):
         sec = secuencias.get(fila["gen"])
         if sec is None:
             continue
-        for pos in range(fila["inicio"], fila["fin"] + 1):
-            # pos está numerada desde 1; en Python la cadena empieza en 0
-            if sec[pos - 1] == "Y" and pos + 2 < len(sec) and sec[pos + 2] in "LI":
-                resultado.setdefault(fila["gen"], set()).add(pos)
+        resultado.setdefault(fila["gen"], set()).update(tirosinas_yxxl(fila, sec))
     return resultado
 
 
-def nucleo_itam(tirosinas, secuencias):
+def nucleo_itam(regiones, secuencias):
     """
     Posiciones del núcleo de cada YxxL/I → {gen: {posición: etiqueta}}.
     La tirosina (Y) se fosforila y la L/I en Y+3 es parte de lo que reconoce
     ZAP-70. Cada ITAM tiene dos: el primero (Y1, L/I1) y el segundo (Y2, L/I2).
+    Se cuenta dentro de cada ITAM, para que un ITAM raro no corra la numeración de los demás.
     """
     resultado = {}
-    for gen, posiciones in tirosinas.items():
-        sec = secuencias[gen]
-        ordenadas = sorted(posiciones)
-        for i, y in enumerate(ordenadas):
-            # En cada ITAM las tirosinas van en pares: 1.ª y 2.ª, 3.ª y 4.ª...
-            n = 1 if i % 2 == 0 else 2
+    for _, fila in regiones[regiones["descripcion"] == "ITAM"].iterrows():
+        gen = fila["gen"]
+        sec = secuencias.get(gen)
+        if sec is None:
+            continue
+        tirosinas = tirosinas_yxxl(fila, sec)
+        if len(tirosinas) != 2:
+            print(f"Aviso: el ITAM de {gen} ({fila['inicio']}–{fila['fin']}) tiene "
+                  f"{len(tirosinas)} YxxL/I; se esperaban 2.")
+        for n, y in enumerate(tirosinas, start=1):
             resultado.setdefault(gen, {})[y] = f"Y{n}"
             resultado[gen][y + 3] = f"{sec[y + 2]}{n}"   # L o I, en Y+3
     return resultado
@@ -314,7 +345,7 @@ def main():
     tirosinas = tirosinas_canonicas_itam(regiones, secuencias)
     tabla["regiones"] = tabla.apply(anotar_regiones, axis=1, regiones=regiones)
     tabla["tirosina_ITAM"] = tabla.apply(tirosina_itam, axis=1, tirosinas=tirosinas)
-    nucleo = nucleo_itam(tirosinas, secuencias)
+    nucleo = nucleo_itam(regiones, secuencias)
     tabla["nucleo_ITAM"] = tabla.apply(marcar_nucleo, axis=1, nucleo=nucleo)
     tabla["revision_fasta"] = tabla.apply(revisar_fasta, axis=1, secuencias=secuencias)
 
