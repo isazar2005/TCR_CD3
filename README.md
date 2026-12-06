@@ -30,13 +30,15 @@ se prueba con un paciente simulado (`datos/ejemplos/paciente_prueba.vcf`).
 | Reporte | `analisis/reporte.py` | Lee un VCF: control de calidad (FILTER, QUAL ≥ 20, DP ≥ 10), cigosidad por alelo, cruce con ClinVar y **prioridad** (Alta, Media, Baja, No evaluable), que considera la región, el núcleo del ITAM y la conservación. Agrega la enfermedad de cada gen y una **interpretación por herencia** (recesiva: portador, posible heterocigoto compuesto o compatible con la enfermedad). Genera un `.csv` y un `.md` con una ficha por variante |
 | Random Forest | `analisis/modelo_patogenicidad.py` | Modelo de patogenicidad entrenado con 187 856 missense de todo ClinVar (sin los genes CD3), con el cambio de aminoácido y la región de la proteína en UniProt. Da la probabilidad de que una missense sea patogénica (columna `prob_rf`). ROC-AUC 0.79 validado por gen, contra 0.67 de Grantham solo |
 | ACMG bayesiano | `analisis/bayes_acmg.py` | Combina la evidencia de cada variante (pérdida de función, núcleo del ITAM, Random Forest calibrado, frecuencia) con el marco bayesiano de ACMG (Tavtigian 2018) en una probabilidad de ser patogénica y una clase. No usa ClinVar: comparado a ciegas con sus 930 variantes, ninguna benigna sale patogénica ni ninguna patogénica sale benigna |
+| Poblaciones | `analisis/poblaciones.py` | Frecuencias de gnomAD v4 de los 4 genes y, con las patogénicas de ClinVar, cuántas personas son **portadoras** (≈ 2q) y cuántas estarían **afectadas** (≈ q²) en cada población. Con la población de origen del paciente, el reporte calcula el riesgo de que su pareja sea portadora y de tener un hijo afectado |
 | VEP | `analisis/vep.py` | Con `--vep`, anota las variantes que **no** están en ClinVar con la API de Ensembl (cambio en la proteína, SIFT, PolyPhen, frecuencia en gnomAD) y comprueba que la REF del VCF sea la de GRCh38. Envía las coordenadas a Ensembl: solo con datos simulados o públicos |
-| Interfaz | `interfaz/app.py` | **App principal**: una sola página con 4 pestañas (reporte, variantes, regiones, estructura) |
+| Interfaz | `interfaz/app.py` | **App principal**: una sola página con 5 pestañas (reporte, variantes, regiones, estructura, poblaciones) |
 | | `interfaz/ver_reporte.py` | Subir un VCF y ver el reporte: resumen, fichas por prioridad y descarga |
 | | `interfaz/ver_variantes.py` | Variantes de ClinVar sobre cada proteína, con filtros y visor 3D |
 | | `interfaz/ver_proteinas.py` | Regiones funcionales en barras |
 | | `interfaz/ver_estructura.py` | Modelo de AlphaFold coloreado por confianza o por región |
-| Pruebas | `pruebas/` | 206 pruebas automáticas con pytest (también de la interfaz), incluida una validación ciega de la prioridad con las patogénicas y benignas de ClinVar |
+| | `interfaz/ver_poblaciones.py` | Portadores por gen y población (gnomAD) |
+| Pruebas | `pruebas/` | 222 pruebas automáticas con pytest (también de la interfaz), incluida una validación ciega de la prioridad con las patogénicas y benignas de ClinVar |
 
 ## Resultados principales (ClinVar, noviembre de 2026)
 
@@ -93,9 +95,12 @@ Desde la carpeta principal del proyecto:
 python analisis/conservacion.py alinear       # conservación (los ortólogos ya están descargados)
 python analisis/modelo_patogenicidad.py descargar   # proteoma de UniProt (una vez)
 python analisis/modelo_patogenicidad.py entrenar    # Random Forest (~1–2 min; solo si cambia ClinVar)
+python analisis/poblaciones.py descargar      # frecuencias de gnomAD (una vez)
 python analisis/variantes_conocidas.py        # → datos/ejemplos/variantes_conocidas.csv
+python analisis/poblaciones.py riesgo         # portadores por gen y población
 python analisis/reporte.py datos/ejemplos/paciente_prueba.vcf   # → resultados/reporte_paciente_prueba.md
 python analisis/reporte.py datos/ejemplos/paciente_variantes_nuevas.vcf --vep   # variantes que no están en ClinVar
+python analisis/reporte.py datos/ejemplos/paciente_prueba.vcf --poblacion=amr   # con riesgo familiar
 
 # 2. Interfaz (se abre en el navegador, http://localhost:8501)
 streamlit run interfaz/app.py
@@ -111,7 +116,7 @@ pytest pruebas/
 - **Bioinformática:** pipeline de Nanopore (NanoPlot/chopper → minimap2 → Clair3 o bcftools), reporte de mapeo y cobertura por gen, justificación de los filtros de calidad para Nanopore.
 - **Programación:**
   - VEP local (sin enviar datos afuera) para pacientes reales.
-- **Capa de riesgo:** pLDDT de AlphaFold y conservación en el Random Forest; riesgo por población con las frecuencias de gnomAD.
+- **Capa de riesgo:** pLDDT de AlphaFold y conservación en el Random Forest; confirmar con el profesor el alcance de lo demográfico.
 
 ## Referencias
 
@@ -120,4 +125,6 @@ pytest pruebas/
 - Jumper J. et al. (2021). Highly accurate protein structure prediction with AlphaFold. *Nature* 596:583-589.
 - Katoh K., Standley D. M. (2013). MAFFT multiple sequence alignment software version 7. *Mol Biol Evol* 30(4):772-780.
 - Richards S. et al. (2015). Standards and guidelines for the interpretation of sequence variants. *Genet Med* 17(5):405-24.
+- Chen S. et al. (2024). A genomic mutational constraint map using variation in 76,156 human genomes. *Nature* 625:92-100 (gnomAD).
+- Tavtigian S. V. et al. (2018). Modeling the ACMG/AMP variant classification guidelines as a Bayesian classification framework. *Genet Med* 20(9):1054-1060.
 - de Saint Basile G. et al. (2004). Severe combined immunodeficiency caused by deficiency in either the delta or the epsilon subunit of CD3. *J Clin Invest* 114(10):1512-7.

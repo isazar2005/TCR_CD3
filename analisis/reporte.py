@@ -32,6 +32,7 @@ from pathlib import Path
 import pandas as pd
 
 import bayes_acmg
+import poblaciones
 import variantes_conocidas
 import vep
 
@@ -214,7 +215,8 @@ def anotar(vcf, conocidas):
     for columna in COLUMNAS_VEP:
         tabla[columna] = None
     tabla["ref_genoma"] = ""
-    return tabla
+    # Frecuencia en gnomAD de cada variante del paciente (para PM2 y BA1)
+    return poblaciones.agregar_frecuencias(tabla)
 
 
 # ---------------------------------------------------------------------------
@@ -438,8 +440,13 @@ def agregar_enfermedades(tabla, enfermedades):
     return tabla
 
 
-def resumen_por_gen(tabla, enfermedades):
-    """Una fila por gen con variantes: enfermedad, herencia, cuántas Alta e interpretación."""
+def resumen_por_gen(tabla, enfermedades, poblacion=None):
+    """
+    Una fila por gen con variantes: enfermedad, herencia, cuántas Alta e interpretación.
+    Si se da la población de origen del paciente (código de gnomAD, p. ej. "amr"),
+    agrega el riesgo para los hijos si la pareja es de esa misma población.
+    """
+    riesgo = poblaciones.leer_riesgo() if poblacion else None
     filas = []
     evaluables = tabla[(tabla["calidad_ok"] == "PASA") & tabla["gen"].notna()]
     for gen, grupo in evaluables.groupby("gen"):
@@ -447,10 +454,16 @@ def resumen_por_gen(tabla, enfermedades):
         if enfermedad is None:
             continue
         estado, explicacion = interpretar_gen(grupo, enfermedad)
-        filas.append({"gen": gen, "enfermedad": enfermedad["Enfermedad_asociada"],
-                      "OMIM": enfermedad["OMIM"], "herencia": enfermedad["Herencia"],
-                      "variantes_alta": int((grupo["prioridad"] == "Alta").sum()),
-                      "interpretacion": ESTADOS_GEN[estado], "explicacion": explicacion})
+        fila = {"gen": gen, "enfermedad": enfermedad["Enfermedad_asociada"],
+                "OMIM": enfermedad["OMIM"], "herencia": enfermedad["Herencia"],
+                "variantes_alta": int((grupo["prioridad"] == "Alta").sum()),
+                "interpretacion": ESTADOS_GEN[estado], "explicacion": explicacion}
+        if riesgo is not None:
+            de_la_poblacion = riesgo[(riesgo["gen"] == gen) & (riesgo["poblacion"] == poblacion)]
+            fila["riesgo_familiar"] = "" if de_la_poblacion.empty else poblaciones.riesgo_familiar(
+                estado, float(de_la_poblacion["q"].iloc[0]),
+                de_la_poblacion["q_es_limite_superior"].iloc[0] in (True, "True"))
+        filas.append(fila)
     return pd.DataFrame(filas)
 
 
@@ -478,6 +491,20 @@ def linea_conservacion(v):
         linea += f" · parecido (BLOSUM62 > 0) en {int(v['cons_similares'])}/{int(v['cons_comparables'])}"
     if v["nota_alineamiento"]:
         linea += f" (ojo: {v['nota_alineamiento']})"
+    return linea
+
+
+def linea_gnomad(v):
+    """Ej.: 'no está en gnomAD' o '0.0004 % (máx. 0.002 % en Latina / americana mezclada)'."""
+    en_gnomad = v.get("en_gnomad")
+    if en_gnomad is None or pd.isna(en_gnomad):
+        return ""
+    if not en_gnomad:
+        return "no está en gnomAD v4"
+    linea = f"{v['af_gnomad']:.4%}"
+    if v.get("poblacion_max"):
+        linea += (f" (máx. {v['af_max_poblacion']:.4%} en "
+                  f"{poblaciones.POBLACIONES.get(v['poblacion_max'], v['poblacion_max'])})")
     return linea
 
 
@@ -544,6 +571,17 @@ def escribir_markdown(tabla, ruta, nombre_vcf):
             lineas.append(f"| {g['gen']} | {g['enfermedad']} ({g['OMIM']}) | {g['herencia']} | "
                           f"{g['variantes_alta']} | {g['interpretacion']} |")
         lineas.append("")
+        poblacion = tabla.attrs.get("poblacion")
+        if poblacion and "riesgo_familiar" in resumen:
+            lineas += [f"### Riesgo familiar (población de origen: "
+                       f"{poblaciones.POBLACIONES.get(poblacion, poblacion)})", "",
+                       "Si la pareja es de la misma población. Calculado con las frecuencias de los "
+                       "alelos patogénicos de ClinVar en gnomAD v4 (Hardy-Weinberg; las poblaciones "
+                       "de gnomAD son grupos de ancestría genética, no nacionalidades).", ""]
+            for _, g in resumen.iterrows():
+                if g["riesgo_familiar"]:
+                    lineas.append(f"- **{g['gen']}** ({g['interpretacion']}): {g['riesgo_familiar']}")
+            lineas.append("")
 
     for p in ORDEN_PRIORIDAD:
         grupo = tabla[tabla["prioridad"] == p]
@@ -577,6 +615,8 @@ def escribir_markdown(tabla, ruta, nombre_vcf):
                 lineas.append(f"- **Cambio de aminoácido:** {linea_cambio(v)}")
             if v["anotada_con"] and v["conservada"]:
                 lineas.append(f"- **Conservación:** {linea_conservacion(v)}")
+            if v["gen"] and linea_gnomad(v):
+                lineas.append(f"- **Frecuencia en gnomAD:** {linea_gnomad(v)}")
             if v["anotada_con"] and linea_acmg(v):
                 lineas.append(f"- **ACMG bayesiano** (no cambia la prioridad): {linea_acmg(v)}")
             if v["enfermedad"]:
@@ -588,11 +628,13 @@ def escribir_markdown(tabla, ruta, nombre_vcf):
     ruta.write_text("\n".join(lineas), encoding="utf-8")
 
 
-def generar_reporte(ruta_vcf, usar_vep=False):
+def generar_reporte(ruta_vcf, usar_vep=False, poblacion=None):
     """
     Todo el proceso para un VCF. Devuelve la tabla (la usa también la interfaz).
     usar_vep=True anota con la API de VEP las variantes que no están en ClinVar
     (envía sus coordenadas a Ensembl). Si la API falla, sigue sin VEP y lo avisa.
+    poblacion: código de gnomAD de la población de origen del paciente (opcional,
+    p. ej. "amr"); agrega el riesgo familiar a la interpretación por gen.
     """
     conocidas = pd.read_csv(VARIANTES_CONOCIDAS)
     vcf = leer_vcf(ruta_vcf)
@@ -623,23 +665,27 @@ def generar_reporte(ruta_vcf, usar_vep=False):
     tabla = agregar_enfermedades(tabla, enfermedades)
     tabla.attrs["descartadas"] = descartadas
     tabla.attrs["aviso_vep"] = aviso_vep
-    tabla.attrs["resumen_genes"] = resumen_por_gen(tabla, enfermedades)
+    tabla.attrs["poblacion"] = poblacion or ""
+    tabla.attrs["resumen_genes"] = resumen_por_gen(tabla, enfermedades, poblacion)
     return tabla
 
 
 def main():
     argumentos = sys.argv[1:]
     usar_vep = "--vep" in argumentos
-    archivos = [a for a in argumentos if a != "--vep"]
-    if len(archivos) != 1:
-        raise SystemExit("Uso: python analisis/reporte.py <archivo.vcf> [--vep]")
+    poblacion = next((a.split("=", 1)[1] for a in argumentos if a.startswith("--poblacion=")), None)
+    archivos = [a for a in argumentos if not a.startswith("--")]
+    uso = ("Uso: python analisis/reporte.py <archivo.vcf> [--vep] [--poblacion=amr]\n"
+           f"Poblaciones: {', '.join(poblaciones.POBLACIONES)}")
+    if len(archivos) != 1 or (poblacion and poblacion not in poblaciones.POBLACIONES):
+        raise SystemExit(uso)
     ruta_vcf = Path(archivos[0])
     if usar_vep:
         print(f"Aviso: {vep.AVISO_PRIVACIDAD}\n")
     if not VARIANTES_CONOCIDAS.exists():
         raise SystemExit(f"Falta {VARIANTES_CONOCIDAS}. Corre primero analisis/variantes_conocidas.py")
 
-    tabla = generar_reporte(ruta_vcf, usar_vep=usar_vep)
+    tabla = generar_reporte(ruta_vcf, usar_vep=usar_vep, poblacion=poblacion)
 
     nombre = ruta_vcf.name.removesuffix(".gz").removesuffix(".vcf")
     SALIDA.mkdir(exist_ok=True)
@@ -659,6 +705,11 @@ def main():
     if not resumen.empty:
         print("\nInterpretación por gen (herencia):")
         print(resumen[["gen", "enfermedad", "variantes_alta", "interpretacion"]].to_string(index=False))
+        if poblacion:
+            print(f"\nRiesgo familiar (pareja de la población {poblaciones.POBLACIONES[poblacion]}):")
+            for _, g in resumen.iterrows():
+                if g["riesgo_familiar"]:
+                    print(f"  {g['gen']}: {g['riesgo_familiar']}")
     print(f"\nGuardado: {SALIDA / f'reporte_{nombre}.csv'}")
     print(f"Guardado: {SALIDA / f'reporte_{nombre}.md'}")
 

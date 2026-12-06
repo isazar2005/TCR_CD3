@@ -25,8 +25,11 @@ ClinVar NO se usa, así que el resultado se puede comparar a ciegas con ClinVar)
   PM4            inserción/deleción sin corrimiento o pérdida del stop         ×4.33
   PP3 / BP4      Random Forest (modelo_patogenicidad.py), con la fuerza que se
                  MIDIÓ en la validación cruzada (datos/modelo/calibracion_rf.csv)
+  PM2_apoyo      la variante no está en gnomAD (poblaciones.py; ClinGen 2020: apoyo),
+                 solo en la región codificante y de splicing (cobertura de exoma)  ×2.08
   BP7            sinónima o intrónica profunda (fuera de la región de splicing) ÷2.08
-  BA1            frecuencia en gnomAD > 5 % (solo VEP): benigna sin más cálculo
+  BA1            frecuencia > 5 % en algún grupo continental de gnomAD (o en la de
+                 VEP): benigna sin más cálculo
 
 No se usan (decisiones del 6 de diciembre): la conservación de 7 especies (en ACMG
 es parte de PP3 y no se puede calibrar: solo existe para CD3) ni la región de
@@ -52,6 +55,11 @@ FACTOR_POR_PUNTO = 350 ** (1 / 8)   # 2.08: un punto de evidencia
 TRUNCANTES = {"nonsense", "frameshift", "splicing"}
 CAMBIO_DE_LONGITUD = {"inframe_indel", "perdida_stop"}
 SIN_EFECTO_PREVISTO = {"sinonima", "intronica"}
+# PM2 (ausente de gnomAD) solo donde los exomas leen: región codificante y bordes de
+# splicing. En intrones profundos y UTR casi no hay cobertura (la mayor parte de gnomAD
+# son exomas), así que "no está" no quiere decir "es rara".
+CON_COBERTURA_DE_EXOMA = {"missense", "nonsense", "frameshift", "inframe_indel", "perdida_inicio",
+                          "perdida_stop", "sinonima", "splicing", "region_splicing"}
 
 
 def fuerza_por_lr(lr):
@@ -95,6 +103,10 @@ def evidencias(fila, calibracion):
     """Lista de (código, factor) de una variante (fila con consecuencia, nucleo_ITAM, prob_rf...)."""
     consecuencia = fila.get("consecuencia")
     lista = []
+    # PM2: ausente de gnomAD. Solo si se sabe (en_gnomad False; vacío = sin datos)
+    # y si la posición tiene cobertura de exoma
+    if fila.get("en_gnomad") is False and consecuencia in CON_COBERTURA_DE_EXOMA:
+        lista.append(("PM2_apoyo", FACTOR["apoyo"]))
     if consecuencia in TRUNCANTES:
         lista.append(("PVS1", FACTOR["muy_fuerte"]))
     elif consecuencia == "perdida_inicio":
@@ -147,8 +159,12 @@ def anotar(tabla):
         if pd.isna(fila.get("consecuencia")) or fila.get("consecuencia") in ("", None):
             textos.append(""), probabilidades.append(pd.NA), clases.append("")
             continue
-        frecuencia = fila.get("frecuencia_gnomad")
-        if pd.notna(frecuencia) and frecuencia > 0.05:
+        # La frecuencia más alta que se conozca: la de un grupo de gnomAD (poblaciones.py)
+        # o la que trae VEP
+        conocidas = [f for f in (fila.get("af_max_poblacion"), fila.get("frecuencia_gnomad"))
+                     if f is not None and pd.notna(f)]
+        frecuencia = max(conocidas) if conocidas else None
+        if frecuencia is not None and frecuencia > 0.05:
             textos.append(f"BA1 (gnomAD {frecuencia:.1%})"), probabilidades.append(0.0)
             clases.append("Benigna")
             continue

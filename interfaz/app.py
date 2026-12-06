@@ -11,6 +11,7 @@ También se puede abrir sola (por ejemplo, streamlit run interfaz/ver_variantes.
 import streamlit as st
 
 import ver_estructura
+import ver_poblaciones
 import ver_proteinas
 import ver_reporte
 import ver_variantes
@@ -38,6 +39,7 @@ with st.expander("Acerca del proyecto"):
 | **Variantes conocidas** | Las 930 variantes de ClinVar sobre cada proteína, con filtros y visor 3D |
 | **Regiones** | Regiones funcionales de las 4 proteínas (UniProt) |
 | **Estructura 3D** | Modelos de AlphaFold coloreados por confianza o por región |
+| **Poblaciones** | Portadores y afectados esperados por gen y población (gnomAD) |
 
 **Flujo**
 
@@ -54,8 +56,9 @@ Santiago Matta Muñoz y María José Oquendo Chavarría.
 # ---------------------------------------------------------------
 # Pestañas: cada una llama a la función mostrar() de su archivo
 # ---------------------------------------------------------------
-pestana_reporte, pestana_variantes, pestana_regiones, pestana_estructura = st.tabs(
-    ["📋 Reporte del paciente", "🧬 Variantes conocidas", "📊 Regiones", "🧊 Estructura 3D"])
+pestana_reporte, pestana_variantes, pestana_regiones, pestana_estructura, pestana_poblaciones = st.tabs(
+    ["📋 Reporte del paciente", "🧬 Variantes conocidas", "📊 Regiones", "🧊 Estructura 3D",
+     "🌍 Poblaciones"])
 
 with pestana_reporte:
     ver_reporte.mostrar()
@@ -65,3 +68,5 @@ with pestana_regiones:
     ver_proteinas.mostrar()
 with pestana_estructura:
     ver_estructura.mostrar()
+with pestana_poblaciones:
+    ver_poblaciones.mostrar()

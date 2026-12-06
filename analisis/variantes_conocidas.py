@@ -577,8 +577,13 @@ def main():
     # (ej. "NC_000011.10:g.118343086G>A"): no hay cambio en el transcrito para leer
     solo_g = tabla["Name"].str.startswith("NC_", na=False) & tabla["hgvs_c"].isna()
     tabla.loc[solo_g, "consecuencia"] = "solo_genomica"
-    # Marco bayesiano de ACMG (no usa la clasificación de ClinVar: se compara a ciegas)
-    import bayes_acmg   # aquí y no arriba: bayes_acmg no se necesita para anotar_proteina
+    # Frecuencia en gnomAD (poblaciones.py) y marco bayesiano de ACMG (no usa la
+    # clasificación de ClinVar: se compara a ciegas). Se importan aquí y no arriba
+    # porque no se necesitan para anotar_proteina (la usa también reporte.py)
+    import bayes_acmg
+    import poblaciones
+    tabla = poblaciones.agregar_frecuencias(tabla, "Chromosome", "PositionVCF",
+                                            "ReferenceAlleleVCF", "AlternateAlleleVCF")
     tabla = bayes_acmg.anotar(tabla)
 
     # Para el resumen de la terminal
@@ -591,6 +596,7 @@ def main():
         "aa_ref", "posicion_proteina", "consecuencia", "grupo",
         "ClinicalSignificance", "ReviewStatus", "regiones", "tirosina_ITAM",
         "nucleo_ITAM", "revision_fasta", *COLUMNAS_CAMBIO, *COLUMNAS_CONSERVACION,
+        "en_gnomad", "af_gnomad", "af_max_poblacion", "poblacion_max",
         "evidencia_acmg", "prob_posterior", "clase_acmg", "PhenotypeList",
         "Chromosome", "PositionVCF", "ReferenceAlleleVCF", "AlternateAlleleVCF",
     ]

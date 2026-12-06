@@ -33,7 +33,7 @@ COLORES_PRIORIDAD = {   # para los encabezados de cada grupo
 # Generar el reporte (se guarda en caché: no se repite si el VCF es el mismo)
 # ---------------------------------------------------------------
 @st.cache_data
-def crear_reporte(nombre, contenido, usar_vep):
+def crear_reporte(nombre, contenido, usar_vep, poblacion):
     """
     generar_reporte() y escribir_markdown() trabajan con archivos, así que el VCF
     subido se guarda en una carpeta temporal. Devuelve la tabla, cuántos alelos se
@@ -42,7 +42,7 @@ def crear_reporte(nombre, contenido, usar_vep):
     with tempfile.TemporaryDirectory() as carpeta:
         ruta_vcf = Path(carpeta) / nombre      # conserva .gz si lo tiene
         ruta_vcf.write_bytes(contenido)
-        tabla = reporte.generar_reporte(ruta_vcf, usar_vep=usar_vep)
+        tabla = reporte.generar_reporte(ruta_vcf, usar_vep=usar_vep, poblacion=poblacion)
         ruta_md = Path(carpeta) / "reporte.md"
         reporte.escribir_markdown(tabla, ruta_md, nombre)
         extras = {clave: tabla.attrs[clave] for clave in ("descartadas", "resumen_genes", "aviso_vep")}
@@ -92,6 +92,8 @@ def ficha(variante):
                          "(no sabe de la conservación ni de la función del ITAM).")
     if variante["conservada"]:
         st.markdown(f"**Conservación:** `{reporte.linea_conservacion(variante)}`")
+    if reporte.linea_gnomad(variante):
+        st.markdown(f"**Frecuencia en gnomAD:** {reporte.linea_gnomad(variante)}")
     if reporte.linea_acmg(variante):
         st.markdown(f"**ACMG bayesiano:** {reporte.linea_acmg(variante)}",
                     help="Marco bayesiano de ACMG (Tavtigian 2018): parte de un 10 % de probabilidad de ser patogénica y cada evidencia la multiplica (apoyo ×2.08, moderada ×4.33, fuerte ×18.7, muy fuerte ×350). No usa la clasificación de ClinVar ni la conservación, y no cambia la prioridad.")
@@ -123,10 +125,17 @@ def mostrar():
                            help=reporte.vep.AVISO_PRIVACIDAD, key="reporte_vep")
     if usar_vep:
         st.warning(reporte.vep.AVISO_PRIVACIDAD, icon="⚠️")
+    opciones = {"": "(sin especificar)", **reporte.poblaciones.POBLACIONES}
+    opciones.pop("ami")   # amish: casi sin datos en estos genes
+    poblacion = st.selectbox(
+        "Población de origen del paciente (opcional)", list(opciones), format_func=opciones.get,
+        key="reporte_poblacion",
+        help="Grupo de ancestría de gnomAD. Si el paciente es portador, se calcula el riesgo para "
+             "sus hijos con una pareja de la misma población. No se guarda ni se envía a ningún lado.")
 
     # 2. Generar el reporte (con caché)
     try:
-        tabla, extras, texto_markdown = crear_reporte(nombre, contenido, usar_vep)
+        tabla, extras, texto_markdown = crear_reporte(nombre, contenido, usar_vep, poblacion or None)
     except Exception as error:   # VCF mal formado, columnas que faltan, etc.
         st.error(f"No se pudo leer `{nombre}` como VCF: {error}")
         return
@@ -164,8 +173,14 @@ def mostrar():
         st.subheader("Interpretación por gen")
         st.caption("Las enfermedades de los 4 genes son autosómicas recesivas: se necesitan las dos "
                    "copias del gen alteradas para que aparezca la enfermedad.")
-        st.dataframe(resumen_genes[["gen", "enfermedad", "OMIM", "variantes_alta", "interpretacion"]]
-                     .rename(columns={"variantes_alta": "variantes Alta", "interpretacion": "interpretación"}),
+        columnas = ["gen", "enfermedad", "OMIM", "variantes_alta", "interpretacion"]
+        if "riesgo_familiar" in resumen_genes:
+            columnas.append("riesgo_familiar")
+            st.caption("Riesgo familiar: si la pareja es de la misma población (frecuencias de gnomAD; "
+                       "ver la pestaña Poblaciones).")
+        st.dataframe(resumen_genes[columnas]
+                     .rename(columns={"variantes_alta": "variantes Alta", "interpretacion": "interpretación",
+                                      "riesgo_familiar": "riesgo familiar"}),
                      hide_index=True)
 
     # ---------------------------------------------------------------

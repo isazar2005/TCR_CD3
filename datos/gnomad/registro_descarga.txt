@@ -1,0 +1,3 @@
+Fecha de descarga: 2026-12-06
+Fuente: API de gnomAD (https://gnomad.broadinstitute.org/api), conjunto gnomad_r4 (gnomAD v4, exomas + genomas sumados)
+Genes: CD3D, CD3E, CD3G, CD247; variantes: 5705
