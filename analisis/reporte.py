@@ -191,7 +191,7 @@ def anotar(vcf, conocidas):
                 "gen", "VariationID", "hgvs_c", "hgvs_p", "posicion_proteina",
                 "consecuencia", "grupo", "ClinicalSignificance", "ReviewStatus",
                 "regiones", "tirosina_ITAM", "nucleo_ITAM", "PhenotypeList",
-                "aa_alt", "blosum62", "grantham", "tipo_cambio",
+                "aa_alt", "blosum62", "grantham", "tipo_cambio", "prob_rf",
                 "aa_ortologos", "cons_iguales", "cons_similares", "cons_comparables", "conservada",
                 "nota_alineamiento"]
     tabla = vcf.merge(conocidas[columnas],
@@ -222,7 +222,7 @@ def anotar(vcf, conocidas):
 COLUMNAS_VEP = ["transcrito_vep", "consecuencia_vep", "sift", "polyphen", "frecuencia_gnomad", "rsid"]
 COLUMNAS_PROTEINA = ["hgvs_c", "hgvs_p", "posicion_proteina", "consecuencia", "regiones",
                      "tirosina_ITAM", "nucleo_ITAM", "aa_alt", "blosum62", "grantham",
-                     "tipo_cambio", "aa_ortologos", "cons_iguales", "cons_similares",
+                     "tipo_cambio", "prob_rf", "aa_ortologos", "cons_iguales", "cons_similares",
                      "cons_comparables", "conservada", "nota_alineamiento"]
 
 
@@ -481,11 +481,15 @@ def linea_conservacion(v):
 
 
 def linea_cambio(v):
-    """Ej.: 'Leu → Pro · BLOSUM62 −3 · Grantham 98 (moderadamente conservador)'. Solo missense."""
+    """Ej.: 'Leu → Pro · BLOSUM62 −3 · Grantham 98 (moderadamente conservador) · Random Forest 0.82'.
+    Solo missense. El Random Forest solo mira el par de aminoácidos (no la posición)."""
     if not v.get("tipo_cambio"):
         return ""
-    return (f"{v['hgvs_p'][2:5]} → {v['aa_alt']} · BLOSUM62 {int(v['blosum62'])} · "
-            f"Grantham {int(v['grantham'])} ({v['tipo_cambio']})")
+    linea = (f"{v['hgvs_p'][2:5]} → {v['aa_alt']} · BLOSUM62 {int(v['blosum62'])} · "
+             f"Grantham {int(v['grantham'])} ({v['tipo_cambio']})")
+    if pd.notna(v.get("prob_rf")):
+        linea += f" · Random Forest {v['prob_rf']:.2f}"
+    return linea
 
 
 def linea_vep(v):

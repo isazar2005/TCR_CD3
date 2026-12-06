@@ -86,7 +86,9 @@ def ficha(variante):
     if reporte.linea_cambio(variante):
         st.markdown(f"**Cambio de aminoácido:** {reporte.linea_cambio(variante)}",
                     help="BLOSUM62: positivo = cambio frecuente en la evolución, negativo = raro. "
-                         "Grantham: distancia fisicoquímica, de 5 (L↔I) a 215 (C↔W).")
+                         "Grantham: distancia fisicoquímica, de 5 (L↔I) a 215 (C↔W). "
+                         "Random Forest: probabilidad de que el cambio sea patogénico, entrenado con "
+                         "las missense de todo ClinVar; solo mira el par de aminoácidos, no la posición.")
     if variante["conservada"]:
         st.markdown(f"**Conservación:** `{reporte.linea_conservacion(variante)}`")
 
@@ -182,7 +184,7 @@ def mostrar():
     # ---------------------------------------------------------------
     with st.expander("Tabla completa"):
         st.dataframe(tabla[["prioridad", "gen", "hgvs_p", "hgvs_c", "consecuencia", "regiones",
-                            "nucleo_ITAM", "blosum62", "grantham", "tipo_cambio", "conservada", "aa_ortologos", "ClinicalSignificance", "cigosidad", "calidad",
+                            "nucleo_ITAM", "blosum62", "grantham", "tipo_cambio", "prob_rf", "conservada", "aa_ortologos", "ClinicalSignificance", "cigosidad", "calidad",
                             "profundidad", "calidad_ok", "motivo"]],
                      hide_index=True)
 

@@ -11,6 +11,7 @@ dependencies:
   - plotly
   - mafft        # alineamientos de ortólogos (analisis/conservacion.py)
   - pytest       # pruebas automáticas (pruebas/)
+  - scikit-learn # Random Forest (analisis/modelo_patogenicidad.py)
   - pip
   - pip:
       - py3Dmol

@@ -31,6 +31,7 @@ REGIONES = Path("datos/regiones_funcionales/regiones.csv")
 REFERENCIAS = Path("datos/referencias")
 ESTRUCTURAS = Path("datos/estructuras")
 CONSERVACION = Path("datos/ortologos/conservacion_por_posicion.csv")
+MODELO = Path("datos/modelo/probabilidad_por_cambio.csv")   # lo genera modelo_patogenicidad.py
 SALIDA = Path("datos/ejemplos")
 
 GENES = ["CD3D", "CD3E", "CD3G", "CD247"]
@@ -433,7 +434,22 @@ def especies_similares(aa_humano, aa_ortologos):
     return sum(1 for aa in aminoacidos if aa != "-" and BLOSUM62[aa_humano][aa] > 0)
 
 
-COLUMNAS_CAMBIO = ["aa_alt", "blosum62", "grantham", "tipo_cambio"]
+COLUMNAS_CAMBIO = ["aa_alt", "blosum62", "grantham", "tipo_cambio", "prob_rf"]
+
+
+def agregar_prob_rf(tabla):
+    """
+    Probabilidad del Random Forest (analisis/modelo_patogenicidad.py) para cada
+    missense. Como el modelo solo usa el par de aminoácidos, basta buscar el par
+    en la tabla de los 380 cambios posibles. Si el modelo no se ha corrido, queda vacía.
+    """
+    if not MODELO.exists():
+        tabla["prob_rf"] = pd.NA
+        return tabla
+    modelo = pd.read_csv(MODELO).set_index(["aa_ref", "aa_alt"])["prob_rf"]
+    claves = zip(tabla["aa_ref"].map(AA3), tabla["aa_alt"].map(AA3))
+    tabla["prob_rf"] = [modelo.get(clave, pd.NA) for clave in claves]
+    return tabla
 
 
 # ---------------------------------------------------------------------------
@@ -535,6 +551,7 @@ def anotar_proteina(tabla):
                        tabla.apply(cambio_aminoacido, axis=1)], axis=1)
     tabla["blosum62"] = tabla["blosum62"].astype("Int64")
     tabla["grantham"] = tabla["grantham"].astype("Int64")
+    tabla = agregar_prob_rf(tabla)
     return agregar_conservacion(tabla)
 
 

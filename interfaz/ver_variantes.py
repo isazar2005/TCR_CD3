@@ -136,6 +136,7 @@ def mostrar():
         "blosum62": todas_gen["blosum62"].astype("Int64"),
         "grantham": todas_gen["grantham"].astype("Int64"),
         "tipo_cambio": todas_gen["tipo_cambio"].fillna(""),
+        "prob_rf": todas_gen["prob_rf"],   # Random Forest (analisis/modelo_patogenicidad.py)
         # Conservación (analisis/conservacion.py): aminoácido en ratón, rata, vaca, pollo, rana y fugu
         "aa_ortologos": todas_gen["aa_ortologos"],
         "cons_iguales": todas_gen["cons_iguales"],
@@ -483,9 +484,13 @@ def mostrar_variante_3d(variantes, regiones_gen, gen):
                     st.write(f"- Nuevo: {PROPIEDADES.get(nuevo, nuevo)}")
                 if variante["tipo_cambio"]:
                     st.markdown(f"- Cambio: BLOSUM62 **{variante['blosum62']}** · Grantham "
-                             f"**{variante['grantham']}** ({variante['tipo_cambio']})",
+                             f"**{variante['grantham']}** ({variante['tipo_cambio']})"
+                             + (f" · Random Forest **{variante['prob_rf']:.2f}**"
+                                if pd.notna(variante["prob_rf"]) else ""),
                              help="BLOSUM62: positivo = cambio frecuente en la evolución, negativo = raro. "
-                                  "Grantham: distancia fisicoquímica, de 5 (L↔I) a 215 (C↔W).")
+                                  "Grantham: distancia fisicoquímica, de 5 (L↔I) a 215 (C↔W). "
+                                  "Random Forest: probabilidad de que el cambio sea patogénico, "
+                                  "entrenado con todo ClinVar; no mira la posición.")
                 st.write(f"- Región: {variante['regiones'] or 'sin región anotada'}")
                 if variante["conservada"]:
                     st.write(f"- Conservación: `{variante['aa_ortologos']}` · idéntico en "
