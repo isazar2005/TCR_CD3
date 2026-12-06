@@ -688,3 +688,37 @@ Coincide con el conteo de Bioinformática.
 
 - [ ] Unificar los ambientes `tcrcd3` y `bioinfo` en `environment.yml`.
 - [ ] Confirmar con el profesor que no hay problema con que el repositorio sea público.
+---
+
+# 6 de Diciembre del 2026
+
+## Splicing con los exones MANE de Bioinformática
+
+Bioinformática entregó las coordenadas de los exones de los 4 genes en su transcrito MANE Select (`exones_MANE_GRCh38.tsv` y `.bed`, sacadas de Ensembl REST) y una clasificación de splicing de las 68 patogénicas y las 500 benignas de ClinVar (`clasificar_splicing_mane_1.py`). Se agregaron al repositorio tal como llegaron, en `Proyecto_Bioinfo/`.
+
+### Comprobaciones antes de usarlos
+
+- Las 329 variantes intrónicas de una base con notación `c.N±k` quedan, con esas coordenadas, exactamente a ±k del borde, teniendo en cuenta la hebra (CD3D y CD247 están en la hebra −). Las 482 codificantes de una base caen dentro de un exón. Las coordenadas están bien.
+- CD3D c.274+5G>A sale en la región de splicing; CD3G c.70_79+5del y la deleción de 17 pb `NC_000011.10:g.118349744_118349760del` cruzan el borde exón-intrón.
+
+### Qué se cambió
+
+Hasta ahora el splicing se reconocía leyendo la notación `c.` (`consecuencia_intronica()`, del 5 de diciembre). Eso deja tres huecos: las bases del exón junto al borde, las variantes que ClinVar describe solo en coordenadas genómicas, y las del VCF de un paciente que no se anotan con VEP. Con los exones se puede ubicar cualquier variante por su posición.
+
+- Nueva función `ubicar_en_transcrito()` en `variantes_conocidas.py` (copia del TSV en `datos/referencias/`). Categorías: sitio canónico (±1/±2 o deleción que cruza el borde), región de splicing, borde del exón (1 a 3 bases), exónica, intrónica, `upstream` y `downstream`.
+- Si la proteína cambia, manda esa consecuencia: CD247 p.Gln101Ter está en la primera base del exón 5 y sigue siendo nonsense; el reporte agrega una nota de que está junto a un borde de splicing.
+- **Se mantuvo nuestra ventana de región de splicing** (donador +3 a +6, aceptor −3) y no la de Bioinformática (+3 a +8, −3 a −8). En ClinVar, el donador +7/+8 y el aceptor −4 a −8 tienen 66 benignas y ninguna patogénica: subirlas a prioridad Media llenaría el reporte de falsas alarmas. Las 1 a 3 bases del exón junto al borde solo se anotan (son 6 benignas y 1 patogénica que ya es nonsense).
+- El primer exón no tiene aceptor ni el último donador: ahí empieza y termina el ARN. El script de Bioinformática sí los marca, y por eso clasifica CD3E c.-112G>A (en el promotor) como región de splicing.
+
+### Resultados
+
+- La deleción de 17 pb de CD3G, patogénica, era `solo_genomica` (prioridad Media). Ahora es `splicing` (Alta); las otras 5 `solo_genomica` están en el promotor (`upstream`, Baja).
+- Validación a ciegas (se oculta la clasificación de ClinVar):
+
+  | | Alta | Media | Baja |
+  |---|---|---|---|
+  | Patogénicas (68) | 64 (antes 63) | 4 (antes 5) | 0 |
+  | Benignas (500) | 0 | 11 (antes 17) | 489 (antes 483) |
+
+- Contra la clasificación de Bioinformática coinciden 501 de 568. Las 67 diferencias son benignas: 66 por la ventana más ancha y CD3E c.-112G>A.
+- 247 pruebas automáticas (25 nuevas en `pruebas/test_splicing_mane.py`).
