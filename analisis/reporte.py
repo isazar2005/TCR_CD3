@@ -181,7 +181,9 @@ def anotar(vcf, conocidas):
     columnas = ["cromosoma", "posicion", "ReferenceAlleleVCF", "AlternateAlleleVCF",
                 "gen", "VariationID", "hgvs_c", "hgvs_p", "posicion_proteina",
                 "consecuencia", "grupo", "ClinicalSignificance", "ReviewStatus",
-                "regiones", "tirosina_ITAM", "nucleo_ITAM", "PhenotypeList"]
+                "regiones", "tirosina_ITAM", "nucleo_ITAM", "PhenotypeList",
+                "aa_ortologos", "cons_iguales", "cons_comparables", "conservada",
+                "nota_alineamiento"]
     tabla = vcf.merge(conocidas[columnas],
                       left_on=["cromosoma", "posicion", "ref", "alt"],
                       right_on=["cromosoma", "posicion", "ReferenceAlleleVCF", "AlternateAlleleVCF"],
@@ -194,6 +196,8 @@ def anotar(vcf, conocidas):
     tabla.loc[sin_gen, "gen"] = tabla[sin_gen].apply(gen_por_posicion, axis=1, rangos=rangos)
     tabla["tirosina_ITAM"] = tabla["tirosina_ITAM"].fillna(False).astype(bool)
     tabla["nucleo_ITAM"] = tabla["nucleo_ITAM"].fillna("")
+    tabla["conservada"] = tabla["conservada"].fillna("")
+    tabla["nota_alineamiento"] = tabla["nota_alineamiento"].fillna("")
     return tabla
 
 
@@ -203,6 +207,17 @@ def anotar(vcf, conocidas):
 TRUNCANTES = {"nonsense", "frameshift", "splicing", "perdida_inicio"}
 SIN_CAMBIO_PROTEINA = {"sinonima", "intronica", "UTR_5", "UTR_3"}
 REGIONES_CLAVE = {"ITAM", "transmembrana", "Ig-like", "peptido_senal"}
+# Regiones donde una missense en una posición conservada sube a Alta (decidido el
+# 5 de diciembre). La conservación solo SUBE la prioridad, nunca la baja: las 3
+# missense patogénicas de ClinVar (CD247 p.Gln70) están en una posición variable.
+REGIONES_CONSERVADAS_ALTA = {"ITAM", "transmembrana", "Ig-like"}
+
+
+def texto_conservacion(fila):
+    """'idéntico en 6/6 especies' o '' si no hay datos."""
+    if pd.isna(fila.get("cons_comparables")) or fila.get("conservada", "") == "":
+        return ""
+    return f"idéntico en {int(fila['cons_iguales'])}/{int(fila['cons_comparables'])} especies"
 
 
 def prioridad(fila):
@@ -227,6 +242,13 @@ def prioridad(fila):
         return "Baja", "Clasificada como benigna en ClinVar"
     if consecuencia in TRUNCANTES:
         return "Alta", f"Variante {consecuencia}: probablemente destruye la proteína"
+    conservada = fila.get("conservada", "") == "si"
+    if consecuencia == "missense" and conservada and regiones & REGIONES_CONSERVADAS_ALTA:
+        cuales = ", ".join(sorted(regiones & REGIONES_CONSERVADAS_ALTA))
+        return "Alta", (f"missense en una región clave ({cuales}) y en una posición conservada "
+                        f"({texto_conservacion(fila)})")
+    if consecuencia == "missense" and conservada:
+        return "Media", f"missense en una posición conservada ({texto_conservacion(fila)})"
     if consecuencia in ("missense", "inframe_indel") and regiones & REGIONES_CLAVE:
         return "Media", f"{consecuencia} en una región clave ({', '.join(sorted(regiones & REGIONES_CLAVE))})"
     if consecuencia in ("missense", "inframe_indel"):
@@ -251,6 +273,19 @@ def texto(valor, si_falta="—"):
     if isinstance(valor, float) and valor.is_integer():
         return str(int(valor))
     return str(valor).replace("helice", "transmembrana")
+
+
+NOMBRES_CONSERVADA = {"si": "conservada", "no": "no conservada",
+                      "pocas_especies": "pocas especies comparables"}
+
+
+def linea_conservacion(v):
+    """Ej.: 'Mm:L Rn:L Bt:L Gg:L Xt:L Tr:L · idéntico en 6/6 especies → conservada'."""
+    linea = (f"{v['aa_ortologos']} · {texto_conservacion(v)} → "
+             f"{NOMBRES_CONSERVADA.get(v['conservada'], v['conservada'])}")
+    if v["nota_alineamiento"]:
+        linea += f" (ojo: {v['nota_alineamiento']})"
+    return linea
 
 
 def escribir_markdown(tabla, ruta, nombre_vcf):
@@ -292,6 +327,8 @@ def escribir_markdown(tabla, ruta, nombre_vcf):
                     f"(https://www.ncbi.nlm.nih.gov/clinvar/variation/{int(v['VariationID'])}/)",
                     f"- **Condición asociada:** {texto(v['PhenotypeList'])}",
                 ]
+                if v["conservada"]:
+                    lineas.append(f"- **Conservación:** {linea_conservacion(v)}")
             lineas.append("")
     ruta.write_text("\n".join(lineas), encoding="utf-8")
 

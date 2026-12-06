@@ -327,8 +327,32 @@ def escribir_vcf(tabla, ruta):
 COLUMNAS_CONSERVACION = [
     "aa_ortologos", "cons_iguales", "cons_comparables", "cons_huecos",
     "cons_iguales_mamiferos", "cons_comparables_mamiferos", "conservacion",
-    "nota_alineamiento",
+    "conservada", "nota_alineamiento",
 ]
+
+# Regla de "posición conservada" (decidida el 5 de diciembre, mirando la distribución):
+# el aminoácido humano es idéntico en TODAS las especies comparables (sin hueco),
+# y hay al menos 5 comparables de 6. Con 5 se permite un solo hueco, así que siempre
+# hay al menos 2 especies no mamíferas comparables (los mamíferos son solo 3).
+# Resultado con ClinVar (nov. 2026): 28 de 236 VUS missense y 1 de 10 benignas.
+MINIMO_COMPARABLES = 5
+
+
+def posicion_conservada(fila):
+    """
+    'si'             todas las especies comparables iguales al humano (y ≥ MINIMO_COMPARABLES)
+    'no'             al menos una especie comparable tiene otro aminoácido
+    'pocas_especies' hay menos de MINIMO_COMPARABLES especies comparables: no se decide
+    ''               la variante no tiene posición en la proteína o no hay conservación
+    Una posición 'no' conservada NO indica que la variante sea benigna: las 3 missense
+    patogénicas de ClinVar (CD247 p.Gln70) están en una posición variable.
+    """
+    iguales, comparables = fila["cons_iguales"], fila["cons_comparables"]
+    if pd.isna(comparables):
+        return ""
+    if comparables < MINIMO_COMPARABLES:
+        return "pocas_especies"
+    return "si" if iguales == comparables else "no"
 
 
 def agregar_conservacion(tabla):
@@ -341,6 +365,7 @@ def agregar_conservacion(tabla):
               f"(correr: python analisis/conservacion.py alinear)")
         for columna in COLUMNAS_CONSERVACION:
             tabla[columna] = pd.NA
+        tabla["conservada"] = ""
         return tabla
 
     conservacion = pd.read_csv(CONSERVACION, keep_default_na=False, na_values=[""])
@@ -359,6 +384,7 @@ def agregar_conservacion(tabla):
         if columna.startswith("cons_"):
             unida[columna] = unida[columna].astype("Int64")
     unida["nota_alineamiento"] = unida["nota_alineamiento"].fillna("")
+    unida["conservada"] = unida.apply(posicion_conservada, axis=1)
     return unida.drop(columns="aa_humano")
 
 

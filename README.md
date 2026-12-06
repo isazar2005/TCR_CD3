@@ -27,13 +27,13 @@ se prueba con un paciente simulado (`datos/ejemplos/paciente_prueba.vcf`).
 |---|---|---|
 | Variantes conocidas | `analisis/variantes_conocidas.py` | Filtra ClinVar (4 genes, GRCh38) y clasifica cada variante: consecuencia (missense, nonsense, *splicing*…), región de la proteína, **núcleo del ITAM** (la Y y la L/I en Y+3 de cada YxxL/I) y conservación. Verifica la numeración contra UniProt y AlphaFold |
 | Conservación | `analisis/conservacion.py` | Descarga ortólogos de 6 especies (ratón, rata, vaca, pollo, *Xenopus tropicalis*, fugu), los alinea con MAFFT y calcula, posición por posición, cuántas especies tienen el mismo aminoácido que el humano |
-| Reporte | `analisis/reporte.py` | Lee un VCF: control de calidad (FILTER, QUAL ≥ 20, DP ≥ 10), cigosidad por alelo, cruce con ClinVar y **prioridad** (Alta, Media, Baja, No evaluable). Genera un `.csv` y un `.md` con una ficha por variante |
+| Reporte | `analisis/reporte.py` | Lee un VCF: control de calidad (FILTER, QUAL ≥ 20, DP ≥ 10), cigosidad por alelo, cruce con ClinVar y **prioridad** (Alta, Media, Baja, No evaluable), que considera la región, el núcleo del ITAM y la conservación. Genera un `.csv` y un `.md` con una ficha por variante |
 | Interfaz | `interfaz/app.py` | **App principal** con menú que junta todas las páginas |
 | | `interfaz/ver_reporte.py` | Subir un VCF y ver el reporte: resumen, fichas por prioridad y descarga |
 | | `interfaz/ver_variantes.py` | Variantes de ClinVar sobre cada proteína, con filtros y visor 3D |
 | | `interfaz/ver_proteinas.py` | Regiones funcionales en barras |
 | | `interfaz/ver_estructura.py` | Modelo de AlphaFold coloreado por confianza o por región |
-| Pruebas | `pruebas/` | 77 pruebas automáticas con pytest |
+| Pruebas | `pruebas/` | 94 pruebas automáticas con pytest |
 
 ## Resultados principales (ClinVar, noviembre de 2026)
 
@@ -41,6 +41,7 @@ se prueba con un paciente simulado (`datos/ejemplos/paciente_prueba.vcf`).
 - De las 68 patogénicas, **solo 3 son missense**; casi todas destruyen la proteína (nonsense, *frameshift*, *splicing*).
 - **236 VUS missense**: interpretarlas es el aporte principal de la herramienta. 65 están en un ITAM, pero solo **11 tienen un aminoácido idéntico en las 6 especies**, entre ellas las 3 que cambian el núcleo del motivo: CD3D p.Leu152Pro, CD3G p.Leu174Pro y CD3E p.Tyr188Cys.
 - Comparar solo con ratón y rata dice poco (57 de esas 65 VUS están conservadas en ambos); las especies lejanas son las que separan.
+- **Regla de conservación:** una posición es *conservada* si todas las especies comparables tienen el aminoácido humano y hay al menos 5 de 6 comparables. Cumplen 28 de 236 VUS, 1 de 10 benignas y ninguna de las 3 patogénicas. Una missense conservada en ITAM, transmembrana o Ig-like sube a prioridad **Alta** (19 VUS, además de las 3 del núcleo del ITAM). La conservación nunca baja la prioridad: las 3 missense patogénicas conocidas (CD247 p.Gln70) están en una posición variable.
 
 ## Estructura
 
@@ -102,7 +103,6 @@ pytest pruebas/
 
 - **Bioinformática:** pipeline de Nanopore (NanoPlot/chopper → minimap2 → Clair3 o bcftools), reporte de mapeo y cobertura por gen, justificación de los filtros de calidad para Nanopore.
 - **Programación:**
-  - usar la conservación en la prioridad, con una regla justificada;
   - anotar las variantes que no están en ClinVar.
 - **Opcional:** modelo de riesgo (Random Forest entrenado con las missense de ClinVar y/o modelo bayesiano con datos poblacionales).
 

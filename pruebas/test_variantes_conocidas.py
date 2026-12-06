@@ -126,3 +126,27 @@ def test_revisar_fasta(regiones_y_secuencias):
     mal = {"GeneSymbol": "CD3E", "posicion_proteina": 188, "aa_ref": "Gly"}
     assert vc.revisar_fasta(bien, secuencias) == "ok"
     assert vc.revisar_fasta(mal, secuencias) == "NO_COINCIDE"
+
+
+# ---------------------------------------------------------------------------
+# Regla de posición conservada: todas las comparables iguales y ≥ 5 de 6
+# ---------------------------------------------------------------------------
+@pytest.mark.parametrize("iguales, comparables, esperada", [
+    (6, 6, "si"),
+    (5, 5, "si"),               # un hueco: todavía se decide
+    (5, 6, "no"),               # una especie distinta basta
+    (2, 6, "no"),               # como CD247 p.Gln70 (patogénica)
+    (4, 4, "pocas_especies"),   # dos huecos: no se decide
+    (None, None, ""),           # sin datos de conservación
+])
+def test_posicion_conservada(iguales, comparables, esperada):
+    fila = pd.Series({"cons_iguales": iguales, "cons_comparables": comparables})
+    assert vc.posicion_conservada(fila) == esperada
+
+
+def test_ninguna_patogenica_missense_es_conservada():
+    # Recordatorio de por qué la conservación solo SUBE la prioridad
+    tabla = pd.read_csv("datos/ejemplos/variantes_conocidas.csv", keep_default_na=False)
+    patogenicas = tabla[(tabla["consecuencia"] == "missense") & (tabla["grupo"] == "Patogenica")]
+    assert len(patogenicas) == 3
+    assert set(patogenicas["conservada"]) == {"no"}

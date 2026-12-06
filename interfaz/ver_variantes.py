@@ -72,6 +72,11 @@ variantes = pd.DataFrame({
     "condicion": todas_gen["PhenotypeList"],
     "cambio_c": todas_gen["hgvs_c"],
     "clinvar_id": todas_gen["VariationID"],
+    # Conservación (analisis/conservacion.py): aminoácido en ratón, rata, vaca, pollo, rana y fugu
+    "aa_ortologos": todas_gen.get("aa_ortologos"),
+    "cons_iguales": todas_gen.get("cons_iguales"),
+    "cons_comparables": todas_gen.get("cons_comparables"),
+    "conservada": todas_gen["conservada"].fillna("") if "conservada" in todas_gen else "",
 })
 
 # ---------------------------------------------------------------
@@ -95,6 +100,9 @@ ETIQUETAS_CONSECUENCIA = {
     "sinonima": "Sinónima",
 }
 GRUPOS_POR_DEFECTO = ["Patogenica", "Conflicto", "VUS"]
+# Regla de analisis/variantes_conocidas.py: todas las especies comparables iguales, ≥ 5 de 6
+NOMBRES_CONSERVADA = {"si": "conservada", "no": "no conservada",
+                      "pocas_especies": "pocas especies comparables"}
 
 
 def casillas(titulo, etiquetas, marcadas):
@@ -484,6 +492,10 @@ with pestana_variante:
             if nuevo and nuevo != original:
                 st.write(f"- Nuevo: {PROPIEDADES.get(nuevo, nuevo)}")
             st.write(f"- Región: {variante['regiones'] or 'sin región anotada'}")
+            if variante["conservada"]:
+                st.write(f"- Conservación: `{variante['aa_ortologos']}` · idéntico en "
+                         f"{int(variante['cons_iguales'])}/{int(variante['cons_comparables'])} especies "
+                         f"→ **{NOMBRES_CONSERVADA[variante['conservada']]}**")
             st.write(f"- Entorno: **{entorno}** ({cercanos} aminoácidos cercanos)")
             st.write(f"- Vecinos a menos de 5 Å: {len(vecinos)}")
             st.write(f"- Confianza del modelo (pLDDT): **{plddt[posicion]:.0f}**")

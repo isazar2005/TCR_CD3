@@ -121,6 +121,8 @@ def ficha(variante):
     st.markdown(f"**ClinVar:** {variante['ClinicalSignificance']} ({texto(variante['ReviewStatus'])}) · "
                 f"[VariationID {id_clinvar}](https://www.ncbi.nlm.nih.gov/clinvar/variation/{id_clinvar}/)")
     st.markdown(f"**Condición asociada:** {texto(variante['PhenotypeList'])}")
+    if variante["conservada"]:
+        st.markdown(f"**Conservación:** `{reporte.linea_conservacion(variante)}`")
 
 
 for prioridad in reporte.ORDEN_PRIORIDAD:
@@ -141,6 +143,6 @@ for prioridad in reporte.ORDEN_PRIORIDAD:
 # ---------------------------------------------------------------
 with st.expander("Tabla completa"):
     st.dataframe(tabla[["prioridad", "gen", "hgvs_p", "hgvs_c", "consecuencia", "regiones",
-                        "nucleo_ITAM", "ClinicalSignificance", "cigosidad", "calidad",
+                        "nucleo_ITAM", "conservada", "aa_ortologos", "ClinicalSignificance", "cigosidad", "calidad",
                         "profundidad", "calidad_ok", "motivo"]],
                  hide_index=True)

@@ -84,7 +84,8 @@ def test_sin_datos_de_calidad_no_pasa(calidad, profundidad, falta):
 # ---------------------------------------------------------------------------
 def fila_prioridad(**cambios):
     fila = {"calidad_ok": "PASA", "gen": "CD3E", "en_clinvar": True, "grupo": "VUS",
-            "consecuencia": "missense", "regiones": "", "nucleo_ITAM": ""}
+            "consecuencia": "missense", "regiones": "", "nucleo_ITAM": "",
+            "conservada": "", "cons_iguales": None, "cons_comparables": None}
     fila.update(cambios)
     return pd.Series(fila)
 
@@ -105,6 +106,31 @@ def fila_prioridad(**cambios):
 def test_prioridad(cambios, esperada):
     prioridad, _motivo = reporte.prioridad(fila_prioridad(**cambios))
     assert prioridad == esperada
+
+
+CONSERVADA = {"conservada": "si", "cons_iguales": 6, "cons_comparables": 6}
+NO_CONSERVADA = {"conservada": "no", "cons_iguales": 2, "cons_comparables": 6}
+
+
+@pytest.mark.parametrize("cambios, esperada", [
+    ({"regiones": "citoplasmatico;ITAM", **CONSERVADA}, "Alta"),
+    ({"regiones": "helice", **CONSERVADA}, "Alta"),            # transmembrana
+    ({"regiones": "extracelular;Ig-like", **CONSERVADA}, "Alta"),
+    ({"regiones": "peptido_senal", **CONSERVADA}, "Media"),    # clave, pero no sube por conservación
+    ({"regiones": "citoplasmatico", **CONSERVADA}, "Media"),
+    ({"regiones": "citoplasmatico;ITAM", **NO_CONSERVADA}, "Media"),   # no baja
+    ({"regiones": "citoplasmatico;ITAM", "conservada": "pocas_especies"}, "Media"),
+    ({"regiones": "citoplasmatico;ITAM", "grupo": "Benigna", **CONSERVADA}, "Baja"),
+    ({"regiones": "citoplasmatico;ITAM", "grupo": "Patogenica", **NO_CONSERVADA}, "Alta"),
+])
+def test_prioridad_con_conservacion(cambios, esperada):
+    prioridad, _motivo = reporte.prioridad(fila_prioridad(**cambios))
+    assert prioridad == esperada
+
+
+def test_motivo_dice_la_conservacion():
+    _prioridad, motivo = reporte.prioridad(fila_prioridad(regiones="ITAM", **CONSERVADA))
+    assert "posición conservada (idéntico en 6/6 especies)" in motivo
 
 
 def test_nucleo_gana_a_benigna():
