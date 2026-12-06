@@ -93,8 +93,15 @@ def test_reporte_con_vep(sin_internet):
 def test_sin_vep_quedan_sin_anotar():
     tabla = reporte.generar_reporte(VCF_NUEVAS)   # sin --vep no se consulta nada
     assert (tabla["anotada_con"] == "").all()
-    assert set(tabla["prioridad"]) == {"Media"}
-    assert tabla["motivo"].str.contains("correr con --vep").all()
+    # Las 3 de los exones quedan pendientes de VEP; las 2 intrónicas (118313000, la
+    # buena y la de REF falsa) ya se ubican con los exones MANE: intrónicas profundas
+    exonicas = tabla[tabla["splicing_mane"] == "exonica"]
+    assert len(exonicas) == 3
+    assert (exonicas["prioridad"] == "Media").all()
+    assert exonicas["motivo"].str.contains("correr con --vep").all()
+    intronicas = tabla[tabla["posicion"] == 118313000]
+    assert (intronicas["prioridad"] == "Baja").all()
+    assert intronicas["posicion_splicing"].eq("exón 6, donador +134").all()
 
 
 def test_si_falla_la_api_sigue_sin_vep(monkeypatch):

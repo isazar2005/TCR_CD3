@@ -127,8 +127,13 @@ def grupo_clinico(significado):
     return "Sin_clasificar"
 
 
-def consecuencia(hgvs_c, hgvs_p):
-    """Tipo de cambio, leyendo la nomenclatura HGVS."""
+def consecuencia(hgvs_c, hgvs_p, ubicacion=""):
+    """
+    Tipo de cambio. Primero el cambio en la proteína (HGVS p.): si la proteína cambia,
+    eso manda (CD247 p.Gln101Ter está en la primera base de un exón y es nonsense).
+    Si no cambia, la ubicación por coordenadas (splicing_mane, ver ubicar_en_transcrito);
+    sin coordenadas, la notación c. (consecuencia_intronica).
+    """
     p = hgvs_p if isinstance(hgvs_p, str) else ""
     c = hgvs_c if isinstance(hgvs_c, str) else ""
 
@@ -151,7 +156,14 @@ def consecuencia(hgvs_c, hgvs_p):
             return "inframe_indel"
         return "missense"
 
-    # Sin cambio en la proteína: mirar el cambio en el ADN
+    # Sin cambio en la proteína: dónde cae respecto a los exones
+    if ubicacion == "sitio_canonico":
+        return "splicing"
+    if ubicacion in ("region_splicing", "intronica", "upstream", "downstream"):
+        return ubicacion
+    if ubicacion in ("exonica", "borde_exon") and not c:
+        return "otra"   # en un exón pero sin notación c.: no se sabe qué cambia
+    # Sin coordenadas (o en un exón): la notación c.
     if re.match(r"c\.-", c):
         return "UTR_5"
     if re.match(r"c\.\*", c):
@@ -175,7 +187,8 @@ def consecuencia_intronica(c):
     La región consenso se eligió así (5 de diciembre) porque en ClinVar las variantes de
     donador +3 a +6 y aceptor -3 son 2 patogénicas, 12 VUS y 2 benignas, mientras que de
     -4 a -8 y +7/+8 son 56 benignas de 62. Las bases del exón junto al borde no se pueden
-    reconocer solo con la notación c. (haría falta la estructura de exones).
+    reconocer solo con la notación c.: para eso está ubicar_en_transcrito (exones MANE).
+    Esta función queda de respaldo cuando no hay coordenadas.
     """
     posiciones = re.match(r"c\.([\d+\-_]+)", c)
     if not posiciones:
@@ -200,6 +213,171 @@ def consecuencia_intronica(c):
     if any((signo == "+" and d <= 6) or (signo == "-" and d == 3) for signo, d in distancias):
         return "region_splicing"
     return "intronica"
+
+
+# ---------------------------------------------------------------------------
+# 3b. Ubicar la variante respecto a los exones (por coordenadas genómicas)
+# ---------------------------------------------------------------------------
+# La notación c. no sirve para todo: no dice si una base del exón está junto al
+# borde, ClinVar describe algunas variantes solo en coordenadas genómicas
+# (NC_000011.10:g.118349744_118349760del) y el VCF de un paciente sin VEP no trae
+# notación c. Con las coordenadas de los exones del transcrito MANE se ubica
+# cualquier variante. Las categorías son las de Bioinformática
+# (clasificar_splicing_mane_1.py), con nuestra ventana de región de splicing:
+#
+#   sitio_canonico    ±1/±2 del intrón (GT del donador, AG del aceptor), o una
+#                     deleción que cruza el borde exón-intrón (siempre los incluye)
+#   region_splicing   donador +3 a +6 o aceptor -3 (decidido el 5 de diciembre; ver
+#                     consecuencia_intronica). Bioinformática usa +3..+8 / -3..-8, pero
+#                     en ClinVar esas posiciones de más son casi todas benignas
+#   borde_exon        1 a 3 bases del exón junto a un borde de splicing (solo es una nota:
+#                     no sube la prioridad)
+#   exonica           dentro de un exón, lejos del borde
+#   intronica         dentro de un intrón, más lejos
+#   upstream          antes del primer exón (promotor); downstream: después del último
+#
+# El primer exón no tiene aceptor y el último no tiene donador: ahí empieza y termina
+# el ARN, no hay splicing.
+EXONES = Path("datos/referencias/exones_MANE_GRCh38.tsv")   # copia de Bioinformática
+
+# De más grave a menos grave (para quedarse con la peor base de una deleción)
+GRAVEDAD_UBICACION = ["sitio_canonico", "region_splicing", "borde_exon", "exonica",
+                      "intronica", "upstream", "downstream"]
+BASES_BORDE_EXON = 3
+
+_exones_por_gen = None
+
+
+def leer_exones():
+    """
+    {gen: (cromosoma, hebra, [(número, inicio, fin), ...])} con los exones en el
+    orden del transcrito. Coordenadas de GRCh38, 1-based e inclusivas.
+    """
+    global _exones_por_gen
+    if _exones_por_gen is None:
+        exones = pd.read_csv(EXONES, sep="\t", dtype={"Chromosome": str})
+        _exones_por_gen = {}
+        for gen, del_gen in exones.groupby("Gene"):
+            del_gen = del_gen.sort_values("Exon_rank_transcript")
+            _exones_por_gen[gen] = (
+                del_gen["Chromosome"].iloc[0], int(del_gen["Strand"].iloc[0]),
+                list(zip(del_gen["Exon_rank_transcript"], del_gen["Start_GRCh38"],
+                         del_gen["End_GRCh38"])))
+    return _exones_por_gen
+
+
+def bases_afectadas(posicion, ref, alt):
+    """
+    Bases del genoma que cambian, como en un VCF: se quitan las bases que REF y ALT
+    comparten al principio (la base "ancla" de los indels) y al final.
+    Devuelve (primera, última, es_insercion). En una inserción no se borra ninguna
+    base: se devuelven las dos bases vecinas del punto donde entra.
+      SNV        118340370 G>A        → (118340370, 118340370, False)
+      deleción   118349739 CTGA...>C  → de la segunda base a la última de REF
+      inserción  118353524 C>CT       → (118353524, 118353525, True)
+    """
+    ref, alt = str(ref), str(alt)
+    inicio_comun = 0
+    while (inicio_comun < min(len(ref), len(alt))
+           and ref[inicio_comun] == alt[inicio_comun]):
+        inicio_comun += 1
+    final_comun = 0
+    while (final_comun < min(len(ref), len(alt)) - inicio_comun
+           and ref[-1 - final_comun] == alt[-1 - final_comun]):
+        final_comun += 1
+    cambiadas = len(ref) - inicio_comun - final_comun
+    primera = int(posicion) + inicio_comun
+    if cambiadas <= 0:
+        return primera - 1, primera, True
+    return primera, primera + cambiadas - 1, False
+
+
+def ubicar_base(exones, hebra, posicion):
+    """
+    Ubica UNA base respecto a los exones. Para no repetir todo con la hebra -
+    (CD3D y CD247), se pasa a "coordenadas del transcrito": en la hebra - el
+    gen se lee de derecha a izquierda, así que se usa -posición.
+    Devuelve (categoría, detalle).
+    """
+    x = posicion * hebra
+    tramos = [(numero, min(inicio * hebra, fin * hebra), max(inicio * hebra, fin * hebra))
+              for numero, inicio, fin in exones]   # (número, 5', 3') en el sentido del ARN
+    ultimo = len(tramos)
+
+    if x < tramos[0][1]:
+        return "upstream", f"{tramos[0][1] - x} pb antes del exón 1"
+    if x > tramos[-1][2]:
+        return "downstream", f"{x - tramos[-1][2]} pb después del último exón"
+
+    for i, (numero, inicio, fin) in enumerate(tramos):
+        if inicio <= x <= fin:
+            # Distancia a los bordes de splicing (el 5' del exón 1 y el 3' del último no lo son)
+            al_aceptor = x - inicio + 1 if numero > 1 else None
+            al_donador = fin - x + 1 if numero < ultimo else None
+            cercanos = [(d, lado) for d, lado in ((al_aceptor, "aceptor"), (al_donador, "donador"))
+                        if d is not None and d <= BASES_BORDE_EXON]
+            if cercanos:
+                d, lado = min(cercanos)
+                return "borde_exon", f"exón {numero}, base {d} del exón, lado {lado}"
+            return "exonica", f"exón {numero}"
+        siguiente = tramos[i + 1]
+        if fin < x < siguiente[1]:
+            al_donador = x - fin           # +k después del exón i
+            al_aceptor = siguiente[1] - x  # -k antes del exón i+1
+            if al_donador <= al_aceptor:
+                etiqueta, distancia = f"exón {numero}, donador +{al_donador}", al_donador
+                es_region = 3 <= al_donador <= 6
+            else:
+                etiqueta, distancia = f"exón {siguiente[0]}, aceptor -{al_aceptor}", al_aceptor
+                es_region = al_aceptor == 3
+            if distancia <= 2:
+                return "sitio_canonico", etiqueta
+            if es_region:
+                return "region_splicing", etiqueta
+            return "intronica", etiqueta
+    raise ValueError("posición sin ubicar")   # no debería pasar
+
+
+def ubicar_en_transcrito(cromosoma, posicion, ref, alt, gen):
+    """
+    Ubica una variante (coordenadas de VCF, GRCh38) respecto a los exones MANE de su gen.
+    Devuelve (categoría, detalle, cruza_borde); ("", "", False) si no se puede.
+      - SNV y deleciones: la base más grave del rango (una deleción que toca el GT
+        del donador es sitio_canonico aunque empiece en el exón).
+      - Inserciones: la MENOS grave de las dos bases vecinas: entre +1 y +2 rompe el GT;
+        entre la última base del exón y el +1 el GT sigue entero.
+    """
+    exones_por_gen = leer_exones()
+    if gen not in exones_por_gen or pd.isna(posicion) or pd.isna(ref) or pd.isna(alt):
+        return "", "", False
+    cromosoma_gen, hebra, exones = exones_por_gen[gen]
+    if str(cromosoma).removeprefix("chr") != cromosoma_gen:
+        return "", "", False
+    # ClinVar pone "na" o -1 cuando no tiene la posición del VCF
+    if not str(posicion).lstrip("-").isdigit() or int(posicion) <= 0 or ref in ("na", "-"):
+        return "", "", False
+
+    primera, ultima, es_insercion = bases_afectadas(posicion, ref, alt)
+    ubicaciones = [ubicar_base(exones, hebra, p) for p in range(primera, ultima + 1)]
+    tipos = {c for c, _ in ubicaciones}
+    en_exon = tipos & {"exonica", "borde_exon"}
+    en_intron = tipos & {"sitio_canonico", "region_splicing", "intronica"}
+    cruza_borde = bool(en_exon and en_intron) and not es_insercion
+
+    orden = sorted(ubicaciones, key=lambda u: GRAVEDAD_UBICACION.index(u[0]))
+    categoria, detalle = orden[-1] if es_insercion else orden[0]
+    if cruza_borde:
+        categoria, detalle = "sitio_canonico", f"cruza el borde exón-intrón: {orden[0][1]}"
+    return categoria, detalle, cruza_borde
+
+
+def agregar_ubicacion(tabla, cromosoma, posicion, ref, alt, gen="GeneSymbol"):
+    """Columnas splicing_mane (categoría) y posicion_splicing (detalle)."""
+    ubicaciones = [ubicar_en_transcrito(c, p, r, a, g) for c, p, r, a, g in
+                   zip(tabla[cromosoma], tabla[posicion], tabla[ref], tabla[alt], tabla[gen])]
+    tabla["splicing_mane"] = [u[0] for u in ubicaciones]
+    tabla["posicion_splicing"] = [u[1] for u in ubicaciones]
+    return tabla
 
 
 # ---------------------------------------------------------------------------
@@ -533,8 +711,8 @@ def agregar_conservacion(tabla):
 # ---------------------------------------------------------------------------
 def anotar_proteina(tabla):
     """
-    A partir de GeneSymbol, hgvs_c y hgvs_p agrega: aa_ref, posicion_proteina,
-    consecuencia, regiones, tirosina_ITAM, nucleo_ITAM, revision_fasta, el cambio
+    A partir de GeneSymbol, hgvs_c, hgvs_p y las coordenadas agrega: aa_ref, posicion_proteina,
+    splicing_mane, posicion_splicing, consecuencia, regiones, tirosina_ITAM, nucleo_ITAM, revision_fasta, el cambio
     de aminoácido (aa_alt, BLOSUM62, Grantham) y la conservación. Así las variantes de ClinVar y las que anota VEP pasan por
     las mismas reglas.
     """
@@ -542,7 +720,16 @@ def anotar_proteina(tabla):
     tabla = pd.concat([tabla.drop(columns=["aa_ref", "posicion_proteina"], errors="ignore"),
                        tabla["hgvs_p"].apply(posicion_proteina)], axis=1)
     tabla["posicion_proteina"] = tabla["posicion_proteina"].astype("Int64")
-    tabla["consecuencia"] = [consecuencia(c, p) for c, p in zip(tabla["hgvs_c"], tabla["hgvs_p"])]
+    # Ubicación respecto a los exones: con las columnas de ClinVar o con las del VCF/VEP
+    if "PositionVCF" in tabla:
+        tabla = agregar_ubicacion(tabla, "Chromosome", "PositionVCF",
+                                  "ReferenceAlleleVCF", "AlternateAlleleVCF")
+    elif "posicion" in tabla:
+        tabla = agregar_ubicacion(tabla, "cromosoma", "posicion", "ref", "alt")
+    else:
+        tabla["splicing_mane"], tabla["posicion_splicing"] = "", ""
+    tabla["consecuencia"] = [consecuencia(c, p, u) for c, p, u
+                             in zip(tabla["hgvs_c"], tabla["hgvs_p"], tabla["splicing_mane"])]
 
     regiones = pd.read_csv(REGIONES)
     secuencias, _origen = leer_secuencias(regiones)
@@ -574,8 +761,11 @@ def main():
     tabla["grupo"] = tabla["ClinicalSignificance"].apply(grupo_clinico)
     tabla = anotar_proteina(tabla)
     # Variantes que ClinVar describe solo en coordenadas genómicas
-    # (ej. "NC_000011.10:g.118343086G>A"): no hay cambio en el transcrito para leer
-    solo_g = tabla["Name"].str.startswith("NC_", na=False) & tabla["hgvs_c"].isna()
+    # (ej. "NC_000011.10:g.118343086G>A"): no hay cambio en el transcrito para leer.
+    # Las que caen en un intrón o en un sitio de splicing ya quedaron ubicadas por
+    # coordenadas (la deleción de 17 pb de CD3G es "splicing"); solo quedan las demás
+    solo_g = (tabla["Name"].str.startswith("NC_", na=False) & tabla["hgvs_c"].isna()
+              & (tabla["consecuencia"] == "otra"))
     tabla.loc[solo_g, "consecuencia"] = "solo_genomica"
     # Frecuencia en gnomAD (poblaciones.py) y marco bayesiano de ACMG (no usa la
     # clasificación de ClinVar: se compara a ciegas). Se importan aquí y no arriba
@@ -593,7 +783,7 @@ def main():
 
     columnas_salida = [
         "GeneSymbol", "VariationID", "Name", "transcrito", "hgvs_c", "hgvs_p",
-        "aa_ref", "posicion_proteina", "consecuencia", "grupo",
+        "aa_ref", "posicion_proteina", "consecuencia", "splicing_mane", "posicion_splicing", "grupo",
         "ClinicalSignificance", "ReviewStatus", "regiones", "tirosina_ITAM",
         "nucleo_ITAM", "revision_fasta", *COLUMNAS_CAMBIO, *COLUMNAS_CONSERVACION,
         "en_gnomad", "af_gnomad", "af_max_poblacion", "poblacion_max",

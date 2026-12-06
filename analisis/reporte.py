@@ -206,6 +206,8 @@ def anotar(vcf, conocidas):
     rangos = rangos_de_genes(conocidas)
     sin_gen = tabla["gen"].isna()
     tabla.loc[sin_gen, "gen"] = tabla[sin_gen].apply(gen_por_posicion, axis=1, rangos=rangos)
+    # Dónde cae respecto a los exones MANE (sirve también sin ClinVar ni VEP)
+    tabla = variantes_conocidas.agregar_ubicacion(tabla, "cromosoma", "posicion", "ref", "alt", gen="gen")
     tabla["tirosina_ITAM"] = tabla["tirosina_ITAM"].fillna(False).astype(bool)
     tabla["nucleo_ITAM"] = tabla["nucleo_ITAM"].fillna("")
     tabla["conservada"] = tabla["conservada"].fillna("")
@@ -223,7 +225,8 @@ def anotar(vcf, conocidas):
 # 3b. Anotar con VEP las que no están en ClinVar (opcional: --vep)
 # ---------------------------------------------------------------------------
 COLUMNAS_VEP = ["transcrito_vep", "consecuencia_vep", "sift", "polyphen", "frecuencia_gnomad", "rsid"]
-COLUMNAS_PROTEINA = ["hgvs_c", "hgvs_p", "posicion_proteina", "consecuencia", "regiones",
+COLUMNAS_PROTEINA = ["hgvs_c", "hgvs_p", "posicion_proteina", "consecuencia", "splicing_mane",
+                     "posicion_splicing", "regiones",
                      "tirosina_ITAM", "nucleo_ITAM", "aa_alt", "blosum62", "grantham",
                      "tipo_cambio", "prob_rf", "aa_ortologos", "cons_iguales", "cons_similares",
                      "cons_comparables", "conservada", "nota_alineamiento"]
@@ -272,6 +275,15 @@ def anotar_con_vep(tabla):
 # ---------------------------------------------------------------------------
 TRUNCANTES = {"nonsense", "frameshift", "splicing", "perdida_inicio"}
 SIN_CAMBIO_PROTEINA = {"sinonima", "intronica", "UTR_5", "UTR_3"}
+FUERA_DEL_TRANSCRITO = {"upstream", "downstream"}   # antes del exón 1 o después del último
+# Ubicaciones donde una variante que cambia la proteína puede, además, alterar el splicing
+CERCA_DEL_SPLICING = {"region_splicing", "borde_exon"}
+
+
+def ubicacion_splicing(fila):
+    """(categoría, detalle) de ubicar_en_transcrito; vacíos si no hay dato (o es NaN)."""
+    categoria, detalle = fila.get("splicing_mane", ""), fila.get("posicion_splicing", "")
+    return ("" if pd.isna(categoria) else categoria), ("" if pd.isna(detalle) else detalle)
 REGIONES_CLAVE = {"ITAM", "transmembrana", "Ig-like", "peptido_senal"}
 # Regiones donde una missense en una posición conservada sube a Alta (decidido el
 # 5 de diciembre). La conservación solo SUBE la prioridad, nunca la baja: las 3
@@ -292,6 +304,13 @@ def texto_conservacion(fila):
 def prioridad(fila):
     """Devuelve (prioridad, motivo). Alta / Media / Baja / No evaluable / Fuera de los genes."""
     nivel, motivo = prioridad_por_reglas(fila)
+    # Una variante que cambia la proteína pero cae junto a un borde de splicing:
+    # se avisa en el motivo, sin cambiar la prioridad (ej. CD247 p.Gln101Ter, primera
+    # base del exón 5). Solo es una nota: en esas bases ClinVar tiene casi solo benignas
+    ubicacion, donde = ubicacion_splicing(fila)
+    if (nivel in ("Alta", "Media", "Baja") and ubicacion in CERCA_DEL_SPLICING
+            and fila.get("consecuencia") != "region_splicing"):
+        motivo += f" · junto a un borde de splicing ({donde}): puede afectar el splicing (revisar)"
     if fila.get("anotada_con") == "VEP" and nivel in ("Alta", "Media", "Baja"):
         motivo += " · anotada con VEP (no está en ClinVar)"
     return nivel, motivo
@@ -307,7 +326,7 @@ def prioridad_por_reglas(fila):
         return "No evaluable", (f"La REF del VCF ({fila['ref']}) no es la de GRCh38 ({ref_genoma}): "
                                 "¿VCF en GRCh37 o mal formado?")
     if not fila["en_clinvar"] and fila.get("anotada_con") != "VEP":
-        return "Media", "No está en ClinVar: falta anotarla (correr con --vep)"
+        return prioridad_por_ubicacion(fila)
 
     grupo, consecuencia = fila["grupo"], fila["consecuencia"]
     # En regiones.csv la transmembrana tiene la descripción "helice"
@@ -323,6 +342,10 @@ def prioridad_por_reglas(fila):
         return "Alta", f"Cambia {que} de un YxxL/I del ITAM ({fila['nucleo_ITAM']})"
     if grupo == "Benigna":
         return "Baja", "Clasificada como benigna en ClinVar"
+    _ubicacion, donde = ubicacion_splicing(fila)
+    if consecuencia == "splicing" and donde:
+        return "Alta", (f"Sitio canónico de splicing ({donde}): "
+                        "probablemente destruye la proteína")
     if consecuencia in TRUNCANTES:
         return "Alta", f"Variante {consecuencia}: probablemente destruye la proteína"
     conservada = fila.get("conservada", "") == "si"
@@ -339,12 +362,32 @@ def prioridad_por_reglas(fila):
     if consecuencia == "perdida_stop":
         return "Media", "Pérdida del codón de parada: la proteína se alarga"
     if consecuencia == "region_splicing":
-        return "Media", ("Región consenso de splicing (donador +3 a +6 o aceptor -3): "
-                         "puede alterar el procesamiento del ARN")
+        return "Media", (f"Región de splicing ({donde or 'donador +3 a +6 o aceptor -3'}): "
+                         "puede afectar el splicing (revisar)")
+    if consecuencia in FUERA_DEL_TRANSCRITO:
+        return "Baja", (f"Fuera del transcrito MANE ({donde}): "
+                        "no cambia la proteína")
     if consecuencia in SIN_CAMBIO_PROTEINA:
         return "Baja", f"{consecuencia}: no cambia la proteína"
     # solo_genomica u otra: no sabemos qué le pasa a la proteína
     return "Media", f"{consecuencia}: efecto en la proteína sin determinar (revisar a mano)"
+
+
+def prioridad_por_ubicacion(fila):
+    """
+    Variante que no está en ClinVar y que no se anotó con VEP: no se sabe qué le hace
+    a la proteína, pero sí dónde cae respecto a los exones (ubicar_en_transcrito).
+    """
+    ubicacion, donde = ubicacion_splicing(fila)
+    if ubicacion == "sitio_canonico":
+        return "Alta", f"Sitio canónico de splicing ({donde}), aunque no está en ClinVar"
+    if ubicacion == "region_splicing":
+        return "Media", f"Región de splicing ({donde}): puede afectar el splicing (revisar); no está en ClinVar"
+    if ubicacion == "intronica":
+        return "Baja", f"Intrónica, lejos del borde ({donde}); no está en ClinVar"
+    if ubicacion in FUERA_DEL_TRANSCRITO:
+        return "Baja", f"Fuera del transcrito MANE ({donde}); no está en ClinVar"
+    return "Media", "No está en ClinVar: falta anotarla (correr con --vep)"
 
 
 ORDEN_PRIORIDAD = ["Alta", "Media", "Baja", "No evaluable", "Fuera de los genes"]
