@@ -18,6 +18,8 @@ import streamlit as st
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "analisis"))
 import reporte  # noqa: E402
 
+import ficha_visual  # noqa: E402  (después de reporte: usa la misma carpeta analisis/)
+
 # Pacientes simulados (datos/ejemplos/)
 EJEMPLOS = {
     "Paciente de prueba (variantes de ClinVar)": Path("datos/ejemplos/paciente_prueba.vcf"),
@@ -72,30 +74,100 @@ def texto(valor, si_falta="—"):
     return reporte.texto(valor, si_falta)
 
 
-def ficha(variante):
-    """Contenido de la ficha de una variante (dentro de un desplegable)."""
-    st.markdown(f"**Motivo:** {variante['motivo']}")
-    st.markdown(f"**Calidad:** QUAL {texto(variante['calidad'])} · DP {texto(variante['profundidad'])} · "
-                f"{variante['cigosidad']} ({texto(variante['genotipo'])}) → {variante['calidad_ok']}")
+def ficha(variante, tabla, interpretaciones):
+    """Contenido de la ficha de una variante (dentro de un desplegable).
+    Lo visual va primero (ficha_visual.py); el detalle en texto, en "Más detalle".
+    interpretaciones: {gen: interpretación corta del gen}, de la tabla "Interpretación por gen"."""
+    st.markdown(ficha_visual.etiquetas(variante))
     if reporte.linea_fase(variante):
-        st.markdown(f"**Fase:** {reporte.linea_fase(variante)}",
-                    help="Con lecturas largas (Clair3, WhatsHap) el genotipo viene con '|' y se sabe "
-                         "en qué copia del cromosoma está cada variante. Dos variantes del mismo "
-                         "bloque de fase en copias distintas = heterocigoto compuesto.")
+        st.caption(f"Fase: {reporte.linea_fase(variante)}",
+                   help="Con lecturas largas (Clair3, WhatsHap) el genotipo viene con '|' y se sabe "
+                        "en qué copia del cromosoma está cada variante. Dos variantes del mismo "
+                        "bloque de fase en copias distintas = heterocigoto compuesto.")
+    # Sin anotación posible: se dice por qué y no se muestra nada más
+    if pd.isna(variante["gen"]):
+        st.info("No se analiza: la herramienta solo mira CD3D, CD3E, CD3G y CD247.")
+        return
+    if reporte.ref_no_coincide(variante):
+        st.warning(f"La base de referencia del VCF ({variante['ref']}) no es la de GRCh38 "
+                   f"en esta posición ({variante['ref_genoma']}). Revisa que el VCF esté en "
+                   "GRCh38: con otro genoma las posiciones no corresponden y la variante no "
+                   "se puede anotar (VEP tampoco lo arreglaría).")
+        return
+    if not variante["anotada_con"]:
+        st.info("No está en ClinVar: falta anotar el cambio en la proteína (activa la casilla de VEP).")
+        return
+
+    cambio = ficha_visual.cambio(variante)
+    izquierda, derecha = st.columns([1.1, 1], gap="large")
+    with izquierda:
+        if cambio:
+            original, posicion, nuevo = cambio
+            color = ficha_visual.COLOR_PRIORIDAD.get(variante["prioridad"], "gray")
+            trunca = variante["consecuencia"] in ("nonsense", "frameshift")
+            st.html(ficha_visual.mapa_proteina(variante["gen"], posicion, color, trunca))
+            st.html(ficha_visual.zoom_secuencia(variante["gen"], posicion, nuevo,
+                                                variante["nucleo_ITAM"] or ""))
+            ficha_visual.visor_3d(variante["gen"], posicion, f"{original}{posicion}{nuevo}")
+        else:
+            mostrar_splicing(variante)
+    with derecha:
+        st.html(ficha_visual.tarjetas(variante))
+        if variante["conservada"]:
+            st.html(ficha_visual.conservacion(variante))
+        st.html(ficha_visual.barra_acmg(variante))
+        dibujo_herencia = ficha_visual.herencia(variante, tabla)
+        if dibujo_herencia:
+            st.html(dibujo_herencia)
+            interpretacion = interpretaciones.get(variante["gen"], "")
+            if interpretacion:
+                color = ("red" if interpretacion.startswith("Compatible") else
+                         "orange" if interpretacion.startswith("Posible") else "blue")
+                st.markdown(f":{color}-badge[{interpretacion}]",
+                            help=variante["nota_herencia"] or None)
+
+    with st.popover("Más detalle", icon=":material/description:"):
+        detalle(variante)
+
+
+def mostrar_splicing(variante):
+    """Variantes que no cambian un aminoácido: si tocan un sitio de splicing, se dibujan
+    los exones y lo que se perdería si el exón se salta (lo más común)."""
+    sitio = ficha_visual.sitio_de_splicing(variante)
+    if not sitio:
+        st.info(f"**{texto(variante['hgvs_c'])}** ({variante['consecuencia']}): no cambia un "
+                "aminoácido directamente.")
+        return
+    numero, lado, borde = sitio
+    color = ficha_visual.COLOR_PRIORIDAD.get(variante["prioridad"], "gray")
+    st.html(ficha_visual.mapa_exones(variante["gen"], numero, lado, color))
+    perdida = ficha_visual.aminoacidos_del_exon(variante["gen"], numero, lado, borde)
+    if not perdida:
+        return
+    primero, ultimo, largo = perdida
+    marco = ("mantiene el marco de lectura" if largo % 3 == 0
+             else "corre el marco de lectura (la proteína queda truncada)")
+    st.html(ficha_visual.mapa_proteina(variante["gen"], None, color, segmento=(primero, ultimo)))
+    st.caption(f"Si el exón {numero} se salta (lo más común con un cambio en el sitio "
+               f"{lado}), se pierden los aminoácidos {primero}–{ultimo}: {largo} bases, "
+               f"{marco}. También podría retenerse el intrón: hay que confirmarlo con ARN.")
+    ficha_visual.visor_3d(variante["gen"], None, f"exón {numero}", segmento=(primero, ultimo))
+
+
+def detalle(variante):
+    """El texto completo de antes, para quien lo quiera leer."""
     if variante["nota_herencia"]:
-        st.warning(f"**Interpretación (herencia):** {variante['nota_herencia']}")
+        st.markdown(f"**Interpretación (herencia):** {variante['nota_herencia']}")
     if variante["enfermedad"]:
         st.markdown(f"**Enfermedad del gen:** {variante['enfermedad']} · "
                     f"[OMIM {variante['OMIM']}](https://omim.org/entry/{variante['OMIM']}) · "
                     f"herencia {variante['herencia'].lower()} (ClinGen: {variante['validez_ClinGen'].lower()})")
-    if not variante["anotada_con"]:
-        st.markdown("**ClinVar:** no está. Falta anotar el cambio en la proteína "
-                    "(activar la casilla de VEP).")
-        return
-    nucleo = f" · ★ núcleo del ITAM ({variante['nucleo_ITAM']})" if variante["nucleo_ITAM"] else ""
     st.markdown(f"**Cambio:** {texto(variante['hgvs_c'])} · {texto(variante['hgvs_p'])} "
                 f"({variante['consecuencia']})")
+    nucleo = f" · ★ núcleo del ITAM ({variante['nucleo_ITAM']})" if variante["nucleo_ITAM"] else ""
     st.markdown(f"**Región:** {texto(variante['regiones'], 'fuera de las regiones anotadas')}{nucleo}")
+    st.markdown(f"**Calidad:** QUAL {texto(variante['calidad'])} · DP {texto(variante['profundidad'])} · "
+                f"{variante['cigosidad']} ({texto(variante['genotipo'])}) → {variante['calidad_ok']}")
     if variante["en_clinvar"]:
         id_clinvar = int(variante["VariationID"])
         st.markdown(f"**ClinVar:** {variante['ClinicalSignificance']} ({texto(variante['ReviewStatus'])}) · "
@@ -124,7 +196,7 @@ def mostrar_cobertura(genes, exones):
     st.subheader("Reporte del mapeo")
     if genes is None:
         st.info("Sin archivo de cobertura: no se sabe qué exones quedaron sin lecturas. Que un gen "
-                "no tenga variantes no quiere decir que se haya podido mirar.", icon="ℹ️")
+                "no tenga variantes no quiere decir que se haya podido mirar.", icon=":material/info:")
         return
     cobertura = reporte.cobertura
     st.caption(f"Un exón está cubierto si ≥ {cobertura.FRACCION_MINIMA:.0%} de sus bases tiene "
@@ -135,7 +207,7 @@ def mostrar_cobertura(genes, exones):
                        f"{g['exones_cubiertos']} exones · {g['profundidad_media']:.0f}×",
                        delta_color="off")
     for _, g in genes[genes["estado"] != "evaluable"].iterrows():
-        st.warning(f"**{g['gen']}:** {g['conclusion']} Exones: {g['exones_sin_cubrir']}.", icon="⚠️")
+        st.warning(f"**{g['gen']}:** {g['conclusion']} Exones: {g['exones_sin_cubrir']}.", icon=":material/warning:")
     with st.expander("Cobertura por exón"):
         st.dataframe(exones.assign(fraccion_10x=exones["fraccion_10x"].round(3))
                      [["gen", "exon", "cromosoma", "inicio", "fin", "profundidad_media",
@@ -149,7 +221,6 @@ def mostrar():
     st.header("Reporte de variantes de un paciente")
     st.caption("Sube un VCF en GRCh38 (normalizado con `bcftools norm`). "
                "Usa `analisis/reporte.py`.")
-    st.info(reporte.AVISO, icon="ℹ️")
 
     if not reporte.VARIANTES_CONOCIDAS.exists():
         st.error(f"No se encontró `{reporte.VARIANTES_CONOCIDAS}`. Primero corre:\n\n"
@@ -183,7 +254,7 @@ def mostrar():
     usar_vep = st.checkbox("Anotar con VEP las variantes que no están en ClinVar (API de Ensembl)",
                            help=reporte.vep.AVISO_PRIVACIDAD, key="reporte_vep")
     if usar_vep:
-        st.warning(reporte.vep.AVISO_PRIVACIDAD, icon="⚠️")
+        st.warning(reporte.vep.AVISO_PRIVACIDAD, icon=":material/warning:")
     opciones = {"": "(sin especificar)", **reporte.poblaciones.POBLACIONES}
     opciones.pop("ami")   # amish: casi sin datos en estos genes
     poblacion = st.selectbox(
@@ -253,6 +324,13 @@ def mostrar():
     # ---------------------------------------------------------------
     # 6. Una ficha por variante, agrupadas por prioridad
     # ---------------------------------------------------------------
+    st.caption("La **prioridad** dice qué variantes revisar primero (reglas de la herramienta: "
+               "ClinVar, ITAM, tipo de cambio, conservación). La **clase ACMG** es otra cosa: una "
+               "probabilidad de ser patogénica calculada sin mirar ClinVar. Por eso una variante "
+               "puede tener prioridad Alta y quedar como VUS (ej. una tirosina del ITAM sin más "
+               "evidencia).")
+    interpretaciones = (dict(zip(resumen_genes["gen"], resumen_genes["interpretacion"]))
+                        if not resumen_genes.empty else {})
     for prioridad in reporte.ORDEN_PRIORIDAD:
         grupo = tabla[tabla["prioridad"] == prioridad]
         if grupo.empty:
@@ -260,10 +338,10 @@ def mostrar():
         st.subheader(f":{COLORES_PRIORIDAD[prioridad]}[Prioridad: {prioridad}] ({len(grupo)})")
         for _, variante in grupo.iterrows():
             cambio = texto(variante["hgvs_p"], texto(variante["hgvs_c"], ""))
-            titulo = (f"{texto(variante['gen'], '?')} {cambio} · "
+            titulo = (f"{reporte.titulo_gen(variante)} {cambio} · "
                       f"chr{variante['cromosoma']}:{variante['posicion']} {variante['ref']}>{variante['alt']}")
             with st.expander(titulo, expanded=(prioridad == "Alta")):
-                ficha(variante)
+                ficha(variante, tabla, interpretaciones)
 
     # ---------------------------------------------------------------
     # 6. Tabla completa

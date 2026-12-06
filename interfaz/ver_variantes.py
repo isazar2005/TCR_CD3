@@ -14,7 +14,8 @@ import py3Dmol
 import streamlit as st
 from plotly.subplots import make_subplots
 
-from comun import CARRILES, COLORES, leer_regiones, nombre_region
+from comun import CARRILES, COLORES, NOMBRES, fondo_3d, leer_regiones, nombre_region
+from ver_proteinas import bonito
 
 ARCHIVO_VARIANTES = Path("datos/ejemplos/variantes_conocidas.csv")
 
@@ -97,6 +98,93 @@ def mostrar_acmg(variante):
                     help="Marco bayesiano de ACMG (Tavtigian 2018): parte de un 10 % de probabilidad de ser patogénica y cada evidencia la multiplica (apoyo ×2.08, moderada ×4.33, fuerte ×18.7, muy fuerte ×350). No usa la clasificación de ClinVar ni la conservación, y no cambia la prioridad.")
 
 
+# ---------------------------------------------------------------
+# Textos de la parte informativa
+# ---------------------------------------------------------------
+QUE_ES_GRUPO = {
+    "Patogenica": ("Patogénica", "#d64545", "Hay evidencia de que causa la enfermedad (incluye "
+                   "\"probablemente patogénica\")."),
+    "VUS": ("Incierta (VUS)", "#8A776D", "Significado incierto: todavía no hay datos para decir "
+            "si causa o no la enfermedad. Es la mayoría de las missense."),
+    "Conflicto": ("En conflicto", "#d9822b", "Distintos laboratorios la clasificaron distinto."),
+    "Benigna": ("Benigna", "#4f9a68", "No causa la enfermedad (incluye \"probablemente benigna\")."),
+    "Sin_clasificar": ("Sin clasificar", "#9e9e9e", "Reportada sin una clasificación clínica."),
+}
+QUE_ES_CONSECUENCIA = {
+    "missense": "Cambia un aminoácido por otro. Puede no pasar nada o dañar la proteína: depende "
+                "de dónde cae y de qué tan distinto es el nuevo.",
+    "nonsense": "Pone un codón de parada antes de tiempo: la proteína queda cortada.",
+    "frameshift": "Agrega o quita bases sin ser múltiplo de 3: se corre el marco de lectura y la "
+                  "proteína sale mal desde ahí.",
+    "inframe_indel": "Agrega o quita aminoácidos completos (múltiplos de 3 bases), sin correr el marco.",
+    "perdida_inicio": "Cambia la metionina 1: la proteína puede no empezar a fabricarse.",
+    "perdida_stop": "Cambia el codón de parada: la proteína sigue de largo y sale más larga.",
+    "sinonima": "Cambia una base pero no el aminoácido (el código genético es redundante).",
+    "splicing": "Cae en el borde de un exón (±1/±2): el ARN se puede cortar mal y saltarse un exón.",
+}
+
+
+def tarjeta(titulo, valor, color="inherit", detalle=""):
+    return (f"<div style='background:rgba(128,128,128,.14);border-radius:8px;padding:8px 10px'>"
+            f"<div style='font-size:12px;opacity:.65'>{titulo}</div>"
+            f"<div style='font-size:22px;font-weight:600;color:{color}'>{valor}</div>"
+            f"<div style='font-size:11px;opacity:.6'>{detalle}</div></div>")
+
+
+def resumen_proteina(todas_gen):
+    """Tarjetas con cuántas variantes hay de cada clase en esta proteína."""
+    cuenta = todas_gen["grupo"].value_counts()
+    piezas = [tarjeta("Variantes en ClinVar", len(todas_gen))]
+    for grupo in ["Patogenica", "VUS", "Conflicto", "Benigna"]:
+        nombre, color, _ = QUE_ES_GRUPO[grupo]
+        piezas.append(tarjeta(nombre, int(cuenta.get(grupo, 0)), color))
+    piezas.append(tarjeta("★ Núcleo del ITAM", int(todas_gen["nucleo_ITAM"].notna().sum()),
+                          detalle="tocan la Y o la L/I"))
+    return f"<div style='display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px'>{''.join(piezas)}</div>"
+
+
+def lo_que_dicen(todas):
+    """Tres conclusiones con los números de los 4 genes (los calcula cada vez)."""
+    patogenicas = todas[todas["grupo"] == "Patogenica"]
+    destruyen = patogenicas["consecuencia"].isin(["nonsense", "frameshift", "splicing", "perdida_inicio"]).sum()
+    splicing = patogenicas["consecuencia"].isin(["splicing", "region_splicing"]).sum()
+    missense_vus = ((todas["consecuencia"] == "missense") & (todas["grupo"] == "VUS")).sum()
+    missense_patogenicas = ((patogenicas["consecuencia"] == "missense")).sum()
+    puntos = [
+        ("La mayoría de las patogénicas destruyen la proteína",
+         f"{destruyen} de {len(patogenicas)} son nonsense, frameshift, de splicing o pierden el "
+         "inicio. Son las más fáciles de interpretar."),
+        ("Las missense casi siempre quedan inciertas",
+         f"Hay {missense_vus} missense VUS y solo {missense_patogenicas} patogénicas. Para esas, "
+         "saber si caen en el ITAM, la transmembrana o el Ig-like es lo que aporta la herramienta."),
+        ("El splicing también cuenta",
+         f"{splicing} de las {len(patogenicas)} patogénicas son de splicing: no cambian un "
+         "aminoácido y no salen en el dibujo, pero dañan la proteína."),
+    ]
+    return ("<div style='display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px'>"
+            + "".join(f"<div style='border:1px solid rgba(128,128,128,.25);border-radius:8px;padding:10px 12px'>"
+                      f"<div style='font-size:14px;font-weight:600'>{t}</div>"
+                      f"<div style='font-size:13px;opacity:.8;margin-top:4px'>{d}</div></div>"
+                      for t, d in puntos) + "</div>")
+
+
+def glosario():
+    grupos = "".join(
+        f"<div style='margin:6px 0;font-size:13px'><b style='color:{c}'>{n}</b> · {d}</div>"
+        for n, c, d in QUE_ES_GRUPO.values())
+    consecuencias = "".join(
+        f"<div style='margin:6px 0;font-size:13px'><span style='color:{COLORES_CONSECUENCIA.get(k, '#8A776D')}'>●</span> "
+        f"<b>{ETIQUETAS_CONSECUENCIA.get(k, 'Splicing')}</b> · {d}</div>"
+        for k, d in QUE_ES_CONSECUENCIA.items())
+    estrellas = ("<div style='font-size:13px;margin-top:10px;opacity:.8'><b>Estrellas de ClinVar</b> "
+                 "(qué tan revisada está la clasificación): 0 sin criterios · 1 un laboratorio · "
+                 "2 varios laboratorios de acuerdo · 3 panel de expertos · 4 guía clínica.</div>")
+    return (f"<div style='display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px'>"
+            f"<div><div style='font-size:12px;opacity:.65'>Altura del palito: clasificación clínica</div>"
+            f"{grupos}{estrellas}</div>"
+            f"<div><div style='font-size:12px;opacity:.65'>Color: tipo de cambio</div>{consecuencias}</div></div>")
+
+
 def casillas(columna, titulo, etiquetas, marcadas):
     """Una casilla por opción dentro de una columna. Devuelve las opciones marcadas."""
     columna.markdown(f"**{titulo}**")
@@ -105,15 +193,21 @@ def casillas(columna, titulo, etiquetas, marcadas):
 
 
 def mostrar():
-    st.header("Variantes de ClinVar sobre las proteínas CD3")
-    st.caption("Lee `datos/ejemplos/variantes_conocidas.csv`, generado por "
-               "`analisis/variantes_conocidas.py`.")
+    st.header("Lo que ya se sabe: variantes en ClinVar")
+    st.markdown(
+        "**ClinVar** es la base de datos pública del NCBI donde laboratorios de todo el mundo "
+        "reportan variantes y cómo las clasificaron. Aquí están todas las de los 4 genes: es la "
+        "**base de conocimiento** con la que se compara la variante de un paciente. Si ya alguien "
+        "la vio, el reporte dice cómo la clasificó.")
 
     # ---------------------------------------------------------------
     # 1. Leer las regiones y elegir la proteína
     # ---------------------------------------------------------------
     regiones = leer_regiones()
-    gen = st.selectbox("Proteína", regiones["gen"].unique(), key="variantes_gen")
+    genes = list(regiones["gen"].unique())
+    gen = st.segmented_control("Proteína", genes, default="CD3E" if "CD3E" in genes else genes[0],
+                               format_func=lambda g: f"{NOMBRES.get(g, g)} · {g}", key="variantes_gen")
+    gen = gen or genes[0]
     regiones_gen = regiones[regiones["gen"] == gen]
 
     # ---------------------------------------------------------------
@@ -126,6 +220,10 @@ def mostrar():
 
     todas = pd.read_csv(ARCHIVO_VARIANTES)
     todas_gen = todas[todas["gen"] == gen]
+
+    st.html(resumen_proteina(todas_gen))
+    with st.expander("Cómo leer el dibujo: clasificaciones y tipos de cambio"):
+        st.html(glosario())
 
     variantes = pd.DataFrame({
         "cambio_p": todas_gen["hgvs_p"],
@@ -192,10 +290,13 @@ def mostrar():
     def regiones_de(posicion):
         """Todas las regiones del CSV que contienen esa posición."""
         dentro = regiones_gen[(regiones_gen["inicio"] <= posicion) & (regiones_gen["fin"] >= posicion)]
-        return ", ".join(nombre_region(fila) for _, fila in dentro.iterrows())
+        return ", ".join(bonito(nombre_region(fila)) for _, fila in dentro.iterrows())
 
     variantes["regiones"] = variantes["posicion_aa"].apply(regiones_de)
 
+    st.caption("Cada palito es una variante en su posición de la proteína: la **altura** es cómo "
+               "la clasificó ClinVar, el **color** es el tipo de cambio y la **★** marca las que "
+               "tocan el núcleo de un ITAM. Pasa el mouse para ver el detalle.")
     dibujar_chupetines(variantes, regiones_gen)
 
     # ---------------------------------------------------------------
@@ -213,11 +314,14 @@ def mostrar():
             st.dataframe(sin_posicion[["cambio_c", "consecuencia", "grupo", "clasificacion",
                                        "condicion", "clinvar_id"]], hide_index=True)
 
+    st.subheader("Lo que dicen estos datos (los 4 genes)")
+    st.html(lo_que_dicen(todas))
+
     st.subheader("Variantes por región")
     conteo = []
     for _, fila in regiones_gen.iterrows():
         dentro = variantes[(variantes["posicion_aa"] >= fila["inicio"]) & (variantes["posicion_aa"] <= fila["fin"])]
-        conteo.append({"región": nombre_region(fila),
+        conteo.append({"región": bonito(nombre_region(fila)),
                        "posiciones": f"{fila['inicio']}–{fila['fin']}",
                        "variantes": len(dentro)})
     st.dataframe(pd.DataFrame(conteo), hide_index=True)
@@ -226,6 +330,12 @@ def mostrar():
     st.dataframe(variantes.drop(columns=["altura"]), hide_index=True)
 
     mostrar_variante_3d(variantes, regiones_gen, gen)
+
+    with st.expander("Datos de origen"):
+        st.markdown("`datos/ejemplos/variantes_conocidas.csv`, generado por "
+                    "`analisis/variantes_conocidas.py` a partir de `variant_summary.txt.gz` de "
+                    "ClinVar (solo GRCh38). Las posiciones usan la numeración del FASTA canónico "
+                    "de UniProt, la misma de las regiones y de AlphaFold.")
 
 
 # ---------------------------------------------------------------
@@ -270,12 +380,13 @@ def dibujar_chupetines(variantes, regiones_gen):
     # 5c. Las barras de regiones (igual que en la sección Regiones)
     for _, fila in regiones_gen.iterrows():
         nombre = nombre_region(fila)
-        carril = fila["descripcion"] if fila["tipo"] == "region" else CARRILES.get(fila["tipo"], "Otros")
+        carril = bonito(fila["descripcion"] if fila["tipo"] == "region" else CARRILES.get(fila["tipo"], "Otros"))
         fig.add_trace(go.Bar(
             y=[carril], base=[fila["inicio"]], x=[fila["fin"] - fila["inicio"]],
-            orientation="h", text=nombre, textposition="inside", insidetextanchor="middle",
+            orientation="h", text=bonito(nombre) if fila["fin"] - fila["inicio"] >= 12 else "",
+            textposition="inside", insidetextanchor="middle", textangle=0,
             marker_color=COLORES.get(nombre, "#bdbdbd"), showlegend=False,
-            hovertemplate=f"<b>{nombre}</b><br>Posición {fila['inicio']}–{fila['fin']}<extra></extra>",
+            hovertemplate=f"<b>{bonito(nombre)}</b><br>Posición {fila['inicio']}–{fila['fin']}<extra></extra>",
         ), row=2, col=1)
 
     numero_carriles = regiones_gen.apply(
@@ -363,7 +474,7 @@ def mostrar_variante_3d(variantes, regiones_gen, gen):
         """Un visor 3D con la proteína pintada con los colores de sus regiones."""
         vista = py3Dmol.view(width=430, height=430)
         vista.addModel(pdb, "pdb")
-        vista.setBackgroundColor("white")
+        vista.setBackgroundColor(fondo_3d())
         vista.setStyle({}, {"cartoon": {"color": "#bdbdbd"}})
         # Primero la topología y luego los dominios, para que queden encima
         for tipo in ["peptido_senal", "dominio_topologico", "transmembrana", "dominio"]:
@@ -424,7 +535,7 @@ def mostrar_variante_3d(variantes, regiones_gen, gen):
     # 7f. Dos pestañas: la variante y la proteína normal
     # ---------------------------------------------------------------
     es_truncante = variante["consecuencia"] in ("nonsense", "frameshift")
-    pestana_variante, pestana_normal = st.tabs(["🧬 Variante", "✅ Proteína normal"])
+    pestana_variante, pestana_normal = st.tabs([":material/genetics: Variante", ":material/check: Proteína normal"])
 
     # ======================== PESTAÑA 1: VARIANTE ========================
     with pestana_variante:
@@ -453,9 +564,9 @@ def mostrar_variante_3d(variantes, regiones_gen, gen):
                 st.write("**Regiones afectadas:**")
                 for _, fila in regiones_gen.iterrows():
                     if fila["inicio"] >= posicion:
-                        st.write(f"- ❌ {nombre_region(fila)} ({fila['inicio']}–{fila['fin']}): se pierde completa")
+                        st.write(f"- :material/close: {nombre_region(fila)} ({fila['inicio']}–{fila['fin']}): se pierde completa")
                     elif fila["fin"] >= posicion:
-                        st.write(f"- ⚠️ {nombre_region(fila)} ({fila['inicio']}–{fila['fin']}): se pierde en parte")
+                        st.write(f"- :material/warning: {nombre_region(fila)} ({fila['inicio']}–{fila['fin']}): se pierde en parte")
 
                 st.caption("La parte gris transparente es lo que faltaría. Muchas veces la proteína truncada "
                            "ni siquiera se produce, porque la célula degrada el ARN defectuoso "

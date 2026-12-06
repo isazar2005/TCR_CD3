@@ -1,0 +1,15 @@
+# Colores de NaTe, tomados del logo (terracota, crema y café).
+# Hay un tema claro y uno oscuro: cada persona elige en el menú ⋮ (Light, Dark o System,
+# que sigue al computador). Necesita Streamlit 1.46 o más nuevo.
+
+[theme.light]
+primaryColor = "#C06A52"             # terracota del anillo del logo
+backgroundColor = "#FBF7F0"          # crema del fondo del logo
+secondaryBackgroundColor = "#F1E8DC"
+textColor = "#2E2320"                # café oscuro de las letras de "NaTe"
+
+[theme.dark]
+primaryColor = "#E08A6E"             # terracota más claro, para que se lea sobre oscuro
+backgroundColor = "#17130F"
+secondaryBackgroundColor = "#262019"
+textColor = "#F3ECE4"

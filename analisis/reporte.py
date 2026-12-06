@@ -354,15 +354,38 @@ def prioridad(fila):
     return nivel, motivo
 
 
+CLASES_CLINVAR = {"Pathogenic": "patogénica", "Likely pathogenic": "probablemente patogénica",
+                  "Pathogenic/Likely pathogenic": "patogénica / probablemente patogénica",
+                  "Benign": "benigna", "Likely benign": "probablemente benigna",
+                  "Benign/Likely benign": "benigna / probablemente benigna"}
+
+
+def clase_clinvar(fila):
+    """'probablemente patogénica' para 'Likely pathogenic' (la clase exacta de ClinVar)."""
+    clase = str(fila.get("ClinicalSignificance", ""))
+    return CLASES_CLINVAR.get(clase, clase)
+
+
+def ref_no_coincide(fila):
+    """True si la REF del VCF no es la base de GRCh38 en esa posición (VCF en otro genoma)."""
+    ref_genoma = fila.get("ref_genoma") or ""
+    return bool(ref_genoma) and ref_genoma != fila["ref"]
+
+
+def titulo_gen(fila):
+    """El gen, o 'Fuera del panel' si la variante no cae en ninguno de los 4 genes."""
+    return texto(fila["gen"], "Fuera del panel")
+
+
 def prioridad_por_reglas(fila):
     if fila["calidad_ok"] != "PASA":
         return "No evaluable", f"No pasa el control de calidad ({fila['calidad_ok']})"
     if pd.isna(fila["gen"]):
         return "Fuera de los genes", "No cae en CD3D, CD3E, CD3G ni CD247"
-    ref_genoma = fila.get("ref_genoma") or ""
-    if ref_genoma and ref_genoma != fila["ref"]:
-        return "No evaluable", (f"La REF del VCF ({fila['ref']}) no es la de GRCh38 ({ref_genoma}): "
-                                "¿VCF en GRCh37 o mal formado?")
+    if ref_no_coincide(fila):
+        return "No evaluable", (f"La REF del VCF ({fila['ref']}) no es la de GRCh38 "
+                                f"({fila['ref_genoma']}): ¿VCF en GRCh37 o mal formado? "
+                                "No se anota (ni con VEP): las coordenadas no son confiables")
     if not fila["en_clinvar"] and fila.get("anotada_con") != "VEP":
         return prioridad_por_ubicacion(fila)
 
@@ -371,7 +394,7 @@ def prioridad_por_reglas(fila):
     regiones = {"transmembrana" if r == "helice" else r for r in str(fila["regiones"]).split(";")}
 
     if grupo == "Patogenica":
-        return "Alta", "Clasificada como patogénica en ClinVar"
+        return "Alta", f"Clasificada en ClinVar como {clase_clinvar(fila)}"
     frecuencia = fila.get("frecuencia_gnomad")
     if frecuencia is not None and pd.notna(frecuencia) and frecuencia > FRECUENCIA_BENIGNA:
         return "Baja", f"Frecuente en la población (gnomAD {frecuencia:.1%} > 5 %, criterio BA1)"
@@ -379,7 +402,7 @@ def prioridad_por_reglas(fila):
         que = "la tirosina" if fila["nucleo_ITAM"].startswith("Y") else "la L/I (Y+3)"
         return "Alta", f"Cambia {que} de un YxxL/I del ITAM ({fila['nucleo_ITAM']})"
     if grupo == "Benigna":
-        return "Baja", "Clasificada como benigna en ClinVar"
+        return "Baja", f"Clasificada en ClinVar como {clase_clinvar(fila)}"
     _ubicacion, donde = ubicacion_splicing(fila)
     if consecuencia == "splicing" and donde:
         return "Alta", (f"Sitio canónico de splicing ({donde}): "
@@ -609,11 +632,23 @@ NOMBRES_CONSERVADA = {"si": "conservada", "no": "no conservada",
                       "pocas_especies": "pocas especies comparables"}
 
 
+def nombre_conservacion(v):
+    """
+    Texto de la conservación. "Casi conservada" cuando solo cambia en 1 de ≥ 5 especies
+    (ej. CD3D p.Thr115: T en 5/6, I en Xenopus). Es solo para leer el reporte: para la
+    prioridad sigue contando como no conservada (la regla exige todas las especies).
+    """
+    comparables, iguales = v.get("cons_comparables"), v.get("cons_iguales")
+    if (v["conservada"] == "no" and pd.notna(comparables) and comparables >= 5
+            and iguales == comparables - 1):
+        return "casi conservada (cambia en 1 especie; para la prioridad cuenta como no conservada)"
+    return NOMBRES_CONSERVADA.get(v["conservada"], v["conservada"])
+
+
 def linea_conservacion(v):
     """Ej.: 'Mm:L Rn:L Bt:L Gg:L Xt:I Tr:V · idéntico en 4/6 especies → no conservada
     · parecido (BLOSUM62 > 0) en 6/6'."""
-    linea = (f"{v['aa_ortologos']} · {texto_conservacion(v)} → "
-             f"{NOMBRES_CONSERVADA.get(v['conservada'], v['conservada'])}")
+    linea = f"{v['aa_ortologos']} · {texto_conservacion(v)} → {nombre_conservacion(v)}"
     if pd.notna(v.get("cons_similares")) and v["cons_similares"] != v["cons_iguales"]:
         linea += f" · parecido (BLOSUM62 > 0) en {int(v['cons_similares'])}/{int(v['cons_comparables'])}"
     if v["nota_alineamiento"]:
@@ -754,7 +789,7 @@ def escribir_markdown(tabla, ruta, nombre_vcf):
             continue
         lineas += [f"## Prioridad: {p}", ""]
         for _, v in grupo.iterrows():
-            titulo = f"{texto(v['gen'], '?')} {texto(v['hgvs_p'], texto(v['hgvs_c'], ''))}".strip()
+            titulo = f"{titulo_gen(v)} {texto(v['hgvs_p'], texto(v['hgvs_c'], ''))}".strip()
             lineas += [
                 f"### {titulo} · chr{v['cromosoma']}:{v['posicion']} {v['ref']}>{v['alt']}", "",
                 f"- **Motivo:** {v['motivo']}",
@@ -786,7 +821,7 @@ def escribir_markdown(tabla, ruta, nombre_vcf):
                 lineas.append(f"- **Frecuencia en gnomAD:** {linea_gnomad(v)}")
             if v["anotada_con"] and linea_acmg(v):
                 lineas.append(f"- **ACMG bayesiano** (no cambia la prioridad): {linea_acmg(v)}")
-            if v["enfermedad"]:
+            if v["enfermedad"] and not ref_no_coincide(v):
                 lineas.append(f"- **Enfermedad del gen:** {v['enfermedad']} · OMIM {v['OMIM']} · "
                               f"herencia {v['herencia'].lower()} (ClinGen: {v['validez_ClinGen'].lower()})")
             if v["nota_herencia"]:

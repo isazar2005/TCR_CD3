@@ -34,8 +34,9 @@ def test_la_app_corre_sin_errores(app):
 def test_tiene_las_cuatro_pestanas(app):
     # app.tabs también trae las pestañas internas del visor 3D (Variante / Proteína normal)
     etiquetas = {pestana.label for pestana in app.tabs}
-    assert {"📋 Reporte del paciente", "🧬 Variantes conocidas",
-            "📊 Regiones", "🧊 Estructura 3D", "🌍 Poblaciones"} <= etiquetas
+    assert {":material/assignment: Reporte del paciente", ":material/genetics: Variantes conocidas",
+            ":material/bar_chart: Regiones", ":material/deployed_code: Estructura 3D",
+            ":material/public: Poblaciones"} <= etiquetas
 
 
 def test_el_reporte_usa_el_paciente_de_prueba(app):
@@ -55,8 +56,10 @@ def test_el_reporte_muestra_la_cobertura_simulada(app):
 def test_cada_proteina_en_cada_seccion(gen):
     prueba = AppTest.from_file(APP, default_timeout=60)
     prueba.run()
+    # En Variantes, Regiones y Estructura 3D la proteína se elige con botones (segmented_control)
     for clave in ("variantes_gen", "regiones_gen", "estructura_gen"):
-        prueba.selectbox(key=clave).set_value(gen)
+        [botones] = [b for b in prueba.segmented_control if b.key == clave]
+        botones.set_value(gen)
     prueba.run()
     assert not prueba.exception, [error.value for error in prueba.exception]
     assert not prueba.error, [error.value for error in prueba.error]

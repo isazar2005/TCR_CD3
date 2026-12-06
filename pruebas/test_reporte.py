@@ -274,3 +274,34 @@ def test_interpretacion_del_paciente_de_prueba():
     # La nota solo va en las variantes de prioridad Alta
     assert (tabla["nota_herencia"] != "").sum() == 4
     assert (tabla.loc[tabla["prioridad"] != "Alta", "nota_herencia"] == "").all()
+
+
+# ---------------------------------------------------------------------------
+# Textos del reporte (revisión del 6 de diciembre)
+# ---------------------------------------------------------------------------
+def test_motivo_usa_la_clase_exacta_de_clinvar():
+    fila = {"ClinicalSignificance": "Likely pathogenic"}
+    assert reporte.clase_clinvar(fila) == "probablemente patogénica"
+    assert reporte.clase_clinvar({"ClinicalSignificance": "Pathogenic"}) == "patogénica"
+
+
+def test_ref_distinta_de_grch38():
+    assert reporte.ref_no_coincide({"ref": "C", "ref_genoma": "G"})
+    assert not reporte.ref_no_coincide({"ref": "G", "ref_genoma": "G"})
+    assert not reporte.ref_no_coincide({"ref": "G", "ref_genoma": ""})   # sin datos
+
+
+def test_titulo_fuera_del_panel():
+    assert reporte.titulo_gen({"gen": pd.NA}) == "Fuera del panel"
+    assert reporte.titulo_gen({"gen": "CD3E"}) == "CD3E"
+
+
+@pytest.mark.parametrize("iguales, comparables, conservada, esperado", [
+    (6, 6, "si", "conservada"),
+    (5, 6, "no", "casi conservada"),       # CD3D p.Thr115: I en Xenopus
+    (4, 6, "no", "no conservada"),
+    (1, 2, "pocas_especies", "pocas especies comparables"),
+])
+def test_nombre_conservacion(iguales, comparables, conservada, esperado):
+    v = {"cons_iguales": iguales, "cons_comparables": comparables, "conservada": conservada}
+    assert reporte.nombre_conservacion(v).startswith(esperado)
