@@ -222,3 +222,55 @@ def test_ninguna_patogenica_queda_en_baja(prioridad_ciega):
 
 def test_ninguna_benigna_sube_a_alta(prioridad_ciega):
     assert prioridad_ciega.loc["Benigna"].get("Alta", 0) == 0
+
+
+# ---------------------------------------------------------------------------
+# Enfermedad del gen y herencia (autosómica recesiva en los 4 genes)
+# ---------------------------------------------------------------------------
+RECESIVA = pd.Series({"Enfermedad_asociada": "Immunodeficiency 18 (IMD18)",
+                      "Herencia": "Autosómica recesiva"})
+
+
+def variantes_del_gen(*variantes):
+    """Cada variante: (prioridad, cigosidad)."""
+    return pd.DataFrame([{"prioridad": p, "cigosidad": c, "hgvs_p": f"p.Var{i}",
+                          "hgvs_c": None, "cromosoma": "11", "posicion": i}
+                         for i, (p, c) in enumerate(variantes, start=1)])
+
+
+@pytest.mark.parametrize("variantes, estado", [
+    ([("Alta", "homocigota")], "compatible"),
+    ([("Alta", "heterocigota"), ("Alta", "heterocigota")], "posible_compuesto"),
+    ([("Alta", "heterocigota"), ("Media", "heterocigota")], "portador_revisar"),
+    ([("Alta", "heterocigota"), ("Baja", "heterocigota")], "portador"),
+    ([("Alta", "heterocigota")], "portador"),
+    ([("Alta", "desconocida")], "desconocida"),
+    ([("Media", "homocigota"), ("Baja", "heterocigota")], "sin_alta"),
+])
+def test_interpretar_gen(variantes, estado):
+    assert reporte.interpretar_gen(variantes_del_gen(*variantes), RECESIVA)[0] == estado
+
+
+def test_herencia_no_recesiva_se_interpreta_a_mano():
+    dominante = RECESIVA.copy()
+    dominante["Herencia"] = "Autosómica dominante"
+    grupo = variantes_del_gen(("Alta", "heterocigota"))
+    assert reporte.interpretar_gen(grupo, dominante)[0] == "otra_herencia"
+
+
+def test_tabla_de_enfermedades():
+    enfermedades = reporte.leer_enfermedades()
+    assert set(enfermedades) == {"CD3D", "CD3E", "CD3G", "CD247"}
+    assert enfermedades["CD3E"]["OMIM"] == "615615"
+    assert all("recesiva" in e["Herencia"].lower() for e in enfermedades.values())
+
+
+def test_interpretacion_del_paciente_de_prueba():
+    tabla = reporte.generar_reporte("datos/ejemplos/paciente_prueba.vcf")
+    resumen = tabla.attrs["resumen_genes"].set_index("gen")["interpretacion"]
+    assert resumen["CD3G"] == "Compatible con la enfermedad"             # p.Tyr171Ter homocigota
+    assert resumen["CD3E"].startswith("Posible heterocigoto compuesto")  # dos Alta heterocigotas
+    assert resumen["CD3D"].startswith("Portador")                        # una Alta + una Media
+    # La nota solo va en las variantes de prioridad Alta
+    assert (tabla["nota_herencia"] != "").sum() == 4
+    assert (tabla.loc[tabla["prioridad"] != "Alta", "nota_herencia"] == "").all()

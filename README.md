@@ -27,13 +27,13 @@ se prueba con un paciente simulado (`datos/ejemplos/paciente_prueba.vcf`).
 |---|---|---|
 | Variantes conocidas | `analisis/variantes_conocidas.py` | Filtra ClinVar (4 genes, GRCh38) y clasifica cada variante: consecuencia (missense, nonsense, *splicing*…), región de la proteína, **núcleo del ITAM** (la Y y la L/I en Y+3 de cada YxxL/I) y conservación. Verifica la numeración contra UniProt y AlphaFold |
 | Conservación | `analisis/conservacion.py` | Descarga ortólogos de 6 especies (ratón, rata, vaca, pollo, *Xenopus tropicalis*, fugu), los alinea con MAFFT y calcula, posición por posición, cuántas especies tienen el mismo aminoácido que el humano |
-| Reporte | `analisis/reporte.py` | Lee un VCF: control de calidad (FILTER, QUAL ≥ 20, DP ≥ 10), cigosidad por alelo, cruce con ClinVar y **prioridad** (Alta, Media, Baja, No evaluable), que considera la región, el núcleo del ITAM y la conservación. Genera un `.csv` y un `.md` con una ficha por variante |
+| Reporte | `analisis/reporte.py` | Lee un VCF: control de calidad (FILTER, QUAL ≥ 20, DP ≥ 10), cigosidad por alelo, cruce con ClinVar y **prioridad** (Alta, Media, Baja, No evaluable), que considera la región, el núcleo del ITAM y la conservación. Agrega la enfermedad de cada gen y una **interpretación por herencia** (recesiva: portador, posible heterocigoto compuesto o compatible con la enfermedad). Genera un `.csv` y un `.md` con una ficha por variante |
 | Interfaz | `interfaz/app.py` | **App principal** con menú que junta todas las páginas |
 | | `interfaz/ver_reporte.py` | Subir un VCF y ver el reporte: resumen, fichas por prioridad y descarga |
 | | `interfaz/ver_variantes.py` | Variantes de ClinVar sobre cada proteína, con filtros y visor 3D |
 | | `interfaz/ver_proteinas.py` | Regiones funcionales en barras |
 | | `interfaz/ver_estructura.py` | Modelo de AlphaFold coloreado por confianza o por región |
-| Pruebas | `pruebas/` | 106 pruebas automáticas con pytest, incluida una validación ciega de la prioridad con las patogénicas y benignas de ClinVar |
+| Pruebas | `pruebas/` | 116 pruebas automáticas con pytest, incluida una validación ciega de la prioridad con las patogénicas y benignas de ClinVar |
 
 ## Resultados principales (ClinVar, noviembre de 2026)
 
@@ -52,6 +52,7 @@ se prueba con un paciente simulado (`datos/ejemplos/paciente_prueba.vcf`).
 | `pruebas/` | Pruebas automáticas (pytest) |
 | `datos/regiones_funcionales/` | `regiones.csv`, curado a mano desde UniProt |
 | `datos/ortologos/` | `ortologos.csv` (accesiones elegidas a mano y su justificación) y lo que genera `conservacion.py`: secuencias, alineamientos, conservación por posición y registros de versión |
+| `datos/enfermedades/` | Enfermedad de cada gen con OMIM, herencia y validez de ClinGen (curada por Bioinformática) |
 | `datos/referencias/` | Secuencias de proteína canónicas de UniProt (FASTA) |
 | `datos/estructuras/` | Modelos de AlphaFold (`.pdb`) |
 | `datos/ejemplos/` | Variantes conocidas (`.csv`, `.vcf`) y el paciente simulado |

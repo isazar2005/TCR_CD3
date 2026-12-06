@@ -65,11 +65,13 @@ def crear_reporte(nombre, contenido):
         tabla = reporte.generar_reporte(ruta_vcf)
         ruta_md = Path(carpeta) / "reporte.md"
         reporte.escribir_markdown(tabla, ruta_md, nombre)
-        return tabla, tabla.attrs["descartadas"], ruta_md.read_text(encoding="utf-8")
+        descartadas, resumen_genes = tabla.attrs["descartadas"], tabla.attrs["resumen_genes"]
+        tabla.attrs = {}   # Streamlit no sabe mostrar una tabla que guarda otra tabla en attrs
+        return tabla, descartadas, resumen_genes, ruta_md.read_text(encoding="utf-8")
 
 
 try:
-    tabla, descartadas, texto_markdown = crear_reporte(nombre, contenido)
+    tabla, descartadas, resumen_genes, texto_markdown = crear_reporte(nombre, contenido)
 except Exception as error:   # VCF mal formado, columnas que faltan, etc.
     st.error(f"No se pudo leer `{nombre}` como VCF: {error}")
     st.stop()
@@ -99,7 +101,19 @@ descarga_md.download_button("Descargar reporte (.md)", texto_markdown,
 
 
 # ---------------------------------------------------------------
-# 4. Una ficha por variante, agrupadas por prioridad
+# 4. Interpretación por gen (herencia)
+# ---------------------------------------------------------------
+if not resumen_genes.empty:
+    st.subheader("Interpretación por gen")
+    st.caption("Las enfermedades de los 4 genes son autosómicas recesivas: se necesitan las dos "
+               "copias del gen alteradas para que aparezca la enfermedad.")
+    st.dataframe(resumen_genes[["gen", "enfermedad", "OMIM", "variantes_alta", "interpretacion"]]
+                 .rename(columns={"variantes_alta": "variantes Alta", "interpretacion": "interpretación"}),
+                 hide_index=True)
+
+
+# ---------------------------------------------------------------
+# 5. Una ficha por variante, agrupadas por prioridad
 # ---------------------------------------------------------------
 def texto(valor, si_falta="—"):
     return reporte.texto(valor, si_falta)
@@ -110,6 +124,12 @@ def ficha(variante):
     st.markdown(f"**Motivo:** {variante['motivo']}")
     st.markdown(f"**Calidad:** QUAL {texto(variante['calidad'])} · DP {texto(variante['profundidad'])} · "
                 f"{variante['cigosidad']} ({texto(variante['genotipo'])}) → {variante['calidad_ok']}")
+    if variante["nota_herencia"]:
+        st.warning(f"**Interpretación (herencia):** {variante['nota_herencia']}")
+    if variante["enfermedad"]:
+        st.markdown(f"**Enfermedad del gen:** {variante['enfermedad']} · "
+                    f"[OMIM {variante['OMIM']}](https://omim.org/entry/{variante['OMIM']}) · "
+                    f"herencia {variante['herencia'].lower()} (ClinGen: {variante['validez_ClinGen'].lower()})")
     if not variante["en_clinvar"]:
         st.markdown("**ClinVar:** no está. Falta anotar el cambio en la proteína.")
         return
@@ -139,7 +159,7 @@ for prioridad in reporte.ORDEN_PRIORIDAD:
 
 
 # ---------------------------------------------------------------
-# 5. Tabla completa
+# 6. Tabla completa
 # ---------------------------------------------------------------
 with st.expander("Tabla completa"):
     st.dataframe(tabla[["prioridad", "gen", "hgvs_p", "hgvs_c", "consecuencia", "regiones",

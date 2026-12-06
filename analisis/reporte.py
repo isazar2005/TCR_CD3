@@ -28,6 +28,8 @@ from pathlib import Path
 import pandas as pd
 
 VARIANTES_CONOCIDAS = Path("datos/ejemplos/variantes_conocidas.csv")
+# Enfermedad de cada gen (curada por Bioinformática desde ClinGen, OMIM y MONDO)
+ENFERMEDADES = Path("datos/enfermedades/enfermedades_por_gen.csv")
 SALIDA = Path("resultados")
 
 # ---------------------------------------------------------------------------
@@ -268,7 +270,113 @@ ORDEN_PRIORIDAD = ["Alta", "Media", "Baja", "No evaluable", "Fuera de los genes"
 
 
 # ---------------------------------------------------------------------------
-# 5. Escribir el reporte
+# 5. Enfermedad del gen y herencia
+# ---------------------------------------------------------------------------
+def leer_enfermedades(ruta=ENFERMEDADES):
+    """{gen: fila de la tabla} (Gen;Enfermedad_asociada;OMIM;MONDO;Herencia;Validez_ClinGen;...)."""
+    if not Path(ruta).exists():
+        return {}
+    # La tabla viene de Excel: separada por ";" y con BOM (por eso "utf-8-sig")
+    tabla = pd.read_csv(ruta, sep=";", encoding="utf-8-sig", dtype=str)
+    return {fila["Gen"]: fila for _, fila in tabla.iterrows()}
+
+
+def lista_variantes(grupo):
+    """'p.Leu152Pro (heterocigota), c.520+2T>C (heterocigota)'."""
+    return ", ".join(f"{texto(v['hgvs_p'], texto(v['hgvs_c'], f'chr{v.cromosoma}:{v.posicion}'))} "
+                     f"({v['cigosidad']})" for _, v in grupo.iterrows())
+
+
+def interpretar_gen(grupo, enfermedad):
+    """
+    Qué significan juntas las variantes de un gen, según la herencia de su enfermedad.
+    Devuelve (estado, explicación). Solo cuentan las variantes que pasan la calidad.
+
+    Las 4 enfermedades del complejo CD3 son autosómicas RECESIVAS: hacen falta las dos
+    copias del gen alteradas. Con una sola, la persona es portadora (no se espera la
+    enfermedad). Las dos copias pueden tener la misma variante (homocigota) o dos
+    variantes distintas, una en cada cromosoma (heterocigota compuesta).
+    """
+    altas = grupo[grupo["prioridad"] == "Alta"]
+    medias = grupo[grupo["prioridad"] == "Media"]
+    nombre = enfermedad["Enfermedad_asociada"]
+    if altas.empty:
+        return "sin_alta", "Ninguna variante de prioridad Alta en este gen."
+    if "recesiva" not in str(enfermedad["Herencia"]).lower():
+        return "otra_herencia", f"Herencia {enfermedad['Herencia']}: interpretar a mano."
+    if (altas["cigosidad"] == "homocigota").any():
+        return "compatible", (f"Las dos copias del gen tienen una variante de prioridad Alta "
+                              f"({lista_variantes(altas[altas['cigosidad'] == 'homocigota'])}): "
+                              f"con herencia recesiva, es compatible con {nombre}.")
+    if (altas["cigosidad"] == "desconocida").any():
+        return "desconocida", ("No se conoce la cigosidad: no se puede decir si es portador "
+                               "o si es compatible con la enfermedad.")
+    if len(altas) >= 2:
+        return "posible_compuesto", (
+            f"Dos o más variantes de prioridad Alta en el mismo gen ({lista_variantes(altas)}). "
+            f"Si están en cromosomas distintos (heterocigoto compuesto) es compatible con {nombre}; "
+            "si están en el mismo cromosoma, el paciente es portador. Hay que confirmar la fase: "
+            "con lecturas largas de Nanopore que cubran las dos posiciones, o estudiando a los padres.")
+    if not medias.empty:
+        return "portador_revisar", (
+            f"Una sola variante de prioridad Alta ({lista_variantes(altas)}): con herencia recesiva "
+            f"el paciente sería portador. Pero hay otra de prioridad Media en el mismo gen "
+            f"({lista_variantes(medias)}): si resultara dañina y estuviera en el otro cromosoma, "
+            f"sería compatible con {nombre}.")
+    return "portador", (
+        f"Una sola copia alterada ({lista_variantes(altas)}): con herencia recesiva el paciente "
+        f"sería portador y no se espera {nombre}, salvo que haya una segunda variante no "
+        "detectada en el gen (por ejemplo, una deleción grande o una zona sin cobertura).")
+
+
+ESTADOS_GEN = {
+    "compatible": "Compatible con la enfermedad",
+    "posible_compuesto": "Posible heterocigoto compuesto (confirmar fase)",
+    "portador_revisar": "Portador (revisar la variante de prioridad Media)",
+    "portador": "Portador",
+    "desconocida": "Cigosidad desconocida",
+    "otra_herencia": "Interpretar a mano",
+    "sin_alta": "Sin variantes de prioridad Alta",
+}
+
+
+def agregar_enfermedades(tabla, enfermedades):
+    """Columnas enfermedad, OMIM, herencia y nota_herencia (esta última solo en las de prioridad Alta)."""
+    for columna in ("enfermedad", "OMIM", "herencia", "validez_ClinGen", "nota_herencia"):
+        tabla[columna] = ""
+    evaluables = tabla[(tabla["calidad_ok"] == "PASA") & tabla["gen"].notna()]
+    for gen, grupo in evaluables.groupby("gen"):
+        enfermedad = enfermedades.get(gen)
+        if enfermedad is None:
+            continue
+        del_gen = tabla["gen"] == gen
+        tabla.loc[del_gen, "enfermedad"] = enfermedad["Enfermedad_asociada"]
+        tabla.loc[del_gen, "OMIM"] = enfermedad["OMIM"]
+        tabla.loc[del_gen, "herencia"] = enfermedad["Herencia"]
+        tabla.loc[del_gen, "validez_ClinGen"] = enfermedad["Validez_ClinGen"]
+        _estado, explicacion = interpretar_gen(grupo, enfermedad)
+        tabla.loc[grupo.index[grupo["prioridad"] == "Alta"], "nota_herencia"] = explicacion
+    return tabla
+
+
+def resumen_por_gen(tabla, enfermedades):
+    """Una fila por gen con variantes: enfermedad, herencia, cuántas Alta e interpretación."""
+    filas = []
+    evaluables = tabla[(tabla["calidad_ok"] == "PASA") & tabla["gen"].notna()]
+    for gen, grupo in evaluables.groupby("gen"):
+        enfermedad = enfermedades.get(gen)
+        if enfermedad is None:
+            continue
+        estado, explicacion = interpretar_gen(grupo, enfermedad)
+        filas.append({"gen": gen, "enfermedad": enfermedad["Enfermedad_asociada"],
+                      "OMIM": enfermedad["OMIM"], "herencia": enfermedad["Herencia"],
+                      "variantes_alta": int((grupo["prioridad"] == "Alta").sum()),
+                      "interpretacion": ESTADOS_GEN[estado], "explicacion": explicacion})
+    return pd.DataFrame(filas)
+
+
+# ---------------------------------------------------------------------------
+# 6. Escribir el reporte
 # ---------------------------------------------------------------------------
 def texto(valor, si_falta="—"):
     if pd.isna(valor) or valor == "":
@@ -307,6 +415,18 @@ def escribir_markdown(tabla, ruta, nombre_vcf):
             lineas.append(f"| {p} | {n} |")
     lineas.append("")
 
+    resumen = tabla.attrs.get("resumen_genes")
+    if resumen is not None and not resumen.empty:
+        lineas += ["## Interpretación por gen", "",
+                   "Las enfermedades de los 4 genes son autosómicas recesivas: se necesitan las dos "
+                   "copias del gen alteradas para que aparezca la enfermedad.", "",
+                   "| Gen | Enfermedad (OMIM) | Herencia | Variantes Alta | Interpretación |",
+                   "|---|---|---|---|---|"]
+        for _, g in resumen.iterrows():
+            lineas.append(f"| {g['gen']} | {g['enfermedad']} ({g['OMIM']}) | {g['herencia']} | "
+                          f"{g['variantes_alta']} | {g['interpretacion']} |")
+        lineas.append("")
+
     for p in ORDEN_PRIORIDAD:
         grupo = tabla[tabla["prioridad"] == p]
         if grupo.empty:
@@ -332,6 +452,11 @@ def escribir_markdown(tabla, ruta, nombre_vcf):
                 ]
                 if v["conservada"]:
                     lineas.append(f"- **Conservación:** {linea_conservacion(v)}")
+            if v["enfermedad"]:
+                lineas.append(f"- **Enfermedad del gen:** {v['enfermedad']} · OMIM {v['OMIM']} · "
+                              f"herencia {v['herencia'].lower()} (ClinGen: {v['validez_ClinGen'].lower()})")
+            if v["nota_herencia"]:
+                lineas.append(f"- **Interpretación (herencia):** {v['nota_herencia']}")
             lineas.append("")
     ruta.write_text("\n".join(lineas), encoding="utf-8")
 
@@ -354,7 +479,11 @@ def generar_reporte(ruta_vcf):
     tabla[["prioridad", "motivo"]] = tabla.apply(lambda f: pd.Series(prioridad(f)), axis=1)
     tabla["prioridad"] = pd.Categorical(tabla["prioridad"], ORDEN_PRIORIDAD, ordered=True)
     tabla = tabla.sort_values(["prioridad", "gen", "posicion"]).reset_index(drop=True)
+
+    enfermedades = leer_enfermedades()
+    tabla = agregar_enfermedades(tabla, enfermedades)
     tabla.attrs["descartadas"] = descartadas
+    tabla.attrs["resumen_genes"] = resumen_por_gen(tabla, enfermedades)
     return tabla
 
 
@@ -377,6 +506,10 @@ def main():
     print(f"Encontradas en ClinVar: {tabla['en_clinvar'].sum()}")
     print(f"Alelos descartados (el paciente no los tiene): {tabla.attrs['descartadas']}\n")
     print(tabla[["prioridad", "gen", "hgvs_p", "hgvs_c", "cigosidad", "motivo"]].to_string(index=False))
+    resumen = tabla.attrs["resumen_genes"]
+    if not resumen.empty:
+        print("\nInterpretación por gen (herencia):")
+        print(resumen[["gen", "enfermedad", "variantes_alta", "interpretacion"]].to_string(index=False))
     print(f"\nGuardado: {SALIDA / f'reporte_{nombre}.csv'}")
     print(f"Guardado: {SALIDA / f'reporte_{nombre}.md'}")
 
