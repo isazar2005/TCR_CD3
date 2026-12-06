@@ -1,0 +1,8 @@
+Categoria_clinica	Clasificacion_splicing	Numero_variantes
+Patogenicas	no_aplica	45
+Patogenicas	sitio_canonico	21
+Patogenicas	region_splicing	2
+Benignas	intronica_profunda	232
+Benignas	no_aplica	189
+Benignas	region_splicing	74
+Benignas	no_asignable	5
