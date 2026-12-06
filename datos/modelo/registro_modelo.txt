@@ -1,24 +1,33 @@
 Fecha: 2026-12-06
 ClinVar: datos/clinvar/variant_summary.txt.gz (descargado el 2026-11-23), GRCh38
+UniProt release: 2026_04 (04-November-2026); proteoma humano revisado (datos/uniprot/proteoma_humano.tsv.gz)
 Entrenamiento: missense (una base) con ≥ 1 estrella, patogénica/probablemente patogénica contra benigna/probablemente benigna, sin CD3D, CD3E, CD3G ni CD247
-  202103 variantes: 61573 patogénicas, 140530 benignas, 15271 genes
+  202103 variantes leídas; 187856 ubicadas en la isoforma canónica de UniProt: 59013 patogénicas, 128843 benignas, 14734 genes
+Características (18): blosum62, grantham, hidrofobicidad_ref, hidrofobicidad_alt, cambio_hidrofobicidad, volumen_ref, cambio_volumen, cambio_carga, prolina, glicina, cisteina, aromatico, posicion_relativa, peptido_senal, transmembrana, dominio, sitio_modificado, puente_disulfuro
 Modelo: scikit-learn 1.9.1, RandomForestClassifier(class_weight='balanced', min_samples_leaf=50,
                        n_estimators=300, n_jobs=-1, random_state=0)
 Validación: GroupKFold por gen, 5 grupos (ROC-AUC media ± desviación)
-  Random Forest          0.762 ± 0.009
-  Grantham               0.673 ± 0.011
-  BLOSUM62               0.685 ± 0.008
-  Proporción por cambio  0.762 ± 0.009
+  RF cambio + posición   0.792 ± 0.011
+  RF solo cambio         0.762 ± 0.013
+  Proporción por cambio  0.762 ± 0.013
+  Grantham               0.673 ± 0.015
+  BLOSUM62               0.685 ± 0.010
 Importancia de cada característica:
-  grantham               0.261
-  blosum62               0.218
-  cambio_hidrofobicidad  0.149
-  cambio_volumen         0.085
-  hidrofobicidad_ref     0.080
-  volumen_ref            0.075
-  hidrofobicidad_alt     0.050
-  glicina                0.021
-  cisteina               0.020
-  cambio_carga           0.019
+  grantham               0.221
+  blosum62               0.162
+  posicion_relativa      0.116
+  cambio_hidrofobicidad  0.109
+  volumen_ref            0.060
+  cambio_volumen         0.058
+  hidrofobicidad_ref     0.055
+  dominio                0.052
+  transmembrana          0.048
+  hidrofobicidad_alt     0.040
+  glicina                0.015
+  cambio_carga           0.015
   aromatico              0.015
-  prolina                0.007
+  puente_disulfuro       0.014
+  cisteina               0.013
+  prolina                0.006
+  peptido_senal          0.002
+  sitio_modificado       0.000

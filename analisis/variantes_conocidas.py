@@ -31,7 +31,7 @@ REGIONES = Path("datos/regiones_funcionales/regiones.csv")
 REFERENCIAS = Path("datos/referencias")
 ESTRUCTURAS = Path("datos/estructuras")
 CONSERVACION = Path("datos/ortologos/conservacion_por_posicion.csv")
-MODELO = Path("datos/modelo/probabilidad_por_cambio.csv")   # lo genera modelo_patogenicidad.py
+MODELO = Path("datos/modelo/probabilidad_cd3.csv")   # lo genera modelo_patogenicidad.py
 SALIDA = Path("datos/ejemplos")
 
 GENES = ["CD3D", "CD3E", "CD3G", "CD247"]
@@ -440,15 +440,17 @@ COLUMNAS_CAMBIO = ["aa_alt", "blosum62", "grantham", "tipo_cambio", "prob_rf"]
 def agregar_prob_rf(tabla):
     """
     Probabilidad del Random Forest (analisis/modelo_patogenicidad.py) para cada
-    missense. Como el modelo solo usa el par de aminoácidos, basta buscar el par
-    en la tabla de los 380 cambios posibles. Si el modelo no se ha corrido, queda vacía.
+    missense. El modelo ya se aplicó a todas las missense posibles de las 4
+    proteínas, así que basta buscar (gen, posición, aminoácido original, nuevo).
+    Sirve igual para las variantes que anota VEP. Si el modelo no se ha corrido, queda vacía.
     """
     if not MODELO.exists():
         tabla["prob_rf"] = pd.NA
         return tabla
-    modelo = pd.read_csv(MODELO).set_index(["aa_ref", "aa_alt"])["prob_rf"]
-    claves = zip(tabla["aa_ref"].map(AA3), tabla["aa_alt"].map(AA3))
-    tabla["prob_rf"] = [modelo.get(clave, pd.NA) for clave in claves]
+    modelo = pd.read_csv(MODELO).set_index(["gen", "posicion_proteina", "aa_ref", "aa_alt"])["prob_rf"]
+    claves = zip(tabla["GeneSymbol"], tabla["posicion_proteina"],
+                 tabla["aa_ref"].map(AA3), tabla["aa_alt"].map(AA3))
+    tabla["prob_rf"] = [modelo.get(clave, pd.NA) if pd.notna(clave[1]) else pd.NA for clave in claves]
     return tabla
 
 

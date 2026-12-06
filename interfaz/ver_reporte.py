@@ -88,7 +88,8 @@ def ficha(variante):
                     help="BLOSUM62: positivo = cambio frecuente en la evolución, negativo = raro. "
                          "Grantham: distancia fisicoquímica, de 5 (L↔I) a 215 (C↔W). "
                          "Random Forest: probabilidad de que el cambio sea patogénico, entrenado con "
-                         "las missense de todo ClinVar; solo mira el par de aminoácidos, no la posición.")
+                         "las missense de todo ClinVar con el cambio y la región de UniProt "
+                         "(no sabe de la conservación ni de la función del ITAM).")
     if variante["conservada"]:
         st.markdown(f"**Conservación:** `{reporte.linea_conservacion(variante)}`")
 

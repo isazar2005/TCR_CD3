@@ -482,7 +482,7 @@ def linea_conservacion(v):
 
 def linea_cambio(v):
     """Ej.: 'Leu → Pro · BLOSUM62 −3 · Grantham 98 (moderadamente conservador) · Random Forest 0.82'.
-    Solo missense. El Random Forest solo mira el par de aminoácidos (no la posición)."""
+    Solo missense. El Random Forest usa el cambio y la región de UniProt (modelo_patogenicidad.py)."""
     if not v.get("tipo_cambio"):
         return ""
     linea = (f"{v['hgvs_p'][2:5]} → {v['aa_alt']} · BLOSUM62 {int(v['blosum62'])} · "

@@ -1,0 +1,5 @@
+Fecha de descarga: 2026-12-06
+UniProt release: 2026_04 (04-November-2026)
+Consulta: organism_id:9606 AND reviewed:true (Swiss-Prot, isoforma canónica)
+Proteínas: 20429
+URL: https://rest.uniprot.org/uniprotkb/stream?compressed=true&format=tsv&query=%28organism_id%3A9606%29%20AND%20%28reviewed%3Atrue%29&fields=accession,gene_primary,length,sequence,ft_signal,ft_transmem,ft_domain,ft_region,ft_mod_res,ft_carbohyd,ft_disulfid

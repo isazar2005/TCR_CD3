@@ -490,7 +490,7 @@ def mostrar_variante_3d(variantes, regiones_gen, gen):
                              help="BLOSUM62: positivo = cambio frecuente en la evolución, negativo = raro. "
                                   "Grantham: distancia fisicoquímica, de 5 (L↔I) a 215 (C↔W). "
                                   "Random Forest: probabilidad de que el cambio sea patogénico, "
-                                  "entrenado con todo ClinVar; no mira la posición.")
+                                  "entrenado con todo ClinVar con el cambio y la región de UniProt.")
                 st.write(f"- Región: {variante['regiones'] or 'sin región anotada'}")
                 if variante["conservada"]:
                     st.write(f"- Conservación: `{variante['aa_ortologos']}` · idéntico en "
