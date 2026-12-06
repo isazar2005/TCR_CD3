@@ -31,6 +31,7 @@ from pathlib import Path
 
 import pandas as pd
 
+import bayes_acmg
 import variantes_conocidas
 import vep
 
@@ -480,6 +481,13 @@ def linea_conservacion(v):
     return linea
 
 
+def linea_acmg(v):
+    """Ej.: 'PM1 (×4.33) · PP3_fuerte (×18.7) → 0.900, probablemente patogénica'."""
+    if not v.get("clase_acmg"):
+        return ""
+    return f"{v['evidencia_acmg']} → {v['prob_posterior']:.3f}, {v['clase_acmg']}"
+
+
 def linea_cambio(v):
     """Ej.: 'Leu → Pro · BLOSUM62 −3 · Grantham 98 (moderadamente conservador) · Random Forest 0.82'.
     Solo missense. El Random Forest usa el cambio y la región de UniProt (modelo_patogenicidad.py)."""
@@ -569,6 +577,8 @@ def escribir_markdown(tabla, ruta, nombre_vcf):
                 lineas.append(f"- **Cambio de aminoácido:** {linea_cambio(v)}")
             if v["anotada_con"] and v["conservada"]:
                 lineas.append(f"- **Conservación:** {linea_conservacion(v)}")
+            if v["anotada_con"] and linea_acmg(v):
+                lineas.append(f"- **ACMG bayesiano** (no cambia la prioridad): {linea_acmg(v)}")
             if v["enfermedad"]:
                 lineas.append(f"- **Enfermedad del gen:** {v['enfermedad']} · OMIM {v['OMIM']} · "
                               f"herencia {v['herencia'].lower()} (ClinGen: {v['validez_ClinGen'].lower()})")
@@ -604,6 +614,8 @@ def generar_reporte(ruta_vcf, usar_vep=False):
         except (urllib.error.URLError, TimeoutError, ValueError) as error:
             aviso_vep = f"No se pudo consultar VEP ({error}); quedan sin anotar."
     tabla[["prioridad", "motivo"]] = tabla.apply(lambda f: pd.Series(prioridad(f)), axis=1)
+    # Probabilidad bayesiana de ACMG: se muestra al lado de la prioridad, no la cambia
+    tabla = bayes_acmg.anotar(tabla)
     tabla["prioridad"] = pd.Categorical(tabla["prioridad"], ORDEN_PRIORIDAD, ordered=True)
     tabla = tabla.sort_values(["prioridad", "gen", "posicion"]).reset_index(drop=True)
 

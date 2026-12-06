@@ -29,6 +29,7 @@ Genera:
   datos/uniprot/proteoma_humano.tsv.gz      (descargar; no se sube a git)
   datos/uniprot/registro_descarga.txt       fecha, versión de UniProt y número de proteínas
   datos/modelo/probabilidad_cd3.csv         probabilidad de todas las missense posibles de las 4 proteínas
+  datos/modelo/calibracion_rf.csv           likelihood ratio de cada tramo de prob_rf → evidencia de ACMG (bayes_acmg.py)
   datos/modelo/registro_modelo.txt          datos, validación e importancia de cada característica
   datos/modelo/arbol_ejemplo.png            las primeras preguntas de uno de los 300 árboles
 """
@@ -51,10 +52,12 @@ from sklearn.tree import plot_tree
 matplotlib.use("Agg")   # dibujar en un archivo, sin abrir ventanas
 import matplotlib.pyplot as plt  # noqa: E402
 
+import bayes_acmg  # noqa: E402
 import variantes_conocidas as vc  # noqa: E402
 
 CARPETA = Path("datos/modelo")
 SALIDA = CARPETA / "probabilidad_cd3.csv"
+CALIBRACION = bayes_acmg.CALIBRACION   # datos/modelo/calibracion_rf.csv
 REGISTRO = CARPETA / "registro_modelo.txt"
 DIBUJO = CARPETA / "arbol_ejemplo.png"
 SEMILLA = 0             # para que el resultado sea el mismo cada vez
@@ -264,6 +267,8 @@ def validar(tabla, X):
     """
     resultados = {"RF cambio + posición": [], "RF solo cambio": [], "Proporción por cambio": [],
                   "Grantham": [], "BLOSUM62": []}
+    # Predicción de cada variante hecha por un modelo que NO vio su gen (para calibrar)
+    fuera_del_grupo = np.zeros(len(tabla))
     grupos = GroupKFold(n_splits=NUMERO_DE_GRUPOS)
     for entrenamiento, prueba in grupos.split(X, tabla["patogenica"], groups=tabla["GeneSymbol"]):
         y_entrenamiento = tabla["patogenica"].iloc[entrenamiento]
@@ -272,8 +277,10 @@ def validar(tabla, X):
         for nombre, columnas in [("RF cambio + posición", list(X.columns)),
                                  ("RF solo cambio", CARACTERISTICAS_CAMBIO)]:
             modelo = nuevo_modelo().fit(X[columnas].iloc[entrenamiento], y_entrenamiento)
-            resultados[nombre].append(
-                roc_auc_score(y_prueba, modelo.predict_proba(X[columnas].iloc[prueba])[:, 1]))
+            prediccion = modelo.predict_proba(X[columnas].iloc[prueba])[:, 1]
+            resultados[nombre].append(roc_auc_score(y_prueba, prediccion))
+            if nombre == "RF cambio + posición":
+                fuera_del_grupo[prueba] = prediccion
 
         proporcion = tabla.iloc[entrenamiento].groupby(["aa_ref", "aa_alt"])["patogenica"].mean()
         claves = pd.MultiIndex.from_frame(tabla.iloc[prueba][["aa_ref", "aa_alt"]])
@@ -281,7 +288,32 @@ def validar(tabla, X):
             roc_auc_score(y_prueba, proporcion.reindex(claves).fillna(proporcion.mean())))
         resultados["Grantham"].append(roc_auc_score(y_prueba, X["grantham"].iloc[prueba]))
         resultados["BLOSUM62"].append(roc_auc_score(y_prueba, -X["blosum62"].iloc[prueba]))
-    return {nombre: (np.mean(aucs), np.std(aucs)) for nombre, aucs in resultados.items()}
+    resumen = {nombre: (np.mean(aucs), np.std(aucs)) for nombre, aucs in resultados.items()}
+    return resumen, fuera_del_grupo
+
+
+def calibrar(prediccion, patogenica, ancho=0.1):
+    """
+    Cuánto vale prob_rf como evidencia de ACMG, medido y no supuesto. Por tramos de
+    prob_rf (0–0.1, 0.1–0.2, ...) se calcula el likelihood ratio:
+        LR = (fracción de las patogénicas que cae en el tramo) / (fracción de las benignas)
+    con predicciones de genes que el modelo no vio. LR 6.3 = en ese tramo una
+    patogénica es 6.3 veces más frecuente que una benigna → PP3 moderada (≥ 4.33).
+    """
+    bordes = np.round(np.arange(0, 1 + ancho / 2, ancho), 2)
+    tramo = np.clip(np.digitize(prediccion, bordes) - 1, 0, len(bordes) - 2)
+    patogenica = np.asarray(patogenica)
+    total_patogenicas, total_benignas = patogenica.sum(), (1 - patogenica).sum()
+    filas = []
+    for i in range(len(bordes) - 1):
+        n_patogenicas = int(((tramo == i) & (patogenica == 1)).sum())
+        n_benignas = int(((tramo == i) & (patogenica == 0)).sum())
+        lr = (n_patogenicas / total_patogenicas) / (n_benignas / total_benignas) if n_benignas else np.inf
+        sentido, fuerza = bayes_acmg.fuerza_por_lr(lr)
+        codigo = {"patogenica": f"PP3_{fuerza}", "benigna": f"BP4_{fuerza}"}.get(sentido, "")
+        filas.append({"desde": bordes[i], "hasta": bordes[i + 1], "n_patogenicas": n_patogenicas,
+                      "n_benignas": n_benignas, "LR": round(lr, 2), "evidencia": codigo})
+    return pd.DataFrame(filas)
 
 
 # ---------------------------------------------------------------------------
@@ -387,9 +419,15 @@ def entrenar():
           f"{n_benignas} benignas, en {n_genes} genes")
 
     print(f"Validación cruzada por gen ({NUMERO_DE_GRUPOS} grupos)...")
-    validacion = validar(tabla, X)
+    validacion, fuera_del_grupo = validar(tabla, X)
     for nombre, (media, desviacion) in validacion.items():
         print(f"  ROC-AUC {nombre:<22} {media:.3f} ± {desviacion:.3f}")
+
+    calibracion = calibrar(fuera_del_grupo, tabla["patogenica"])
+    CARPETA.mkdir(parents=True, exist_ok=True)
+    calibracion.to_csv(CALIBRACION, index=False)
+    print("\nCalibración para ACMG (likelihood ratio por tramo de prob_rf):")
+    print(calibracion.to_string(index=False))
 
     # Modelo final con todos los datos, aplicado a todas las missense posibles de CD3
     modelo = nuevo_modelo().fit(X, tabla["patogenica"])
@@ -423,6 +461,7 @@ def entrenar():
         "",
     ]), encoding="utf-8")
     print(f"\nGuardado: {SALIDA} ({len(cd3)} missense posibles en CD3)")
+    print(f"Guardado: {CALIBRACION}")
     print(f"Guardado: {DIBUJO} (árbol 1: {profundidad} niveles, {hojas} hojas)")
     print(f"Guardado: {REGISTRO}")
 

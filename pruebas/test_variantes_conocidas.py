@@ -24,6 +24,7 @@ import variantes_conocidas as vc
     ("c.520C>T", "p.Arg174Ter", "nonsense"),
     ("c.454del", "p.Leu152fs", "frameshift"),
     ("c.623A>C", "p.Ter208GlnextTer5", "perdida_stop"),
+    ("c.495A>C", "p.Ter165Tyr", "perdida_stop"),       # el stop original cambia: no es nonsense
     ("c.498G>A", "p.Ala166=", "sinonima"),
     ("c.100_102del", "p.Lys34del", "inframe_indel"),
     # Sin cambio en la proteína: se mira el ADN

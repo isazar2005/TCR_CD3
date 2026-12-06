@@ -87,6 +87,14 @@ PROPIEDADES = {
 }
 
 
+def mostrar_acmg(variante):
+    """Línea con la probabilidad bayesiana de ACMG (sin usar la clasificación de ClinVar)."""
+    if variante["clase_acmg"]:
+        st.markdown(f"ACMG bayesiano, sin mirar ClinVar: **{variante['prob_posterior']:.3f}** "
+                    f"({variante['clase_acmg']}) · {variante['evidencia_acmg']}",
+                    help="Marco bayesiano de ACMG (Tavtigian 2018): parte de un 10 % de probabilidad de ser patogénica y cada evidencia la multiplica (apoyo ×2.08, moderada ×4.33, fuerte ×18.7, muy fuerte ×350). No usa la clasificación de ClinVar ni la conservación, y no cambia la prioridad.")
+
+
 def casillas(columna, titulo, etiquetas, marcadas):
     """Una casilla por opción dentro de una columna. Devuelve las opciones marcadas."""
     columna.markdown(f"**{titulo}**")
@@ -143,6 +151,10 @@ def mostrar():
         "cons_similares": todas_gen["cons_similares"],
         "cons_comparables": todas_gen["cons_comparables"],
         "conservada": todas_gen["conservada"].fillna(""),
+        # Marco bayesiano de ACMG (analisis/bayes_acmg.py): no usa la clasificación de ClinVar
+        "clase_acmg": todas_gen["clase_acmg"].fillna(""),
+        "prob_posterior": todas_gen["prob_posterior"],
+        "evidencia_acmg": todas_gen["evidencia_acmg"].fillna(""),
     })
 
     # ---------------------------------------------------------------
@@ -430,6 +442,7 @@ def mostrar_variante_3d(variantes, regiones_gen, gen):
             with columna_info:
                 st.subheader("Variante truncante")
                 st.write(f"**{variante['cambio_p']}** ({variante['consecuencia']}) · {variante['clasificacion']}")
+                mostrar_acmg(variante)
                 st.write(f"Se conservan los aminoácidos **1–{conservado}** "
                          f"({conservado / longitud:.0%} de la proteína). "
                          f"Desde el **{posicion}** hasta el **{longitud}** la proteína se pierde"
@@ -479,6 +492,7 @@ def mostrar_variante_3d(variantes, regiones_gen, gen):
             with columna_info:
                 st.subheader(titulos.get(variante["consecuencia"], "Variante"))
                 st.write(f"**{variante['cambio_p']}** · {variante['clasificacion']}")
+                mostrar_acmg(variante)
                 st.write(f"- Original: {PROPIEDADES.get(original, original)}")
                 if nuevo and nuevo != original:
                     st.write(f"- Nuevo: {PROPIEDADES.get(nuevo, nuevo)}")

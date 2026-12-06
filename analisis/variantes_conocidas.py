@@ -137,8 +137,11 @@ def consecuencia(hgvs_c, hgvs_p):
             return "sinonima"
         if "fs" in p:
             return "frameshift"
-        if "ext" in p:
-            return "perdida_stop"  # ej. p.Ter208GlnextTer5: se pierde el codón de parada
+        if "ext" in p or p.startswith("p.Ter"):
+            # ej. p.Ter208GlnextTer5 o p.Ter165Tyr: el codón de parada es el original y
+            # cambia a un aminoácido, así que se pierde (corregido el 6 de diciembre:
+            # p.Ter165Tyr salía como nonsense)
+            return "perdida_stop"
         if "Ter" in p or p.endswith("*"):
             return "nonsense"
         # Solo la metionina 1: "p.Met1Val" sí, "p.Met119Thr" no (es missense)
@@ -574,6 +577,9 @@ def main():
     # (ej. "NC_000011.10:g.118343086G>A"): no hay cambio en el transcrito para leer
     solo_g = tabla["Name"].str.startswith("NC_", na=False) & tabla["hgvs_c"].isna()
     tabla.loc[solo_g, "consecuencia"] = "solo_genomica"
+    # Marco bayesiano de ACMG (no usa la clasificación de ClinVar: se compara a ciegas)
+    import bayes_acmg   # aquí y no arriba: bayes_acmg no se necesita para anotar_proteina
+    tabla = bayes_acmg.anotar(tabla)
 
     # Para el resumen de la terminal
     regiones = pd.read_csv(REGIONES)
@@ -584,7 +590,8 @@ def main():
         "GeneSymbol", "VariationID", "Name", "transcrito", "hgvs_c", "hgvs_p",
         "aa_ref", "posicion_proteina", "consecuencia", "grupo",
         "ClinicalSignificance", "ReviewStatus", "regiones", "tirosina_ITAM",
-        "nucleo_ITAM", "revision_fasta", *COLUMNAS_CAMBIO, *COLUMNAS_CONSERVACION, "PhenotypeList",
+        "nucleo_ITAM", "revision_fasta", *COLUMNAS_CAMBIO, *COLUMNAS_CONSERVACION,
+        "evidencia_acmg", "prob_posterior", "clase_acmg", "PhenotypeList",
         "Chromosome", "PositionVCF", "ReferenceAlleleVCF", "AlternateAlleleVCF",
     ]
     SALIDA.mkdir(parents=True, exist_ok=True)
@@ -606,6 +613,8 @@ def main():
     print(f"Variantes en el núcleo del ITAM (Y o L/I de cada YxxL/I): {len(itam)}")
     for _, x in itam.iterrows():
         print(f"  {x['GeneSymbol']} {x['hgvs_p']} · {x['nucleo_ITAM']} · {x['grupo']}")
+    print("\nMarco bayesiano de ACMG (sin usar ClinVar) contra la clasificación de ClinVar:")
+    print(pd.crosstab(tabla["clase_acmg"], tabla["grupo"], margins=True, margins_name="Total").to_string())
     print("\nRevisión contra el FASTA canónico:")
     print(tabla["revision_fasta"].value_counts().to_string())
     transcritos = tabla.dropna(subset=["transcrito"]).groupby("GeneSymbol")["transcrito"].unique()

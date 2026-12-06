@@ -92,6 +92,9 @@ def ficha(variante):
                          "(no sabe de la conservación ni de la función del ITAM).")
     if variante["conservada"]:
         st.markdown(f"**Conservación:** `{reporte.linea_conservacion(variante)}`")
+    if reporte.linea_acmg(variante):
+        st.markdown(f"**ACMG bayesiano:** {reporte.linea_acmg(variante)}",
+                    help="Marco bayesiano de ACMG (Tavtigian 2018): parte de un 10 % de probabilidad de ser patogénica y cada evidencia la multiplica (apoyo ×2.08, moderada ×4.33, fuerte ×18.7, muy fuerte ×350). No usa la clasificación de ClinVar ni la conservación, y no cambia la prioridad.")
 
 
 def mostrar():
@@ -185,7 +188,7 @@ def mostrar():
     # ---------------------------------------------------------------
     with st.expander("Tabla completa"):
         st.dataframe(tabla[["prioridad", "gen", "hgvs_p", "hgvs_c", "consecuencia", "regiones",
-                            "nucleo_ITAM", "blosum62", "grantham", "tipo_cambio", "prob_rf", "conservada", "aa_ortologos", "ClinicalSignificance", "cigosidad", "calidad",
+                            "nucleo_ITAM", "blosum62", "grantham", "tipo_cambio", "prob_rf", "clase_acmg", "prob_posterior", "conservada", "aa_ortologos", "ClinicalSignificance", "cigosidad", "calidad",
                             "profundidad", "calidad_ok", "motivo"]],
                      hide_index=True)
 
