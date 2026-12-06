@@ -25,7 +25,7 @@ se prueba con un paciente simulado (`datos/ejemplos/paciente_prueba.vcf`).
 
 | Paso | Script | Qué hace |
 |---|---|---|
-| Variantes conocidas | `analisis/variantes_conocidas.py` | Filtra ClinVar (4 genes, GRCh38) y clasifica cada variante: consecuencia (missense, nonsense, *splicing*…), región de la proteína, **núcleo del ITAM** (la Y y la L/I en Y+3 de cada YxxL/I) y conservación. Verifica la numeración contra UniProt y AlphaFold |
+| Variantes conocidas | `analisis/variantes_conocidas.py` | Filtra ClinVar (4 genes, GRCh38) y clasifica cada variante: consecuencia (missense, nonsense, *splicing*…), región de la proteína, **núcleo del ITAM** (la Y y la L/I en Y+3 de cada YxxL/I), qué tan distinto es el aminoácido nuevo (BLOSUM62 y Grantham) y conservación. Verifica la numeración contra UniProt y AlphaFold |
 | Conservación | `analisis/conservacion.py` | Descarga ortólogos de 6 especies (ratón, rata, vaca, pollo, *Xenopus tropicalis*, fugu), los alinea con MAFFT y calcula, posición por posición, cuántas especies tienen el mismo aminoácido que el humano |
 | Reporte | `analisis/reporte.py` | Lee un VCF: control de calidad (FILTER, QUAL ≥ 20, DP ≥ 10), cigosidad por alelo, cruce con ClinVar y **prioridad** (Alta, Media, Baja, No evaluable), que considera la región, el núcleo del ITAM y la conservación. Agrega la enfermedad de cada gen y una **interpretación por herencia** (recesiva: portador, posible heterocigoto compuesto o compatible con la enfermedad). Genera un `.csv` y un `.md` con una ficha por variante |
 | VEP | `analisis/vep.py` | Con `--vep`, anota las variantes que **no** están en ClinVar con la API de Ensembl (cambio en la proteína, SIFT, PolyPhen, frecuencia en gnomAD) y comprueba que la REF del VCF sea la de GRCh38. Envía las coordenadas a Ensembl: solo con datos simulados o públicos |
@@ -34,7 +34,7 @@ se prueba con un paciente simulado (`datos/ejemplos/paciente_prueba.vcf`).
 | | `interfaz/ver_variantes.py` | Variantes de ClinVar sobre cada proteína, con filtros y visor 3D |
 | | `interfaz/ver_proteinas.py` | Regiones funcionales en barras |
 | | `interfaz/ver_estructura.py` | Modelo de AlphaFold coloreado por confianza o por región |
-| Pruebas | `pruebas/` | 138 pruebas automáticas con pytest (también de la interfaz), incluida una validación ciega de la prioridad con las patogénicas y benignas de ClinVar |
+| Pruebas | `pruebas/` | 158 pruebas automáticas con pytest (también de la interfaz), incluida una validación ciega de la prioridad con las patogénicas y benignas de ClinVar |
 
 ## Resultados principales (ClinVar, noviembre de 2026)
 

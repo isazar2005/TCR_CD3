@@ -191,7 +191,8 @@ def anotar(vcf, conocidas):
                 "gen", "VariationID", "hgvs_c", "hgvs_p", "posicion_proteina",
                 "consecuencia", "grupo", "ClinicalSignificance", "ReviewStatus",
                 "regiones", "tirosina_ITAM", "nucleo_ITAM", "PhenotypeList",
-                "aa_ortologos", "cons_iguales", "cons_comparables", "conservada",
+                "aa_alt", "blosum62", "grantham", "tipo_cambio",
+                "aa_ortologos", "cons_iguales", "cons_similares", "cons_comparables", "conservada",
                 "nota_alineamiento"]
     tabla = vcf.merge(conocidas[columnas],
                       left_on=["cromosoma", "posicion", "ref", "alt"],
@@ -207,6 +208,7 @@ def anotar(vcf, conocidas):
     tabla["nucleo_ITAM"] = tabla["nucleo_ITAM"].fillna("")
     tabla["conservada"] = tabla["conservada"].fillna("")
     tabla["nota_alineamiento"] = tabla["nota_alineamiento"].fillna("")
+    tabla["tipo_cambio"] = tabla["tipo_cambio"].fillna("")
     tabla["anotada_con"] = tabla["en_clinvar"].map({True: "ClinVar", False: ""})
     for columna in COLUMNAS_VEP:
         tabla[columna] = None
@@ -219,7 +221,8 @@ def anotar(vcf, conocidas):
 # ---------------------------------------------------------------------------
 COLUMNAS_VEP = ["transcrito_vep", "consecuencia_vep", "sift", "polyphen", "frecuencia_gnomad", "rsid"]
 COLUMNAS_PROTEINA = ["hgvs_c", "hgvs_p", "posicion_proteina", "consecuencia", "regiones",
-                     "tirosina_ITAM", "nucleo_ITAM", "aa_ortologos", "cons_iguales",
+                     "tirosina_ITAM", "nucleo_ITAM", "aa_alt", "blosum62", "grantham",
+                     "tipo_cambio", "aa_ortologos", "cons_iguales", "cons_similares",
                      "cons_comparables", "conservada", "nota_alineamiento"]
 
 
@@ -257,6 +260,7 @@ def anotar_con_vep(tabla):
     tabla["nucleo_ITAM"] = tabla["nucleo_ITAM"].fillna("")
     tabla["conservada"] = tabla["conservada"].fillna("")
     tabla["nota_alineamiento"] = tabla["nota_alineamiento"].fillna("")
+    tabla["tipo_cambio"] = tabla["tipo_cambio"].fillna("")
     return tabla
 
 
@@ -465,12 +469,23 @@ NOMBRES_CONSERVADA = {"si": "conservada", "no": "no conservada",
 
 
 def linea_conservacion(v):
-    """Ej.: 'Mm:L Rn:L Bt:L Gg:L Xt:L Tr:L · idéntico en 6/6 especies → conservada'."""
+    """Ej.: 'Mm:L Rn:L Bt:L Gg:L Xt:I Tr:V · idéntico en 4/6 especies → no conservada
+    · parecido (BLOSUM62 > 0) en 6/6'."""
     linea = (f"{v['aa_ortologos']} · {texto_conservacion(v)} → "
              f"{NOMBRES_CONSERVADA.get(v['conservada'], v['conservada'])}")
+    if pd.notna(v.get("cons_similares")) and v["cons_similares"] != v["cons_iguales"]:
+        linea += f" · parecido (BLOSUM62 > 0) en {int(v['cons_similares'])}/{int(v['cons_comparables'])}"
     if v["nota_alineamiento"]:
         linea += f" (ojo: {v['nota_alineamiento']})"
     return linea
+
+
+def linea_cambio(v):
+    """Ej.: 'Leu → Pro · BLOSUM62 −3 · Grantham 98 (moderadamente conservador)'. Solo missense."""
+    if not v.get("tipo_cambio"):
+        return ""
+    return (f"{v['hgvs_p'][2:5]} → {v['aa_alt']} · BLOSUM62 {int(v['blosum62'])} · "
+            f"Grantham {int(v['grantham'])} ({v['tipo_cambio']})")
 
 
 def linea_vep(v):
@@ -546,6 +561,8 @@ def escribir_markdown(tabla, ruta, nombre_vcf):
                 ]
             if v["anotada_con"] == "VEP":
                 lineas.append(f"- **VEP:** {linea_vep(v)}")
+            if v["anotada_con"] and linea_cambio(v):
+                lineas.append(f"- **Cambio de aminoácido:** {linea_cambio(v)}")
             if v["anotada_con"] and v["conservada"]:
                 lineas.append(f"- **Conservación:** {linea_conservacion(v)}")
             if v["enfermedad"]:

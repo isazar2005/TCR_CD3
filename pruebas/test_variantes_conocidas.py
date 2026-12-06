@@ -161,3 +161,59 @@ def test_ninguna_patogenica_missense_es_conservada():
     patogenicas = tabla[(tabla["consecuencia"] == "missense") & (tabla["grupo"] == "Patogenica")]
     assert len(patogenicas) == 3
     assert set(patogenicas["conservada"]) == {"no"}
+
+
+# ---------------------------------------------------------------------------
+# Cambio de aminoácido: BLOSUM62 y Grantham
+# ---------------------------------------------------------------------------
+@pytest.mark.parametrize("aa1, aa2, publicada", [
+    # Valores de la tabla de Grantham (1974); la fórmula da lo mismo ±1 por redondeo
+    ("L", "P", 98), ("L", "I", 5), ("Y", "C", 194), ("C", "W", 215),
+    ("S", "F", 155), ("R", "K", 26), ("D", "E", 45), ("G", "W", 184),
+])
+def test_distancia_grantham(aa1, aa2, publicada):
+    assert abs(vc.distancia_grantham(aa1, aa2) - publicada) <= 1
+    assert vc.distancia_grantham(aa1, aa2) == vc.distancia_grantham(aa2, aa1)
+
+
+@pytest.mark.parametrize("distancia, clase", [
+    (5, "conservador"), (50, "conservador"), (98, "moderadamente conservador"),
+    (130, "moderadamente radical"), (194, "radical"),
+])
+def test_clase_grantham(distancia, clase):
+    assert vc.clase_grantham(distancia) == clase
+
+
+def test_cambio_aminoacido():
+    fila = pd.Series({"hgvs_p": "p.Leu152Pro", "aa_ref": "Leu", "consecuencia": "missense"})
+    cambio = vc.cambio_aminoacido(fila)
+    assert cambio["aa_alt"] == "Pro"
+    assert cambio["blosum62"] == -3 and cambio["grantham"] == 98
+
+
+@pytest.mark.parametrize("hgvs_p, consecuencia", [
+    ("p.Tyr171Ter", "nonsense"), ("p.Leu152fs", "frameshift"),
+    ("p.Ala166=", "sinonima"), (None, "intronica"),
+])
+def test_cambio_aminoacido_solo_missense(hgvs_p, consecuencia):
+    fila = pd.Series({"hgvs_p": hgvs_p, "aa_ref": None, "consecuencia": consecuencia})
+    assert vc.cambio_aminoacido(fila)["tipo_cambio"] == ""
+
+
+def test_especies_similares():
+    # L↔I↔V son parecidos (BLOSUM62 > 0); los huecos no cuentan
+    assert vc.especies_similares("L", "Mm:L Rn:L Bt:L Gg:L Xt:I Tr:V") == 6
+    assert vc.especies_similares("L", "Mm:L Rn:L Bt:L Gg:L Xt:P Tr:-") == 4
+    # CD247 Q70 (las 3 patogénicas): Q↔P, D, S, N no son parecidos (BLOSUM62 ≤ 0)
+    assert vc.especies_similares("Q", "Mm:Q Rn:Q Bt:P Gg:D Xt:S Tr:N") == 2
+
+
+def test_columnas_de_cambio_en_el_csv():
+    tabla = pd.read_csv("datos/ejemplos/variantes_conocidas.csv")
+    missense = tabla["consecuencia"] == "missense"
+    assert tabla.loc[missense, "grantham"].notna().all()
+    assert tabla.loc[~missense, "grantham"].isna().all()
+    con_dato = tabla["cons_similares"].notna()
+    assert (tabla.loc[con_dato, "cons_similares"] >= tabla.loc[con_dato, "cons_iguales"]).all()
+    tyr188 = tabla[(tabla["gen"] == "CD3E") & (tabla["hgvs_p"] == "p.Tyr188Cys")].iloc[0]
+    assert tyr188["tipo_cambio"] == "radical"

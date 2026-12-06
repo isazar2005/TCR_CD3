@@ -16,10 +16,12 @@ Antes hay que descargar ClinVar (no se sube a GitHub por su tamaño):
   wget -P datos/clinvar https://ftp.ncbi.nlm.nih.gov/pub/clinvar/tab_delimited/variant_summary.txt.gz
 """
 
+import math
 import re
 from pathlib import Path
 
 import pandas as pd
+from Bio.Align import substitution_matrices
 
 # ---------------------------------------------------------------------------
 # Rutas y parámetros
@@ -361,10 +363,84 @@ def escribir_vcf(tabla, ruta):
 
 
 # ---------------------------------------------------------------------------
+# 4b. Qué tan distinto es el aminoácido nuevo (solo missense)
+# ---------------------------------------------------------------------------
+# BLOSUM62: cuántas veces se ve ese cambio en proteínas parecidas, comparado con el azar
+# (Henikoff y Henikoff, 1992). Positivo = cambio frecuente en la evolución (L↔I = 2);
+# negativo = raro (L→P = −3). Biopython trae la matriz.
+BLOSUM62 = substitution_matrices.load("BLOSUM62")
+
+# Grantham (1974): distancia fisicoquímica entre dos aminoácidos, de 5 (L↔I) a 215 (C↔W).
+# Se calcula con 3 propiedades de cada aminoácido: composición (c, átomos que no son de
+# carbono en la cadena lateral), polaridad (p) y volumen (v).
+#   D = 50.723 · √(1.833·Δc² + 0.1018·Δp² + 0.000399·Δv²)
+# Con esta fórmula salen los valores de la tabla del artículo (±1 por redondeo).
+PROPIEDADES_GRANTHAM = {   # aminoácido: (composición, polaridad, volumen)
+    "A": (0.00, 8.1, 31), "R": (0.65, 10.5, 124), "N": (1.33, 11.6, 56), "D": (1.38, 13.0, 54),
+    "C": (2.75, 5.5, 55), "Q": (0.89, 10.5, 85), "E": (0.92, 12.3, 83), "G": (0.74, 9.0, 3),
+    "H": (0.58, 10.4, 96), "I": (0.00, 5.2, 111), "L": (0.00, 4.9, 111), "K": (0.33, 11.3, 119),
+    "M": (0.00, 5.7, 105), "F": (0.00, 5.2, 132), "P": (0.39, 8.0, 32.5), "S": (1.42, 9.2, 32),
+    "T": (0.71, 8.6, 61), "W": (0.13, 5.4, 170), "Y": (0.20, 6.2, 136), "V": (0.00, 5.9, 84),
+}
+
+# Clases de Li, Wu y Luo (1984) según la distancia de Grantham
+CLASES_GRANTHAM = [(50, "conservador"), (100, "moderadamente conservador"),
+                   (150, "moderadamente radical"), (float("inf"), "radical")]
+
+PATRON_MISSENSE = re.compile(r"^p\.[A-Z][a-z]{2}\d+(?P<aa_alt>[A-Z][a-z]{2})$")
+
+
+def distancia_grantham(aa1, aa2):
+    """Distancia de Grantham entre dos aminoácidos (código de 1 letra), redondeada."""
+    c1, p1, v1 = PROPIEDADES_GRANTHAM[aa1]
+    c2, p2, v2 = PROPIEDADES_GRANTHAM[aa2]
+    return round(50.723 * math.sqrt(1.833 * (c1 - c2) ** 2 + 0.1018 * (p1 - p2) ** 2
+                                     + 0.000399 * (v1 - v2) ** 2))
+
+
+def clase_grantham(distancia):
+    for limite, nombre in CLASES_GRANTHAM:
+        if distancia <= limite:
+            return nombre
+
+
+def cambio_aminoacido(fila):
+    """
+    Para una missense (p.Leu152Pro) devuelve el aminoácido nuevo, el puntaje BLOSUM62,
+    la distancia de Grantham y su clase. Para lo demás, vacío.
+    Ojo: son medidas del cambio en general, no de la posición. Leu→Pro sale
+    "moderadamente conservador" (98), aunque una prolina rompe las hélices.
+    """
+    vacio = pd.Series({"aa_alt": None, "blosum62": pd.NA, "grantham": pd.NA, "tipo_cambio": ""})
+    m = PATRON_MISSENSE.match(str(fila["hgvs_p"]))
+    if fila["consecuencia"] != "missense" or not m or m["aa_alt"] not in AA3:
+        return vacio
+    original, nuevo = AA3[fila["aa_ref"]], AA3[m["aa_alt"]]
+    distancia = distancia_grantham(original, nuevo)
+    return pd.Series({"aa_alt": m["aa_alt"], "blosum62": int(BLOSUM62[original][nuevo]),
+                      "grantham": distancia, "tipo_cambio": clase_grantham(distancia)})
+
+
+def especies_similares(aa_humano, aa_ortologos):
+    """
+    Cuántas especies comparables tienen un aminoácido igual o PARECIDO al humano
+    (BLOSUM62 > 0: L↔I↔V, F↔Y, D↔E, K↔R, S↔T...). Los huecos (-) no cuentan.
+    Ej.: humano L, 'Mm:L Rn:L Bt:L Gg:L Xt:I Tr:V' → 6 (cons_iguales sería 4).
+    """
+    if pd.isna(aa_humano) or pd.isna(aa_ortologos) or aa_humano not in PROPIEDADES_GRANTHAM:
+        return pd.NA
+    aminoacidos = [parte.split(":")[1] for parte in aa_ortologos.split()]
+    return sum(1 for aa in aminoacidos if aa != "-" and BLOSUM62[aa_humano][aa] > 0)
+
+
+COLUMNAS_CAMBIO = ["aa_alt", "blosum62", "grantham", "tipo_cambio"]
+
+
+# ---------------------------------------------------------------------------
 # 5. Conservación evolutiva (la calcula analisis/conservacion.py)
 # ---------------------------------------------------------------------------
 COLUMNAS_CONSERVACION = [
-    "aa_ortologos", "cons_iguales", "cons_comparables", "cons_huecos",
+    "aa_ortologos", "cons_iguales", "cons_similares", "cons_comparables", "cons_huecos",
     "cons_iguales_mamiferos", "cons_comparables_mamiferos", "conservacion",
     "conservada", "nota_alineamiento",
 ]
@@ -405,6 +481,7 @@ def agregar_conservacion(tabla):
         for columna in COLUMNAS_CONSERVACION:
             tabla[columna] = pd.NA
         tabla["conservada"] = ""
+        tabla["nota_alineamiento"] = ""
         return tabla
 
     conservacion = pd.read_csv(CONSERVACION, keep_default_na=False, na_values=[""])
@@ -419,6 +496,9 @@ def agregar_conservacion(tabla):
     if len(distintos):
         print(f"Aviso: {len(distintos)} variantes con aminoácido distinto al del alineamiento")
 
+    # Además de idénticos: cuántas especies tienen un aminoácido parecido (BLOSUM62 > 0)
+    unida["cons_similares"] = [especies_similares(aa, ortologos) for aa, ortologos
+                               in zip(unida["aa_humano"], unida["aa_ortologos"])]
     for columna in COLUMNAS_CONSERVACION:
         if columna.startswith("cons_"):
             unida[columna] = unida[columna].astype("Int64")
@@ -433,8 +513,8 @@ def agregar_conservacion(tabla):
 def anotar_proteina(tabla):
     """
     A partir de GeneSymbol, hgvs_c y hgvs_p agrega: aa_ref, posicion_proteina,
-    consecuencia, regiones, tirosina_ITAM, nucleo_ITAM, revision_fasta y la
-    conservación. Así las variantes de ClinVar y las que anota VEP pasan por
+    consecuencia, regiones, tirosina_ITAM, nucleo_ITAM, revision_fasta, el cambio
+    de aminoácido (aa_alt, BLOSUM62, Grantham) y la conservación. Así las variantes de ClinVar y las que anota VEP pasan por
     las mismas reglas.
     """
     tabla = tabla.reset_index(drop=True)
@@ -451,6 +531,10 @@ def anotar_proteina(tabla):
     nucleo = nucleo_itam(regiones, secuencias)
     tabla["nucleo_ITAM"] = tabla.apply(marcar_nucleo, axis=1, nucleo=nucleo)
     tabla["revision_fasta"] = tabla.apply(revisar_fasta, axis=1, secuencias=secuencias)
+    tabla = pd.concat([tabla.drop(columns=COLUMNAS_CAMBIO, errors="ignore"),
+                       tabla.apply(cambio_aminoacido, axis=1)], axis=1)
+    tabla["blosum62"] = tabla["blosum62"].astype("Int64")
+    tabla["grantham"] = tabla["grantham"].astype("Int64")
     return agregar_conservacion(tabla)
 
 
@@ -481,7 +565,7 @@ def main():
         "GeneSymbol", "VariationID", "Name", "transcrito", "hgvs_c", "hgvs_p",
         "aa_ref", "posicion_proteina", "consecuencia", "grupo",
         "ClinicalSignificance", "ReviewStatus", "regiones", "tirosina_ITAM",
-        "nucleo_ITAM", "revision_fasta", *COLUMNAS_CONSERVACION, "PhenotypeList",
+        "nucleo_ITAM", "revision_fasta", *COLUMNAS_CAMBIO, *COLUMNAS_CONSERVACION, "PhenotypeList",
         "Chromosome", "PositionVCF", "ReferenceAlleleVCF", "AlternateAlleleVCF",
     ]
     SALIDA.mkdir(parents=True, exist_ok=True)

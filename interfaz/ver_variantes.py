@@ -132,9 +132,14 @@ def mostrar():
         "condicion": todas_gen["PhenotypeList"],
         "cambio_c": todas_gen["hgvs_c"],
         "clinvar_id": todas_gen["VariationID"],
+        # Qué tan distinto es el aminoácido nuevo (solo missense)
+        "blosum62": todas_gen["blosum62"].astype("Int64"),
+        "grantham": todas_gen["grantham"].astype("Int64"),
+        "tipo_cambio": todas_gen["tipo_cambio"].fillna(""),
         # Conservación (analisis/conservacion.py): aminoácido en ratón, rata, vaca, pollo, rana y fugu
         "aa_ortologos": todas_gen["aa_ortologos"],
         "cons_iguales": todas_gen["cons_iguales"],
+        "cons_similares": todas_gen["cons_similares"],
         "cons_comparables": todas_gen["cons_comparables"],
         "conservada": todas_gen["conservada"].fillna(""),
     })
@@ -476,11 +481,17 @@ def mostrar_variante_3d(variantes, regiones_gen, gen):
                 st.write(f"- Original: {PROPIEDADES.get(original, original)}")
                 if nuevo and nuevo != original:
                     st.write(f"- Nuevo: {PROPIEDADES.get(nuevo, nuevo)}")
+                if variante["tipo_cambio"]:
+                    st.markdown(f"- Cambio: BLOSUM62 **{variante['blosum62']}** · Grantham "
+                             f"**{variante['grantham']}** ({variante['tipo_cambio']})",
+                             help="BLOSUM62: positivo = cambio frecuente en la evolución, negativo = raro. "
+                                  "Grantham: distancia fisicoquímica, de 5 (L↔I) a 215 (C↔W).")
                 st.write(f"- Región: {variante['regiones'] or 'sin región anotada'}")
                 if variante["conservada"]:
                     st.write(f"- Conservación: `{variante['aa_ortologos']}` · idéntico en "
                              f"{int(variante['cons_iguales'])}/{int(variante['cons_comparables'])} especies "
-                             f"→ **{NOMBRES_CONSERVADA[variante['conservada']]}**")
+                             f"→ **{NOMBRES_CONSERVADA[variante['conservada']]}** · parecido "
+                             f"(BLOSUM62 > 0) en {int(variante['cons_similares'])}")
                 st.write(f"- Entorno: **{entorno}** ({cercanos} aminoácidos cercanos)")
                 st.write(f"- Vecinos a menos de 5 Å: {len(vecinos)}")
                 st.write(f"- Confianza del modelo (pLDDT): **{plddt[posicion]:.0f}**")
