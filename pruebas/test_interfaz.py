@@ -72,6 +72,15 @@ def test_reporte_con_poblacion_de_origen():
     assert not prueba.error, [error.value for error in prueba.error]
 
 
+def test_paciente_con_fase():
+    prueba = AppTest.from_file(APP, default_timeout=60)
+    prueba.run()
+    prueba.selectbox(key="reporte_ejemplo").select_index(2)   # con fase de lecturas largas
+    prueba.run()
+    assert not prueba.exception, [error.value for error in prueba.exception]
+    assert any("paciente_fase.vcf" in encabezado.value for encabezado in prueba.subheader)
+
+
 def test_el_otro_paciente_simulado():
     prueba = AppTest.from_file(APP, default_timeout=60)
     prueba.run()

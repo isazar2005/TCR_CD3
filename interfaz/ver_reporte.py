@@ -22,6 +22,7 @@ import reporte  # noqa: E402
 EJEMPLOS = {
     "Paciente de prueba (variantes de ClinVar)": Path("datos/ejemplos/paciente_prueba.vcf"),
     "Variantes nuevas (no están en ClinVar: usar VEP)": Path("datos/ejemplos/paciente_variantes_nuevas.vcf"),
+    "Con fase de lecturas largas (cis / trans)": Path("datos/ejemplos/paciente_fase.vcf"),
 }
 # Cobertura simulada de los ejemplos (analisis/cobertura.py simular): salida de mosdepth
 COBERTURA_EJEMPLOS = {
@@ -76,6 +77,11 @@ def ficha(variante):
     st.markdown(f"**Motivo:** {variante['motivo']}")
     st.markdown(f"**Calidad:** QUAL {texto(variante['calidad'])} · DP {texto(variante['profundidad'])} · "
                 f"{variante['cigosidad']} ({texto(variante['genotipo'])}) → {variante['calidad_ok']}")
+    if reporte.linea_fase(variante):
+        st.markdown(f"**Fase:** {reporte.linea_fase(variante)}",
+                    help="Con lecturas largas (Clair3, WhatsHap) el genotipo viene con '|' y se sabe "
+                         "en qué copia del cromosoma está cada variante. Dos variantes del mismo "
+                         "bloque de fase en copias distintas = heterocigoto compuesto.")
     if variante["nota_herencia"]:
         st.warning(f"**Interpretación (herencia):** {variante['nota_herencia']}")
     if variante["enfermedad"]:

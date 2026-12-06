@@ -27,7 +27,7 @@ se prueba con un paciente simulado (`datos/ejemplos/paciente_prueba.vcf`).
 |---|---|---|
 | Variantes conocidas | `analisis/variantes_conocidas.py` | Filtra ClinVar (4 genes, GRCh38) y clasifica cada variante: consecuencia (missense, nonsense, *splicing*… ubicando la variante con los exones MANE que entregó Bioinformática), región de la proteína, **núcleo del ITAM** (la Y y la L/I en Y+3 de cada YxxL/I), qué tan distinto es el aminoácido nuevo (BLOSUM62 y Grantham) y conservación. Verifica la numeración contra UniProt y AlphaFold |
 | Conservación | `analisis/conservacion.py` | Descarga ortólogos de 6 especies (ratón, rata, vaca, pollo, *Xenopus tropicalis*, fugu), los alinea con MAFFT y calcula, posición por posición, cuántas especies tienen el mismo aminoácido que el humano |
-| Reporte | `analisis/reporte.py` | Lee un VCF: control de calidad (FILTER, QUAL ≥ 20, DP ≥ 10), cigosidad por alelo, cruce con ClinVar y **prioridad** (Alta, Media, Baja, No evaluable), que considera la región, el núcleo del ITAM y la conservación. Agrega la enfermedad de cada gen y una **interpretación por herencia** (recesiva: portador, posible heterocigoto compuesto o compatible con la enfermedad). Genera un `.csv` y un `.md` con una ficha por variante |
+| Reporte | `analisis/reporte.py` | Lee un VCF: control de calidad (FILTER, QUAL ≥ 20, DP ≥ 10), cigosidad por alelo, cruce con ClinVar y **prioridad** (Alta, Media, Baja, No evaluable), que considera la región, el núcleo del ITAM y la conservación. Agrega la enfermedad de cada gen y una **interpretación por herencia** (recesiva: portador, posible heterocigoto compuesto o compatible con la enfermedad; con genotipos en fase de lecturas largas decide si dos variantes están en la misma copia o en copias distintas). Genera un `.csv` y un `.md` con una ficha por variante |
 | Random Forest | `analisis/modelo_patogenicidad.py` | Modelo de patogenicidad entrenado con 187 856 missense de todo ClinVar (sin los genes CD3), con el cambio de aminoácido y la región de la proteína en UniProt. Da la probabilidad de que una missense sea patogénica (columna `prob_rf`). ROC-AUC 0.79 validado por gen, contra 0.67 de Grantham solo |
 | ACMG bayesiano | `analisis/bayes_acmg.py` | Combina la evidencia de cada variante (pérdida de función, graduada según si el ARN se degrada por NMD, núcleo del ITAM, Random Forest calibrado, frecuencia) con el marco bayesiano de ACMG (Tavtigian 2018) en una probabilidad de ser patogénica y una clase. No usa ClinVar: comparado a ciegas con sus 930 variantes, ninguna benigna sale patogénica ni ninguna patogénica sale benigna |
 | Poblaciones | `analisis/poblaciones.py` | Frecuencias de gnomAD v4 de los 4 genes y, con las patogénicas de ClinVar, cuántas personas son **portadoras** (≈ 2q) y cuántas estarían **afectadas** (≈ q²) en cada población. Con la población de origen del paciente, el reporte calcula el riesgo de que su pareja sea portadora y de tener un hijo afectado |
@@ -40,7 +40,7 @@ se prueba con un paciente simulado (`datos/ejemplos/paciente_prueba.vcf`).
 | | `interfaz/ver_proteinas.py` | Regiones funcionales en barras |
 | | `interfaz/ver_estructura.py` | Modelo de AlphaFold coloreado por confianza o por región |
 | | `interfaz/ver_poblaciones.py` | Portadores por gen y población (gnomAD) |
-| Pruebas | `pruebas/` | 277 pruebas automáticas con pytest (también de la interfaz), incluida una validación ciega de la prioridad con las patogénicas y benignas de ClinVar |
+| Pruebas | `pruebas/` | 298 pruebas automáticas con pytest (también de la interfaz), incluida una validación ciega de la prioridad con las patogénicas y benignas de ClinVar |
 
 ## Resultados principales (ClinVar, noviembre de 2026)
 
@@ -102,6 +102,7 @@ python analisis/variantes_conocidas.py        # → datos/ejemplos/variantes_con
 python analisis/poblaciones.py riesgo         # portadores por gen y población
 python analisis/reporte.py datos/ejemplos/paciente_prueba.vcf   # → resultados/reporte_paciente_prueba.md
 python analisis/reporte.py datos/ejemplos/paciente_variantes_nuevas.vcf --vep   # variantes que no están en ClinVar
+python analisis/reporte.py datos/ejemplos/paciente_fase.vcf   # genotipos en fase (lecturas largas): cis / trans
 python analisis/reporte.py datos/ejemplos/paciente_prueba.vcf --poblacion=amr   # con riesgo familiar
 python analisis/reporte.py datos/ejemplos/paciente_prueba.vcf --cobertura=datos/ejemplos/paciente_prueba.regions.bed   # con reporte del mapeo
 

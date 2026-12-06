@@ -1,0 +1,20 @@
+##fileformat=VCFv4.2
+##source=paciente simulado con fase (como Clair3 + WhatsHap con lecturas largas de Nanopore); variantes de ClinVar
+##reference=GRCh38
+##INFO=<ID=DP,Number=1,Type=Integer,Description="Profundidad">
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotipo; | = en fase">
+##FORMAT=<ID=DP,Number=1,Type=Integer,Description="Profundidad">
+##FORMAT=<ID=PS,Number=1,Type=Integer,Description="Bloque de fase (phase set)">
+##CD3E: c.520+2T>C y p.Tyr188Cys en copias distintas del mismo bloque (trans) -> heterocigoto compuesto
+##CD3G: c.70_79+5del y p.Tyr171Ter en la misma copia (cis) -> portador
+##CD3D: p.Leu152Pro (Alta) y p.Thr115Asn (Media) en la misma copia (cis) -> portador
+##CD247: p.Gln70Ter y p.Gln101Ter en bloques de fase distintos -> no se puede decir
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	PACIENTE_FASE
+chr1	167435434	.	G	A	58	PASS	DP=30	GT:DP:PS	1|0:30:167435000
+chr1	167439355	.	G	A	57	PASS	DP=29	GT:DP:PS	0|1:29:167439000
+chr11	118313876	.	T	C	52	PASS	DP=28	GT:DP:PS	0|1:28:118313000
+chr11	118314490	.	A	G	58	PASS	DP=35	GT:DP:PS	1|0:35:118313000
+chr11	118339223	.	A	G	55	PASS	DP=33	GT:DP:PS	0|1:33:118339000
+chr11	118339837	.	G	T	41	PASS	DP=31	GT:DP:PS	0|1:31:118339000
+chr11	118349039	.	AGTCAATCAAAGGTAG	A	50	PASS	DP=26	GT:DP:PS	1|0:26:118349000
+chr11	118352433	.	C	G	60	PASS	DP=40	GT:DP:PS	1|0:40:118349000

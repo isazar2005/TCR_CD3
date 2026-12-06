@@ -88,6 +88,28 @@ def copias_del_alelo(gt, indice_alelo):
     return alelos.count(str(indice_alelo))
 
 
+def fase_del_alelo(gt, indice_alelo, bloque):
+    """
+    En qué copia del cromosoma está un alelo heterocigoto, si el genotipo viene en
+    fase. Los programas de lecturas largas (Clair3, WhatsHap) escriben el genotipo con
+    "|" en vez de "/" cuando saben en qué cromosoma está cada alelo: "0|1" = el ALT en
+    la segunda copia, "1|0" = en la primera. El campo PS (phase set) dice a qué bloque
+    pertenece: dos variantes solo se pueden comparar si están en el mismo bloque.
+    Según la especificación de VCF, si no hay PS todos los genotipos en fase son del
+    mismo bloque.
+    Devuelve (copia, bloque): copia 1 o 2, o (None, "") si no está en fase o no es
+    heterocigota.
+      fase_del_alelo("0|1", 1, "118313000") → (2, "118313000")
+      fase_del_alelo("0/1", 1, "")          → (None, "")
+    """
+    if not isinstance(gt, str) or "|" not in gt:
+        return None, ""
+    alelos = gt.split("|")
+    if len(alelos) != 2 or alelos.count(str(indice_alelo)) != 1:
+        return None, ""
+    return alelos.index(str(indice_alelo)) + 1, (bloque if bloque not in (None, "", ".") else "sin_PS")
+
+
 def leer_vcf(ruta):
     """
     Lee un VCF (puede estar comprimido .gz) y devuelve una fila por variante.
@@ -118,6 +140,7 @@ def leer_vcf(ruta):
             genotipo = muestra.get("GT")
             for indice, alt in enumerate(alts.split(","), start=1):
                 posicion, ref_min, alt_min = recortar_alelos(int(pos), ref, alt)
+                copia, bloque = fase_del_alelo(genotipo, indice, muestra.get("PS"))
                 filas.append({
                     "cromosoma": chrom.removeprefix("chr"),
                     "posicion": posicion,
@@ -129,6 +152,8 @@ def leer_vcf(ruta):
                     "profundidad": None if profundidad in (None, ".") else int(profundidad),
                     "genotipo": genotipo,
                     "copias_alt": copias_del_alelo(genotipo, indice),
+                    "copia": copia,               # 1 o 2 si está en fase (lecturas largas)
+                    "bloque_fase": bloque,
                 })
     return pd.DataFrame(filas)
 
@@ -424,6 +449,19 @@ def lista_variantes(grupo):
                      f"({v['cigosidad']})" for _, v in grupo.iterrows())
 
 
+def relacion_de_fase(a, b):
+    """
+    "trans" (cada variante en una copia distinta del cromosoma), "cis" (las dos en la
+    misma copia) o "" si no se sabe (sin fase, o en bloques de fase distintos).
+    """
+    copia_a, copia_b = a.get("copia"), b.get("copia")
+    if pd.isna(copia_a) or pd.isna(copia_b) or not a.get("bloque_fase"):
+        return ""
+    if a.get("bloque_fase") != b.get("bloque_fase"):
+        return ""
+    return "cis" if copia_a == copia_b else "trans"
+
+
 def interpretar_gen(grupo, enfermedad):
     """
     Qué significan juntas las variantes de un gen, según la herencia de su enfermedad.
@@ -449,12 +487,45 @@ def interpretar_gen(grupo, enfermedad):
         return "desconocida", ("No se conoce la cigosidad: no se puede decir si es portador "
                                "o si es compatible con la enfermedad.")
     if len(altas) >= 2:
+        # Con la fase de las lecturas largas se sabe si están en copias distintas
+        pares = [(a, b) for i, (_, a) in enumerate(altas.iterrows())
+                 for _, b in list(altas.iterrows())[i + 1:]]
+        relaciones = [relacion_de_fase(a, b) for a, b in pares]
+        if "trans" in relaciones:
+            a, b = pares[relaciones.index("trans")]
+            return "compatible", (
+                f"Dos variantes de prioridad Alta en copias distintas del gen "
+                f"({lista_variantes(pd.DataFrame([a, b]))}; en fase, mismo bloque de lecturas "
+                f"largas): heterocigoto compuesto, compatible con {nombre}.")
+        if relaciones and all(r == "cis" for r in relaciones):
+            return "portador", (
+                f"Las variantes de prioridad Alta ({lista_variantes(altas)}) están en la MISMA "
+                f"copia del gen (en fase, mismo bloque de lecturas largas): la otra copia está "
+                f"sana, así que el paciente sería portador y no se espera {nombre}.")
+        sin_resolver = (" Están en fase pero en bloques distintos: las lecturas no las unen."
+                        if altas["copia"].notna().all() else "") if "copia" in altas else ""
         return "posible_compuesto", (
             f"Dos o más variantes de prioridad Alta en el mismo gen ({lista_variantes(altas)}). "
             f"Si están en cromosomas distintos (heterocigoto compuesto) es compatible con {nombre}; "
             "si están en el mismo cromosoma, el paciente es portador. Hay que confirmar la fase: "
-            "con lecturas largas de Nanopore que cubran las dos posiciones, o estudiando a los padres.")
+            "con lecturas largas de Nanopore que cubran las dos posiciones, o estudiando a los padres."
+            + sin_resolver)
     if not medias.empty:
+        alta = altas.iloc[0]
+        relaciones = [relacion_de_fase(alta, media) for _, media in medias.iterrows()]
+        if all(r == "cis" for r in relaciones):
+            return "portador", (
+                f"Una sola variante de prioridad Alta ({lista_variantes(altas)}): con herencia "
+                f"recesiva el paciente sería portador. La de prioridad Media ({lista_variantes(medias)}) "
+                "está en la MISMA copia del gen (en fase): aunque resultara dañina, la otra copia "
+                "sigue sana.")
+        en_trans = medias[[r == "trans" for r in relaciones]]
+        if not en_trans.empty:
+            return "portador_revisar", (
+                f"Una sola variante de prioridad Alta ({lista_variantes(altas)}): con herencia "
+                f"recesiva el paciente sería portador. Pero la de prioridad Media "
+                f"({lista_variantes(en_trans)}) está en la OTRA copia del gen (en fase): si "
+                f"resultara dañina, sería compatible con {nombre}.")
         return "portador_revisar", (
             f"Una sola variante de prioridad Alta ({lista_variantes(altas)}): con herencia recesiva "
             f"el paciente sería portador. Pero hay otra de prioridad Media en el mismo gen "
@@ -562,6 +633,15 @@ def linea_gnomad(v):
         linea += (f" (máx. {v['af_max_poblacion']:.4%} en "
                   f"{poblaciones.POBLACIONES.get(v['poblacion_max'], v['poblacion_max'])})")
     return linea
+
+
+def linea_fase(v):
+    """'copia 2 del cromosoma (bloque de fase 118313000)' o '' si no está en fase."""
+    if pd.isna(v.get("copia")):
+        return ""
+    bloque = v.get("bloque_fase")
+    bloque = "sin PS: un solo bloque" if bloque == "sin_PS" else f"bloque de fase {bloque}"
+    return f"copia {int(v['copia'])} del cromosoma ({bloque})"
 
 
 def linea_acmg(v):
@@ -681,6 +761,8 @@ def escribir_markdown(tabla, ruta, nombre_vcf):
                 f"- **Calidad:** QUAL {texto(v['calidad'])}, DP {texto(v['profundidad'])}, "
                 f"{v['cigosidad']} ({texto(v['genotipo'])}) → {v['calidad_ok']}",
             ]
+            if linea_fase(v):
+                lineas.append(f"- **Fase:** {linea_fase(v)}")
             if v["anotada_con"]:
                 lineas += [
                     f"- **Cambio:** {texto(v['hgvs_c'])} · {texto(v['hgvs_p'])} ({v['consecuencia']})",
