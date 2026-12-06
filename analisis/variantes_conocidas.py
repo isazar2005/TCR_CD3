@@ -28,6 +28,7 @@ CLINVAR = Path("datos/clinvar/variant_summary.txt.gz")
 REGIONES = Path("datos/regiones_funcionales/regiones.csv")
 REFERENCIAS = Path("datos/referencias")
 ESTRUCTURAS = Path("datos/estructuras")
+CONSERVACION = Path("datos/ortologos/conservacion_por_posicion.csv")
 SALIDA = Path("datos/ejemplos")
 
 GENES = ["CD3D", "CD3E", "CD3G", "CD247"]
@@ -321,6 +322,47 @@ def escribir_vcf(tabla, ruta):
 
 
 # ---------------------------------------------------------------------------
+# 5. Conservación evolutiva (la calcula analisis/conservacion.py)
+# ---------------------------------------------------------------------------
+COLUMNAS_CONSERVACION = [
+    "aa_ortologos", "cons_iguales", "cons_comparables", "cons_huecos",
+    "cons_iguales_mamiferos", "cons_comparables_mamiferos", "conservacion",
+    "nota_alineamiento",
+]
+
+
+def agregar_conservacion(tabla):
+    """
+    Une la conservación de cada posición de la proteína a las variantes que tienen
+    posicion_proteina. Si conservacion.py todavía no se corrió, deja las columnas vacías.
+    """
+    if not CONSERVACION.exists():
+        print(f"Aviso: no existe {CONSERVACION}; las columnas de conservación quedan vacías "
+              f"(correr: python analisis/conservacion.py alinear)")
+        for columna in COLUMNAS_CONSERVACION:
+            tabla[columna] = pd.NA
+        return tabla
+
+    conservacion = pd.read_csv(CONSERVACION, keep_default_na=False, na_values=[""])
+    conservacion = conservacion.rename(columns={"gen": "GeneSymbol"})
+    conservacion["posicion_proteina"] = conservacion["posicion_proteina"].astype("Int64")
+
+    unida = tabla.merge(conservacion, on=["GeneSymbol", "posicion_proteina"], how="left")
+
+    # Comprobación: el aminoácido humano del alineamiento debe ser el de ClinVar
+    con_dato = unida["aa_humano"].notna() & unida["aa_ref"].notna()
+    distintos = unida[con_dato & (unida["aa_humano"] != unida["aa_ref"].map(AA3))]
+    if len(distintos):
+        print(f"Aviso: {len(distintos)} variantes con aminoácido distinto al del alineamiento")
+
+    for columna in COLUMNAS_CONSERVACION:
+        if columna.startswith("cons_"):
+            unida[columna] = unida[columna].astype("Int64")
+    unida["nota_alineamiento"] = unida["nota_alineamiento"].fillna("")
+    return unida.drop(columns="aa_humano")
+
+
+# ---------------------------------------------------------------------------
 # Programa principal
 # ---------------------------------------------------------------------------
 def main():
@@ -348,13 +390,14 @@ def main():
     nucleo = nucleo_itam(regiones, secuencias)
     tabla["nucleo_ITAM"] = tabla.apply(marcar_nucleo, axis=1, nucleo=nucleo)
     tabla["revision_fasta"] = tabla.apply(revisar_fasta, axis=1, secuencias=secuencias)
+    tabla = agregar_conservacion(tabla)
 
     columnas_salida = [
         "GeneSymbol", "VariationID", "Name", "transcrito", "hgvs_c", "hgvs_p",
         "aa_ref", "posicion_proteina", "consecuencia", "grupo",
         "ClinicalSignificance", "ReviewStatus", "regiones", "tirosina_ITAM",
-        "nucleo_ITAM", "revision_fasta", "PhenotypeList", "Chromosome", "PositionVCF",
-        "ReferenceAlleleVCF", "AlternateAlleleVCF",
+        "nucleo_ITAM", "revision_fasta", *COLUMNAS_CONSERVACION, "PhenotypeList",
+        "Chromosome", "PositionVCF", "ReferenceAlleleVCF", "AlternateAlleleVCF",
     ]
     SALIDA.mkdir(parents=True, exist_ok=True)
     tabla[columnas_salida].rename(columns={"GeneSymbol": "gen", "Name": "nombre_clinvar"}).to_csv(

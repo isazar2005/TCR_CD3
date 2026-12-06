@@ -9,6 +9,7 @@ dependencies:
   - requests
   - streamlit
   - plotly
+  - mafft        # alineamientos de ortólogos (analisis/conservacion.py)
   - pip
   - pip:
       - py3Dmol

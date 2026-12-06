@@ -1,0 +1,25 @@
+gen,especie,nombre_comun,abreviatura,taxon,grupo,accesion,gen_uniprot,revisada,longitud,nota
+CD3D,Mus musculus,raton,Mm,10090,mamifero,P04235,Cd3d,si,173,
+CD3D,Rattus norvegicus,rata,Rn,10116,mamifero,P19377,Cd3d,si,173,
+CD3D,Bos taurus,vaca,Bt,9913,mamifero,Q28072,CD3D,si,168,
+CD3D,Gallus gallus,pollo,Gg,9031,no_mamifero,Q90768,CD3D,no,175,CD3 gamma/delta (un solo gen en aves); se usa también para CD3G. Las entradas del proteoma de referencia (A0A8V0ZU77 322 aa; A0A8V0ZNZ9 200 aa; A0A8V0ZXS0 189 aa) son predicciones automáticas de longitud dispar
+CD3D,Xenopus tropicalis,rana,Xt,8364,no_mamifero,F6VBE7,cd3g,no,164,CD3 gamma/delta (un solo gen en anfibios); se usa también para CD3G
+CD3D,Takifugu rubripes,fugu,Tr,31033,no_mamifero,Q589Z0,CD3g/d,no,173,CD3 gamma/delta (un solo gen en peces); se usa también para CD3G
+CD3G,Mus musculus,raton,Mm,10090,mamifero,P11942,Cd3g,si,182,
+CD3G,Rattus norvegicus,rata,Rn,10116,mamifero,Q64159,Cd3g,si,182,
+CD3G,Bos taurus,vaca,Bt,9913,mamifero,Q28074,CD3G,si,173,
+CD3G,Gallus gallus,pollo,Gg,9031,no_mamifero,Q90768,CD3D,no,175,CD3 gamma/delta (un solo gen en aves); la misma entrada de CD3D
+CD3G,Xenopus tropicalis,rana,Xt,8364,no_mamifero,F6VBE7,cd3g,no,164,CD3 gamma/delta (un solo gen en anfibios); la misma entrada de CD3D
+CD3G,Takifugu rubripes,fugu,Tr,31033,no_mamifero,Q589Z0,CD3g/d,no,173,CD3 gamma/delta (un solo gen en peces); la misma entrada de CD3D
+CD3E,Mus musculus,raton,Mm,10090,mamifero,P22646,Cd3e,si,189,
+CD3E,Rattus norvegicus,rata,Rn,10116,mamifero,D4A5M2,Cd3e,no,189,Sin entrada revisada en rata (las 3 de UniProt son predicciones). Se elige la que tiene la misma longitud y estructura N-terminal que el ratón revisado P22646; la RefSeq NP_001101610.2 (197 aa) y A0A0G2K986 traen 8 aa más (VTDDGAQKQ en vez de EY) cerca de la posición 30
+CD3E,Bos taurus,vaca,Bt,9913,mamifero,Q28073,CD3E,si,192,
+CD3E,Gallus gallus,pollo,Gg,9031,no_mamifero,Q98910,CD3E,si,175,
+CD3E,Xenopus tropicalis,rana,Xt,8364,no_mamifero,F6VBD7,cd3e,no,183,
+CD3E,Takifugu rubripes,fugu,Tr,31033,no_mamifero,Q589Z2,CD3e-1,no,172,Fugu tiene dos CD3 epsilon (CD3e-1 y CD3e-2); se usa CD3e-1 porque cubre más posiciones humanas (167 contra 152 de 207)
+CD247,Mus musculus,raton,Mm,10090,mamifero,P24161,Cd247,si,164,
+CD247,Rattus norvegicus,rata,Rn,10116,mamifero,Q4V7G0,Cd247,no,164,Reemplaza a NP_001192233.1 (isoforma 2 sin las posiciones 74-100) que usó el análisis de VUS; misma longitud que el ratón
+CD247,Bos taurus,vaca,Bt,9913,mamifero,Q0VCU4,CD247,no,166,Se prefiere a A0AAA9T5X0 (proteoma de referencia) porque esa tiene un inicio mal predicho (MFTVPPSP...) sin péptido señal; el resto de la secuencia es idéntico
+CD247,Gallus gallus,pollo,Gg,9031,no_mamifero,A0A8V0XWA6,CD247,no,218,Se prefiere a A0A8V0Y0T4 (154 aa) porque esa no tiene péptido señal; esta tiene unos 64 aa extra en el N-terminal que quedan fuera de la proteína humana
+CD247,Xenopus tropicalis,rana,Xt,8364,no_mamifero,A0A6I8RF38,cd247,no,160,
+CD247,Takifugu rubripes,fugu,Tr,31033,no_mamifero,A0A3B5KEI8,LOC101073600,no,149,UniProt la nombra LOC101073600 (proteína: CD3 zeta chain)

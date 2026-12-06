@@ -1,0 +1,7 @@
+Fecha: 2026-12-05
+MAFFT: v7.526 (2024/Apr/26)
+
+mafft --localpair --maxiterate 1000 --amino --quiet datos/ortologos/CD3D_ortologos.fasta > datos/ortologos/CD3D_alineamiento.fasta
+mafft --localpair --maxiterate 1000 --amino --quiet datos/ortologos/CD3E_ortologos.fasta > datos/ortologos/CD3E_alineamiento.fasta
+mafft --localpair --maxiterate 1000 --amino --quiet datos/ortologos/CD3G_ortologos.fasta > datos/ortologos/CD3G_alineamiento.fasta
+mafft --localpair --maxiterate 1000 --amino --quiet datos/ortologos/CD247_ortologos.fasta > datos/ortologos/CD247_alineamiento.fasta

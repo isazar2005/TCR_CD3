@@ -1,0 +1,28 @@
+Fecha: 2026-11-30
+UniProt release: 2026_04
+URL: https://rest.uniprot.org/uniprotkb/{accesion}.json
+
+CD3D	Mus musculus	P04235	versión de secuencia 1
+CD3D	Rattus norvegicus	P19377	versión de secuencia 1
+CD3D	Bos taurus	Q28072	versión de secuencia 2
+CD3D	Gallus gallus	Q90768	versión de secuencia 1
+CD3D	Xenopus tropicalis	F6VBE7	versión de secuencia 2
+CD3D	Takifugu rubripes	Q589Z0	versión de secuencia 1
+CD3E	Mus musculus	P22646	versión de secuencia 2
+CD3E	Rattus norvegicus	D4A5M2	versión de secuencia 2
+CD3E	Bos taurus	Q28073	versión de secuencia 2
+CD3E	Gallus gallus	Q98910	versión de secuencia 1
+CD3E	Xenopus tropicalis	F6VBD7	versión de secuencia 4
+CD3E	Takifugu rubripes	Q589Z2	versión de secuencia 1
+CD3G	Mus musculus	P11942	versión de secuencia 1
+CD3G	Rattus norvegicus	Q64159	versión de secuencia 1
+CD3G	Bos taurus	Q28074	versión de secuencia 2
+CD3G	Gallus gallus	Q90768	versión de secuencia 1
+CD3G	Xenopus tropicalis	F6VBE7	versión de secuencia 2
+CD3G	Takifugu rubripes	Q589Z0	versión de secuencia 1
+CD247	Mus musculus	P24161	versión de secuencia 1
+CD247	Rattus norvegicus	Q4V7G0	versión de secuencia 1
+CD247	Bos taurus	Q0VCU4	versión de secuencia 1
+CD247	Gallus gallus	A0A8V0XWA6	versión de secuencia 1
+CD247	Xenopus tropicalis	A0A6I8RF38	versión de secuencia 1
+CD247	Takifugu rubripes	A0A3B5KEI8	versión de secuencia 2
