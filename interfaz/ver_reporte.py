@@ -2,7 +2,9 @@
 Reporte de un paciente: se sube un VCF y se ven sus variantes por prioridad.
 
 Toda la lógica (control de calidad, cruce con ClinVar, prioridad) está en
-analisis/reporte.py; esta página solo la usa y la muestra.
+analisis/reporte.py; esta sección solo la usa y la muestra.
+Es una sección de la app principal (interfaz/app.py); también se puede abrir sola:
+  streamlit run interfaz/ver_reporte.py
 """
 
 import sys
@@ -27,39 +29,8 @@ COLORES_PRIORIDAD = {   # para los encabezados de cada grupo
     "No evaluable": "gray", "Fuera de los genes": "gray",
 }
 
-st.title("Reporte de variantes de un paciente")
-st.caption("Sube un VCF en GRCh38 (normalizado con `bcftools norm`). "
-           "Usa `analisis/reporte.py`.")
-st.info(reporte.AVISO, icon="ℹ️")
-
-if not reporte.VARIANTES_CONOCIDAS.exists():
-    st.error(f"No se encontró `{reporte.VARIANTES_CONOCIDAS}`. Primero corre:\n\n"
-             "`python analisis/variantes_conocidas.py`")
-    st.stop()
-
-
 # ---------------------------------------------------------------
-# 1. Elegir el VCF
-# ---------------------------------------------------------------
-archivo = st.file_uploader("Archivo VCF", type=["vcf", "gz"])
-ejemplo = st.selectbox("…o un paciente simulado", ["(ninguno)", *EJEMPLOS],
-                       index=0 if archivo is not None else 1)
-
-if ejemplo != "(ninguno)":
-    nombre, contenido = EJEMPLOS[ejemplo].name, EJEMPLOS[ejemplo].read_bytes()
-elif archivo is not None:
-    nombre, contenido = archivo.name, archivo.getvalue()
-else:
-    st.stop()
-
-usar_vep = st.checkbox("Anotar con VEP las variantes que no están en ClinVar (API de Ensembl)",
-                       help=reporte.vep.AVISO_PRIVACIDAD)
-if usar_vep:
-    st.warning(reporte.vep.AVISO_PRIVACIDAD, icon="⚠️")
-
-
-# ---------------------------------------------------------------
-# 2. Generar el reporte (se guarda en caché: no se repite si el VCF es el mismo)
+# Generar el reporte (se guarda en caché: no se repite si el VCF es el mismo)
 # ---------------------------------------------------------------
 @st.cache_data
 def crear_reporte(nombre, contenido, usar_vep):
@@ -79,54 +50,8 @@ def crear_reporte(nombre, contenido, usar_vep):
         return tabla, extras, ruta_md.read_text(encoding="utf-8")
 
 
-try:
-    tabla, extras, texto_markdown = crear_reporte(nombre, contenido, usar_vep)
-except Exception as error:   # VCF mal formado, columnas que faltan, etc.
-    st.error(f"No se pudo leer `{nombre}` como VCF: {error}")
-    st.stop()
-descartadas, resumen_genes = extras["descartadas"], extras["resumen_genes"]
-if extras["aviso_vep"]:
-    st.warning(extras["aviso_vep"])
-
-
 # ---------------------------------------------------------------
-# 3. Resumen
-# ---------------------------------------------------------------
-st.subheader(f"Resumen: `{nombre}`")
-columnas = st.columns(4)
-columnas[0].metric("Variantes", len(tabla))
-columnas[1].metric("Pasan calidad", int((tabla["calidad_ok"] == "PASA").sum()),
-                   help=f"FILTER = PASS, QUAL ≥ {reporte.CALIDAD_MINIMA}, "
-                        f"DP ≥ {reporte.PROFUNDIDAD_MINIMA}")
-columnas[2].metric("En ClinVar", int(tabla["en_clinvar"].sum()),
-                   help=f"Anotadas con VEP: {int((tabla['anotada_con'] == 'VEP').sum())}")
-columnas[3].metric("Prioridad alta", int((tabla["prioridad"] == "Alta").sum()))
-if descartadas:
-    st.caption(f"Se descartaron {descartadas} alelos que el paciente no tiene "
-               "(genotipo 0/0, o el otro ALT de un 0/2).")
-
-nombre_base = nombre.removesuffix(".gz").removesuffix(".vcf")
-descarga_csv, descarga_md = st.columns(2)
-descarga_csv.download_button("Descargar tabla (.csv)", tabla.to_csv(index=False),
-                             file_name=f"reporte_{nombre_base}.csv", mime="text/csv")
-descarga_md.download_button("Descargar reporte (.md)", texto_markdown,
-                            file_name=f"reporte_{nombre_base}.md", mime="text/markdown")
-
-
-# ---------------------------------------------------------------
-# 4. Interpretación por gen (herencia)
-# ---------------------------------------------------------------
-if not resumen_genes.empty:
-    st.subheader("Interpretación por gen")
-    st.caption("Las enfermedades de los 4 genes son autosómicas recesivas: se necesitan las dos "
-               "copias del gen alteradas para que aparezca la enfermedad.")
-    st.dataframe(resumen_genes[["gen", "enfermedad", "OMIM", "variantes_alta", "interpretacion"]]
-                 .rename(columns={"variantes_alta": "variantes Alta", "interpretacion": "interpretación"}),
-                 hide_index=True)
-
-
-# ---------------------------------------------------------------
-# 5. Una ficha por variante, agrupadas por prioridad
+# Ficha de una variante
 # ---------------------------------------------------------------
 def texto(valor, si_falta="—"):
     return reporte.texto(valor, si_falta)
@@ -162,24 +87,101 @@ def ficha(variante):
         st.markdown(f"**Conservación:** `{reporte.linea_conservacion(variante)}`")
 
 
-for prioridad in reporte.ORDEN_PRIORIDAD:
-    grupo = tabla[tabla["prioridad"] == prioridad]
-    if grupo.empty:
-        continue
-    st.subheader(f":{COLORES_PRIORIDAD[prioridad]}[Prioridad: {prioridad}] ({len(grupo)})")
-    for _, variante in grupo.iterrows():
-        cambio = texto(variante["hgvs_p"], texto(variante["hgvs_c"], ""))
-        titulo = (f"{texto(variante['gen'], '?')} {cambio} · "
-                  f"chr{variante['cromosoma']}:{variante['posicion']} {variante['ref']}>{variante['alt']}")
-        with st.expander(titulo, expanded=(prioridad == "Alta")):
-            ficha(variante)
+def mostrar():
+    st.header("Reporte de variantes de un paciente")
+    st.caption("Sube un VCF en GRCh38 (normalizado con `bcftools norm`). "
+               "Usa `analisis/reporte.py`.")
+    st.info(reporte.AVISO, icon="ℹ️")
+
+    if not reporte.VARIANTES_CONOCIDAS.exists():
+        st.error(f"No se encontró `{reporte.VARIANTES_CONOCIDAS}`. Primero corre:\n\n"
+                 "`python analisis/variantes_conocidas.py`")
+        return
+
+    # ---------------------------------------------------------------
+    # 1. Elegir el VCF
+    # ---------------------------------------------------------------
+    # Si se sube un archivo se usa ese; si no, uno de los pacientes simulados
+    archivo = st.file_uploader("Archivo VCF", type=["vcf", "gz"], key="reporte_archivo")
+    if archivo is not None:
+        nombre, contenido = archivo.name, archivo.getvalue()
+    else:
+        ejemplo = st.selectbox("…o usa un paciente simulado", list(EJEMPLOS), key="reporte_ejemplo")
+        nombre, contenido = EJEMPLOS[ejemplo].name, EJEMPLOS[ejemplo].read_bytes()
+
+    usar_vep = st.checkbox("Anotar con VEP las variantes que no están en ClinVar (API de Ensembl)",
+                           help=reporte.vep.AVISO_PRIVACIDAD, key="reporte_vep")
+    if usar_vep:
+        st.warning(reporte.vep.AVISO_PRIVACIDAD, icon="⚠️")
+
+    # 2. Generar el reporte (con caché)
+    try:
+        tabla, extras, texto_markdown = crear_reporte(nombre, contenido, usar_vep)
+    except Exception as error:   # VCF mal formado, columnas que faltan, etc.
+        st.error(f"No se pudo leer `{nombre}` como VCF: {error}")
+        return
+    descartadas, resumen_genes = extras["descartadas"], extras["resumen_genes"]
+    if extras["aviso_vep"]:
+        st.warning(extras["aviso_vep"])
+
+    # ---------------------------------------------------------------
+    # 3. Resumen
+    # ---------------------------------------------------------------
+    st.subheader(f"Resumen: `{nombre}`")
+    columnas = st.columns(4)
+    columnas[0].metric("Variantes", len(tabla))
+    columnas[1].metric("Pasan calidad", int((tabla["calidad_ok"] == "PASA").sum()),
+                       help=f"FILTER = PASS, QUAL ≥ {reporte.CALIDAD_MINIMA}, "
+                            f"DP ≥ {reporte.PROFUNDIDAD_MINIMA}")
+    columnas[2].metric("En ClinVar", int(tabla["en_clinvar"].sum()),
+                       help=f"Anotadas con VEP: {int((tabla['anotada_con'] == 'VEP').sum())}")
+    columnas[3].metric("Prioridad alta", int((tabla["prioridad"] == "Alta").sum()))
+    if descartadas:
+        st.caption(f"Se descartaron {descartadas} alelos que el paciente no tiene "
+                   "(genotipo 0/0, o el otro ALT de un 0/2).")
+
+    nombre_base = nombre.removesuffix(".gz").removesuffix(".vcf")
+    descarga_csv, descarga_md = st.columns(2)
+    descarga_csv.download_button("Descargar tabla (.csv)", tabla.to_csv(index=False),
+                                 file_name=f"reporte_{nombre_base}.csv", mime="text/csv", key="reporte_descarga_csv")
+    descarga_md.download_button("Descargar reporte (.md)", texto_markdown,
+                                file_name=f"reporte_{nombre_base}.md", mime="text/markdown", key="reporte_descarga_md")
+
+    # ---------------------------------------------------------------
+    # 4. Interpretación por gen (herencia)
+    # ---------------------------------------------------------------
+    if not resumen_genes.empty:
+        st.subheader("Interpretación por gen")
+        st.caption("Las enfermedades de los 4 genes son autosómicas recesivas: se necesitan las dos "
+                   "copias del gen alteradas para que aparezca la enfermedad.")
+        st.dataframe(resumen_genes[["gen", "enfermedad", "OMIM", "variantes_alta", "interpretacion"]]
+                     .rename(columns={"variantes_alta": "variantes Alta", "interpretacion": "interpretación"}),
+                     hide_index=True)
+
+    # ---------------------------------------------------------------
+    # 5. Una ficha por variante, agrupadas por prioridad
+    # ---------------------------------------------------------------
+    for prioridad in reporte.ORDEN_PRIORIDAD:
+        grupo = tabla[tabla["prioridad"] == prioridad]
+        if grupo.empty:
+            continue
+        st.subheader(f":{COLORES_PRIORIDAD[prioridad]}[Prioridad: {prioridad}] ({len(grupo)})")
+        for _, variante in grupo.iterrows():
+            cambio = texto(variante["hgvs_p"], texto(variante["hgvs_c"], ""))
+            titulo = (f"{texto(variante['gen'], '?')} {cambio} · "
+                      f"chr{variante['cromosoma']}:{variante['posicion']} {variante['ref']}>{variante['alt']}")
+            with st.expander(titulo, expanded=(prioridad == "Alta")):
+                ficha(variante)
+
+    # ---------------------------------------------------------------
+    # 6. Tabla completa
+    # ---------------------------------------------------------------
+    with st.expander("Tabla completa"):
+        st.dataframe(tabla[["prioridad", "gen", "hgvs_p", "hgvs_c", "consecuencia", "regiones",
+                            "nucleo_ITAM", "conservada", "aa_ortologos", "ClinicalSignificance", "cigosidad", "calidad",
+                            "profundidad", "calidad_ok", "motivo"]],
+                     hide_index=True)
 
 
-# ---------------------------------------------------------------
-# 6. Tabla completa
-# ---------------------------------------------------------------
-with st.expander("Tabla completa"):
-    st.dataframe(tabla[["prioridad", "gen", "hgvs_p", "hgvs_c", "consecuencia", "regiones",
-                        "nucleo_ITAM", "conservada", "aa_ortologos", "ClinicalSignificance", "cigosidad", "calidad",
-                        "profundidad", "calidad_ok", "motivo"]],
-                 hide_index=True)
+if __name__ == "__main__":   # streamlit run interfaz/ver_reporte.py
+    mostrar()

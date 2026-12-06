@@ -42,8 +42,8 @@ python analisis/reporte.py datos/ejemplos/paciente_prueba.vcf   # → resultados
 python analisis/reporte.py datos/ejemplos/paciente_variantes_nuevas.vcf --vep   # anota con VEP (envía coordenadas a Ensembl)
 pytest pruebas/                            # pruebas automáticas (correrlas después de cada cambio)
 
-streamlit run interfaz/app.py              # app principal con menú (todas las páginas)
-# Cada página también abre sola: streamlit run interfaz/ver_reporte.py (o ver_variantes, ver_proteinas, ver_estructura)
+streamlit run interfaz/app.py              # app principal: una sola página con 4 pestañas
+# Cada sección también abre sola: streamlit run interfaz/ver_reporte.py (o ver_variantes, ver_proteinas, ver_estructura)
 ```
 
 ## Estructura
@@ -54,12 +54,13 @@ streamlit run interfaz/app.py              # app principal con menú (todas las 
 | `analisis/conservacion.py` | Reemplaza a `analizar_conservacion.py` de Bioinformática. `descargar`: baja los ortólogos de `ortologos.csv` por accesión y verifica taxón, gen, longitud y revisión. `alinear`: MAFFT L-INS-i, verifica que la fila humana sea idéntica a `datos/referencias`, y calcula la conservación por posición en dos niveles (mamíferos y vertebrados) con los huecos aparte |
 | `analisis/reporte.py` | **VCF → reporte.** Control de calidad (FILTER, QUAL ≥ 20, DP ≥ 10), cigosidad, cruce con variantes conocidas, prioridad por reglas, enfermedad del gen e **interpretación por herencia** (`interpretar_gen`: compatible / posible heterocigoto compuesto / portador). Genera `.csv` y `.md` en `resultados/`. Tiene `generar_reporte(ruta)` para usarlo desde la interfaz |
 | `analisis/vep.py` | Consulta la API REST de Ensembl: VEP (c./p. en el transcrito de ClinVar, SIFT, PolyPhen, gnomAD) y la secuencia de GRCh38 (para comprobar la REF). Lo usa `reporte.py` con `--vep`; `leer_respuesta_vep()` serviría igual para un VEP local en JSON |
-| `pruebas/` | Pruebas con pytest: `test_variantes_conocidas.py` (HGVS → consecuencia, ClinVar, núcleo del ITAM con los datos reales) y `test_reporte.py` (genotipos, multialélicas, indels, calidad, prioridad y un VCF con los casos límite). `conftest.py` permite importar `analisis/` y corre cada prueba desde la carpeta principal |
+| `pruebas/` | Pruebas con pytest: `test_variantes_conocidas.py` (HGVS → consecuencia, ClinVar, núcleo del ITAM con los datos reales) y `test_reporte.py` (genotipos, multialélicas, indels, calidad, prioridad y un VCF con los casos límite). `test_vep.py` (VEP sin internet, con la respuesta guardada) y `test_interfaz.py` (corre `app.py` con `AppTest`: ninguna pestaña falla, con cada proteína y los 2 pacientes simulados). `conftest.py` permite importar `analisis/` e `interfaz/` y corre cada prueba desde la carpeta principal |
 | `interfaz/ver_variantes.py` | Chupetines por grupo clínico, filtros con casillas, ★ en el núcleo del ITAM, visor 3D por variante (truncante o puntual) |
 | `interfaz/ver_proteinas.py` | Barras de regiones de `regiones.csv` |
 | `interfaz/ver_estructura.py` | Modelo de AlphaFold por pLDDT o por regiones; resalta tirosinas canónicas del ITAM |
-| `interfaz/app.py` | **App principal**: menú con `st.navigation` (Inicio, Reporte de un paciente, Variantes conocidas, Regiones, Estructura 3D). La página de Inicio está dentro de `app.py` |
-| `interfaz/ver_reporte.py` | Subir un VCF (o usar el paciente de prueba) → resumen, fichas por prioridad, tabla y descarga `.csv`/`.md`. Solo muestra: la lógica está en `analisis/reporte.py` (`generar_reporte`, `escribir_markdown`) |
+| `interfaz/app.py` | **App principal, una sola página**: encabezado con el aviso, desplegable "Acerca del proyecto" y `st.tabs` con 4 pestañas (Reporte del paciente, Variantes conocidas, Regiones, Estructura 3D). Cada pestaña llama a `mostrar()` de su archivo |
+| `interfaz/comun.py` | Lo compartido por las secciones: `COLORES`, `CARRILES`, `NOMBRES`, `leer_regiones()`, `nombre_region()`, `carril()` |
+| `interfaz/ver_reporte.py` | Subir un VCF (o elegir un paciente simulado) → resumen, fichas por prioridad, tabla y descarga `.csv`/`.md`. Solo muestra: la lógica está en `analisis/reporte.py` (`generar_reporte`, `escribir_markdown`) |
 | `datos/regiones_funcionales/regiones.csv` | Regiones de las 4 proteínas, **curado a mano desde UniProt** |
 | `datos/ortologos/` | `ortologos.csv` (**curado a mano**: accesión de UniProt de cada ortólogo y por qué se eligió). Lo demás lo genera `conservacion.py`: `<gen>_ortologos.fasta`, `<gen>_alineamiento.fasta`, `conservacion_por_posicion.csv`, `registro_descarga.txt` (fecha, release de UniProt, versión de cada secuencia) y `registro_alineamiento.txt` (versión y comando de MAFFT) |
 | `datos/enfermedades/enfermedades_por_gen.csv` | **Curado por Bioinformática** (copia idéntica de `Proyecto_Bioinfo/.../results/entrega/`): enfermedad, OMIM, MONDO, herencia y validez de ClinGen por gen. Separado por `;` y con BOM (viene de Excel): leer con `sep=";", encoding="utf-8-sig"` |
@@ -188,8 +189,8 @@ Para la auditoría: revisar si los scripts corren, de qué archivos dependen (ru
 - [ ] VEP local (ensembl-vep + caché GRCh38) para pacientes reales; `leer_respuesta_vep()` ya lee su JSON.
 - [ ] Bases del exón junto al borde de splicing (VEP las da como `splice_region_variant`; hoy solo se muestra en `consecuencia_vep`).
 - [ ] Fase de las variantes desde el VCF: si dos variantes del mismo gen vienen en fase (`GT` con `|` y el mismo `PS`, como lo da Clair3 con lecturas largas), decidir cis/trans en `interpretar_gen` en vez de pedir confirmación.
-- [ ] Juntar `COLORES`, `CARRILES` y `nombre_region` (repetidos en 3 scripts) en un módulo compartido.
-- [ ] Prueba automática de la interfaz (`AppTest`) en `pruebas/`, para que `pytest` también detecte páginas rotas.
+- [x] *(6 de diciembre.)* Interfaz en **una sola página con pestañas** (Santiago no quería 5 páginas aparte): cada `ver_*.py` es una función `mostrar()` (y sigue abriendo sola con `if __name__ == "__main__"`), `st.stop()` → `return` (un `st.stop()` detendría también las otras pestañas), cada widget con `key` propia, filtros de variantes en un desplegable en vez de la barra lateral. `COLORES`, `CARRILES` y `nombre_region` juntos en `interfaz/comun.py`.
+- [x] *(6 de diciembre.)* `pruebas/test_interfaz.py` con `AppTest` (8 pruebas; comprobado que fallan si se rompe una sección). 138 pruebas en total.
 - [ ] Rango de genes en `reporte.py`: hoy se aproxima con las posiciones de ClinVar; reemplazar por el BED de Bioinformática.
 - [ ] Capa de riesgo: Random Forest de patogenicidad y/o modelo bayesiano. Usar BLOSUM62/Grantham en vez de la clasificación de `analizar_cambios_aa.py` (dice que Leu→Pro es "misma clase").
 - [ ] Borrar `datos/clinvar/clinvar_CD3E.tsv` (ya no se usa).
