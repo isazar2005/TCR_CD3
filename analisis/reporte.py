@@ -10,6 +10,9 @@ Uso (desde la carpeta principal del proyecto):
   python analisis/reporte.py datos/ejemplos/paciente_prueba.vcf --vep
       --vep anota con VEP (API de Ensembl) las variantes que no están en ClinVar.
       Envía sus coordenadas a Ensembl: solo con datos simulados o públicos.
+  python analisis/reporte.py datos/ejemplos/paciente_prueba.vcf --cobertura=datos/ejemplos/paciente_prueba.regions.bed
+      --cobertura agrega el reporte del mapeo (salida de mosdepth por exón; ver cobertura.py).
+  --poblacion=amr agrega el riesgo familiar (población de origen, código de gnomAD).
 
 Genera en resultados/:
   reporte_<nombre>.csv   tabla completa
@@ -32,7 +35,9 @@ from pathlib import Path
 import pandas as pd
 
 import bayes_acmg
+import cobertura
 import poblaciones
+import referencia
 import variantes_conocidas
 import vep
 
@@ -216,7 +221,10 @@ def anotar(vcf, conocidas):
     tabla["anotada_con"] = tabla["en_clinvar"].map({True: "ClinVar", False: ""})
     for columna in COLUMNAS_VEP:
         tabla[columna] = None
-    tabla["ref_genoma"] = ""
+    # REF de GRCh38 en esa posición, con la secuencia guardada en el repositorio
+    # (referencia.py): se comprueba sin enviar nada. "" si cae fuera de las regiones
+    tabla["ref_genoma"] = [referencia.ref_del_genoma(c, p, r) for c, p, r
+                           in zip(tabla["cromosoma"], tabla["posicion"], tabla["ref"])]
     # Frecuencia en gnomAD de cada variante del paciente (para PM2 y BA1)
     return poblaciones.agregar_frecuencias(tabla)
 
@@ -235,7 +243,8 @@ COLUMNAS_PROTEINA = ["hgvs_c", "hgvs_p", "posicion_proteina", "consecuencia", "s
 def anotar_con_vep(tabla):
     """
     Para las variantes de los 4 genes que no están en ClinVar:
-      1. comprueba que la REF del VCF sea la de GRCh38 (columna ref_genoma);
+      1. comprueba que la REF del VCF sea la de GRCh38 (columna ref_genoma; ya viene de
+         la secuencia guardada, y solo se le pregunta a Ensembl si cae fuera de ella);
       2. pide a VEP el cambio en el transcrito de ClinVar, SIFT, PolyPhen y gnomAD;
       3. pasa ese cambio por las mismas reglas que las variantes de ClinVar
          (variantes_conocidas.anotar_proteina: región, ITAM, conservación, splicing).
@@ -246,7 +255,8 @@ def anotar_con_vep(tabla):
     claves = ["cromosoma", "posicion", "ref", "alt"]
     variantes = pendientes[claves].drop_duplicates()
 
-    referencia = vep.consultar_referencia(variantes)
+    sin_ref_local = pendientes.loc[pendientes["ref_genoma"] == "", claves].drop_duplicates()
+    referencia_remota = vep.consultar_referencia(sin_ref_local) if not sin_ref_local.empty else {}
     anotadas = vep.leer_respuesta_vep(vep.consultar_vep(variantes))
     anotadas["GeneSymbol"] = anotadas["gen_vep"]
     anotadas = variantes_conocidas.anotar_proteina(anotadas)
@@ -254,7 +264,8 @@ def anotar_con_vep(tabla):
     anotadas = anotadas.set_index(claves)
     for indice, fila in pendientes.iterrows():
         clave = tuple(fila[claves])
-        ref_genoma = referencia.get((fila["cromosoma"], fila["posicion"], fila["ref"]), "")
+        ref_genoma = fila["ref_genoma"] or referencia_remota.get(
+            (fila["cromosoma"], fila["posicion"], fila["ref"]), "")
         tabla.at[indice, "ref_genoma"] = ref_genoma
         if ref_genoma and ref_genoma != fila["ref"]:
             continue   # VEP la anotaría con la base del genoma: sería otro alelo
@@ -585,6 +596,28 @@ def linea_vep(v):
     return " · ".join(partes)
 
 
+def lineas_cobertura(tabla):
+    """Sección "Reporte del mapeo" del Markdown."""
+    genes = tabla.attrs.get("cobertura_genes")
+    lineas = ["## Reporte del mapeo (cobertura por exón)", ""]
+    if genes is None or genes.empty:
+        return lineas + ["No se entregó la cobertura (salida de mosdepth): no se puede saber qué "
+                         "exones quedaron sin lecturas. Que un gen no tenga variantes no quiere "
+                         "decir que se haya podido mirar.", ""]
+    lineas += [f"Un exón está cubierto si ≥ {cobertura.FRACCION_MINIMA:.0%} de sus bases tiene "
+               f"≥ {cobertura.PROFUNDIDAD_MINIMA} lecturas (el mismo mínimo que se le pide a una "
+               "variante). Exones del transcrito MANE Select, incluidos los de UTR.", "",
+               "| Gen | Estado | Exones cubiertos | Profundidad media | Bases ≥ 10× | Exones con poca cobertura |",
+               "|---|---|---|---|---|---|"]
+    for _, g in genes.iterrows():
+        fraccion = "—" if pd.isna(g["fraccion_10x"]) else f"{g['fraccion_10x']:.1%}"
+        lineas.append(f"| {g['gen']} | {cobertura.ESTADOS[g['estado']]} | {g['exones_cubiertos']} | "
+                      f"{g['profundidad_media']:.1f}× | {fraccion} | {g['exones_sin_cubrir'] or '—'} |")
+    lineas.append("")
+    lineas += [f"- **{g['gen']}:** {g['conclusion']}" for _, g in genes.iterrows()]
+    return lineas + [""]
+
+
 def escribir_markdown(tabla, ruta, nombre_vcf):
     lineas = [f"# Reporte de variantes TCR-CD3: `{nombre_vcf}`", "", f"> {AVISO}", "",
               "## Resumen", "",
@@ -602,17 +635,18 @@ def escribir_markdown(tabla, ruta, nombre_vcf):
         if n:
             lineas.append(f"| {p} | {n} |")
     lineas.append("")
+    lineas += lineas_cobertura(tabla)
 
     resumen = tabla.attrs.get("resumen_genes")
     if resumen is not None and not resumen.empty:
         lineas += ["## Interpretación por gen", "",
                    "Las enfermedades de los 4 genes son autosómicas recesivas: se necesitan las dos "
                    "copias del gen alteradas para que aparezca la enfermedad.", "",
-                   "| Gen | Enfermedad (OMIM) | Herencia | Variantes Alta | Interpretación |",
-                   "|---|---|---|---|---|"]
+                   "| Gen | Enfermedad (OMIM) | Herencia | Variantes Alta | Interpretación | Cobertura |",
+                   "|---|---|---|---|---|---|"]
         for _, g in resumen.iterrows():
             lineas.append(f"| {g['gen']} | {g['enfermedad']} ({g['OMIM']}) | {g['herencia']} | "
-                          f"{g['variantes_alta']} | {g['interpretacion']} |")
+                          f"{g['variantes_alta']} | {g['interpretacion']} | {g.get('cobertura') or '—'} |")
         lineas.append("")
         poblacion = tabla.attrs.get("poblacion")
         if poblacion and "riesgo_familiar" in resumen:
@@ -671,13 +705,43 @@ def escribir_markdown(tabla, ruta, nombre_vcf):
     ruta.write_text("\n".join(lineas), encoding="utf-8")
 
 
-def generar_reporte(ruta_vcf, usar_vep=False, poblacion=None):
+def agregar_cobertura(tabla, ruta_cobertura):
+    """
+    Lee la cobertura de mosdepth (cobertura.py) y la guarda en tabla.attrs:
+    cobertura_genes (estado por gen y qué se puede concluir) y cobertura_exones.
+    """
+    exones, genes = cobertura.evaluar(cobertura.leer_mosdepth(ruta_cobertura))
+    pasan = tabla[tabla["calidad_ok"] == "PASA"].groupby("gen").size()
+    genes["conclusion"] = [cobertura.conclusion(estado, int(pasan.get(gen, 0)))
+                           for gen, estado in zip(genes["gen"], genes["estado"])]
+    tabla.attrs["cobertura_genes"] = genes
+    tabla.attrs["cobertura_exones"] = exones
+    resumen = tabla.attrs.get("resumen_genes")
+    if resumen is not None and not resumen.empty:
+        estado = dict(zip(genes["gen"], genes["estado"].map(cobertura.ESTADOS)))
+        resumen["cobertura"] = resumen["gen"].map(estado).fillna("")
+        # Portador con exones sin cubrir: la segunda variante podría estar justo ahí
+        sin_cubrir = dict(zip(genes["gen"], genes["exones_sin_cubrir"]))
+        portador = resumen["interpretacion"].str.startswith("Portador")
+        for indice in resumen.index[portador & (resumen["cobertura"] != "Evaluable")]:
+            gen = resumen.at[indice, "gen"]
+            nota = (f" Ojo: hay exones con poca cobertura ({sin_cubrir[gen]}); la segunda "
+                    "variante podría estar en ellos sin haberse detectado.")
+            resumen.at[indice, "explicacion"] += nota
+            altas = (tabla["gen"] == gen) & (tabla["prioridad"] == "Alta")
+            tabla.loc[altas, "nota_herencia"] = tabla.loc[altas, "nota_herencia"] + nota
+    return tabla
+
+
+def generar_reporte(ruta_vcf, usar_vep=False, poblacion=None, ruta_cobertura=None):
     """
     Todo el proceso para un VCF. Devuelve la tabla (la usa también la interfaz).
     usar_vep=True anota con la API de VEP las variantes que no están en ClinVar
     (envía sus coordenadas a Ensembl). Si la API falla, sigue sin VEP y lo avisa.
     poblacion: código de gnomAD de la población de origen del paciente (opcional,
     p. ej. "amr"); agrega el riesgo familiar a la interpretación por gen.
+    ruta_cobertura: salida de mosdepth (paciente.regions.bed[.gz]; opcional): agrega
+    el reporte del mapeo (cobertura por exón y por gen).
     """
     conocidas = pd.read_csv(VARIANTES_CONOCIDAS)
     vcf = leer_vcf(ruta_vcf)
@@ -710,6 +774,8 @@ def generar_reporte(ruta_vcf, usar_vep=False, poblacion=None):
     tabla.attrs["aviso_vep"] = aviso_vep
     tabla.attrs["poblacion"] = poblacion or ""
     tabla.attrs["resumen_genes"] = resumen_por_gen(tabla, enfermedades, poblacion)
+    if ruta_cobertura:
+        tabla = agregar_cobertura(tabla, ruta_cobertura)
     return tabla
 
 
@@ -717,8 +783,10 @@ def main():
     argumentos = sys.argv[1:]
     usar_vep = "--vep" in argumentos
     poblacion = next((a.split("=", 1)[1] for a in argumentos if a.startswith("--poblacion=")), None)
+    ruta_cobertura = next((a.split("=", 1)[1] for a in argumentos if a.startswith("--cobertura=")), None)
     archivos = [a for a in argumentos if not a.startswith("--")]
-    uso = ("Uso: python analisis/reporte.py <archivo.vcf> [--vep] [--poblacion=amr]\n"
+    uso = ("Uso: python analisis/reporte.py <archivo.vcf> [--vep] [--poblacion=amr] "
+           "[--cobertura=paciente.regions.bed.gz]\n"
            f"Poblaciones: {', '.join(poblaciones.POBLACIONES)}")
     if len(archivos) != 1 or (poblacion and poblacion not in poblaciones.POBLACIONES):
         raise SystemExit(uso)
@@ -728,7 +796,8 @@ def main():
     if not VARIANTES_CONOCIDAS.exists():
         raise SystemExit(f"Falta {VARIANTES_CONOCIDAS}. Corre primero analisis/variantes_conocidas.py")
 
-    tabla = generar_reporte(ruta_vcf, usar_vep=usar_vep, poblacion=poblacion)
+    tabla = generar_reporte(ruta_vcf, usar_vep=usar_vep, poblacion=poblacion,
+                            ruta_cobertura=ruta_cobertura)
 
     nombre = ruta_vcf.name.removesuffix(".gz").removesuffix(".vcf")
     SALIDA.mkdir(exist_ok=True)
@@ -753,6 +822,12 @@ def main():
             for _, g in resumen.iterrows():
                 if g["riesgo_familiar"]:
                     print(f"  {g['gen']}: {g['riesgo_familiar']}")
+    genes_cobertura = tabla.attrs.get("cobertura_genes")
+    if genes_cobertura is not None:
+        print("\nReporte del mapeo (cobertura por gen):")
+        for _, g in genes_cobertura.iterrows():
+            print(f"  {g['gen']}: {cobertura.ESTADOS[g['estado']]} ({g['exones_cubiertos']} exones, "
+                  f"{g['profundidad_media']:.1f}×) {g['exones_sin_cubrir']}")
     print(f"\nGuardado: {SALIDA / f'reporte_{nombre}.csv'}")
     print(f"Guardado: {SALIDA / f'reporte_{nombre}.md'}")
 

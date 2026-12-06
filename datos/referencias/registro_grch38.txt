@@ -1,0 +1,5 @@
+Fecha de descarga: 2026-12-06
+Fuente: API REST de Ensembl, release 116, ensamblaje GRCh38 (hebra +)
+Regiones: del primer al último exón MANE de cada cromosoma ± 5000 pb
+  1:167425640-167523529 (97,890 pb)  https://rest.ensembl.org/sequence/region/human/1:167425640..167523529:1?coord_system_version=GRCh38
+  11:118299730-118360161 (60,432 pb)  https://rest.ensembl.org/sequence/region/human/11:118299730..118360161:1?coord_system_version=GRCh38

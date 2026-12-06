@@ -31,6 +31,8 @@ se prueba con un paciente simulado (`datos/ejemplos/paciente_prueba.vcf`).
 | Random Forest | `analisis/modelo_patogenicidad.py` | Modelo de patogenicidad entrenado con 187 856 missense de todo ClinVar (sin los genes CD3), con el cambio de aminoácido y la región de la proteína en UniProt. Da la probabilidad de que una missense sea patogénica (columna `prob_rf`). ROC-AUC 0.79 validado por gen, contra 0.67 de Grantham solo |
 | ACMG bayesiano | `analisis/bayes_acmg.py` | Combina la evidencia de cada variante (pérdida de función, núcleo del ITAM, Random Forest calibrado, frecuencia) con el marco bayesiano de ACMG (Tavtigian 2018) en una probabilidad de ser patogénica y una clase. No usa ClinVar: comparado a ciegas con sus 930 variantes, ninguna benigna sale patogénica ni ninguna patogénica sale benigna |
 | Poblaciones | `analisis/poblaciones.py` | Frecuencias de gnomAD v4 de los 4 genes y, con las patogénicas de ClinVar, cuántas personas son **portadoras** (≈ 2q) y cuántas estarían **afectadas** (≈ q²) en cada población. Con la población de origen del paciente, el reporte calcula el riesgo de que su pareja sea portadora y de tener un hijo afectado |
+| REF local | `analisis/referencia.py` | Comprueba que la REF del VCF sea la de GRCh38 con la secuencia de las 2 regiones guardada en el repositorio: no envía datos del paciente a ningún lado |
+| Reporte del mapeo | `analisis/cobertura.py` | Lee la cobertura por exón de mosdepth y dice, gen por gen, si se pudo evaluar. Un gen sin variantes pero con exones sin lecturas sale como "no se puede descartar", no como normal |
 | VEP | `analisis/vep.py` | Con `--vep`, anota las variantes que **no** están en ClinVar con la API de Ensembl (cambio en la proteína, SIFT, PolyPhen, frecuencia en gnomAD) y comprueba que la REF del VCF sea la de GRCh38. Envía las coordenadas a Ensembl: solo con datos simulados o públicos |
 | Interfaz | `interfaz/app.py` | **App principal**: una sola página con 5 pestañas (reporte, variantes, regiones, estructura, poblaciones) |
 | | `interfaz/ver_reporte.py` | Subir un VCF y ver el reporte: resumen, fichas por prioridad y descarga |
@@ -38,7 +40,7 @@ se prueba con un paciente simulado (`datos/ejemplos/paciente_prueba.vcf`).
 | | `interfaz/ver_proteinas.py` | Regiones funcionales en barras |
 | | `interfaz/ver_estructura.py` | Modelo de AlphaFold coloreado por confianza o por región |
 | | `interfaz/ver_poblaciones.py` | Portadores por gen y población (gnomAD) |
-| Pruebas | `pruebas/` | 247 pruebas automáticas con pytest (también de la interfaz), incluida una validación ciega de la prioridad con las patogénicas y benignas de ClinVar |
+| Pruebas | `pruebas/` | 264 pruebas automáticas con pytest (también de la interfaz), incluida una validación ciega de la prioridad con las patogénicas y benignas de ClinVar |
 
 ## Resultados principales (ClinVar, noviembre de 2026)
 
@@ -101,6 +103,7 @@ python analisis/poblaciones.py riesgo         # portadores por gen y población
 python analisis/reporte.py datos/ejemplos/paciente_prueba.vcf   # → resultados/reporte_paciente_prueba.md
 python analisis/reporte.py datos/ejemplos/paciente_variantes_nuevas.vcf --vep   # variantes que no están en ClinVar
 python analisis/reporte.py datos/ejemplos/paciente_prueba.vcf --poblacion=amr   # con riesgo familiar
+python analisis/reporte.py datos/ejemplos/paciente_prueba.vcf --cobertura=datos/ejemplos/paciente_prueba.regions.bed   # con reporte del mapeo
 
 # 2. Interfaz (se abre en el navegador, http://localhost:8501)
 streamlit run interfaz/app.py
@@ -113,7 +116,7 @@ pytest pruebas/
 
 ## Pendiente
 
-- **Bioinformática:** pipeline de Nanopore (NanoPlot/chopper → minimap2 → Clair3 o bcftools), reporte de mapeo y cobertura por gen, justificación de los filtros de calidad para Nanopore.
+- **Bioinformática:** pipeline de Nanopore (NanoPlot/chopper → minimap2 → Clair3 o bcftools), cobertura con mosdepth (el reporte ya la lee), justificación de los filtros de calidad y de cobertura para Nanopore.
 - **Programación:**
   - VEP local (sin enviar datos afuera) para pacientes reales.
 - **Capa de riesgo:** pLDDT de AlphaFold y conservación en el Random Forest; confirmar con el profesor el alcance de lo demográfico.

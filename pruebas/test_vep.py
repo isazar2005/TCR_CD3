@@ -93,21 +93,34 @@ def test_reporte_con_vep(sin_internet):
 def test_sin_vep_quedan_sin_anotar():
     tabla = reporte.generar_reporte(VCF_NUEVAS)   # sin --vep no se consulta nada
     assert (tabla["anotada_con"] == "").all()
-    # Las 3 de los exones quedan pendientes de VEP; las 2 intrónicas (118313000, la
-    # buena y la de REF falsa) ya se ubican con los exones MANE: intrónicas profundas
+    # Las 3 de los exones quedan pendientes de VEP. En 118313000 la buena se ubica con
+    # los exones MANE (intrónica profunda) y la de REF falsa se detecta con la secuencia
+    # de GRCh38 guardada (referencia.py), sin internet
     exonicas = tabla[tabla["splicing_mane"] == "exonica"]
     assert len(exonicas) == 3
     assert (exonicas["prioridad"] == "Media").all()
     assert exonicas["motivo"].str.contains("correr con --vep").all()
-    intronicas = tabla[tabla["posicion"] == 118313000]
-    assert (intronicas["prioridad"] == "Baja").all()
-    assert intronicas["posicion_splicing"].eq("exón 6, donador +134").all()
+    en_118313000 = tabla[tabla["posicion"] == 118313000].set_index("ref")
+    assert en_118313000.loc["G", "prioridad"] == "Baja"
+    assert en_118313000.loc["G", "posicion_splicing"] == "exón 6, donador +134"
+    assert en_118313000.loc["C", "prioridad"] == "No evaluable"
+    assert "no es la de GRCh38" in en_118313000.loc["C", "motivo"]
+
+
+def test_la_ref_se_comprueba_sin_consultar_ensembl(monkeypatch, respuesta_guardada):
+    """Las 5 variantes están dentro de la secuencia guardada: no se pide la REF a Ensembl."""
+    def no_deberia_llamarse(_variantes):
+        raise AssertionError("se consultó la REF en Ensembl")
+    monkeypatch.setattr(vep, "consultar_referencia", no_deberia_llamarse)
+    monkeypatch.setattr(vep, "consultar_vep", lambda variantes: respuesta_guardada["vep"])
+    tabla = reporte.generar_reporte(VCF_NUEVAS, usar_vep=True)
+    assert (tabla["ref_genoma"] != "").all()
 
 
 def test_si_falla_la_api_sigue_sin_vep(monkeypatch):
     def sin_conexion(_variantes):
         raise urllib.error.URLError("sin conexión")
-    monkeypatch.setattr(vep, "consultar_referencia", sin_conexion)
+    monkeypatch.setattr(vep, "consultar_vep", sin_conexion)
     tabla = reporte.generar_reporte(VCF_NUEVAS, usar_vep=True)
     assert "No se pudo consultar VEP" in tabla.attrs["aviso_vep"]
     assert (tabla["anotada_con"] == "").all()

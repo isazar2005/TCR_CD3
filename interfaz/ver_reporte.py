@@ -23,6 +23,11 @@ EJEMPLOS = {
     "Paciente de prueba (variantes de ClinVar)": Path("datos/ejemplos/paciente_prueba.vcf"),
     "Variantes nuevas (no están en ClinVar: usar VEP)": Path("datos/ejemplos/paciente_variantes_nuevas.vcf"),
 }
+# Cobertura simulada de los ejemplos (analisis/cobertura.py simular): salida de mosdepth
+COBERTURA_EJEMPLOS = {
+    "paciente_prueba.vcf": [Path("datos/ejemplos/paciente_prueba.regions.bed"),
+                            Path("datos/ejemplos/paciente_prueba.thresholds.bed")],
+}
 
 COLORES_PRIORIDAD = {   # para los encabezados de cada grupo
     "Alta": "red", "Media": "orange", "Baja": "green",
@@ -33,19 +38,28 @@ COLORES_PRIORIDAD = {   # para los encabezados de cada grupo
 # Generar el reporte (se guarda en caché: no se repite si el VCF es el mismo)
 # ---------------------------------------------------------------
 @st.cache_data
-def crear_reporte(nombre, contenido, usar_vep, poblacion):
+def crear_reporte(nombre, contenido, usar_vep, poblacion, archivos_cobertura=()):
     """
     generar_reporte() y escribir_markdown() trabajan con archivos, así que el VCF
-    subido se guarda en una carpeta temporal. Devuelve la tabla, cuántos alelos se
-    descartaron y el texto del reporte en Markdown.
+    subido (y la cobertura, si hay) se guarda en una carpeta temporal. Devuelve la
+    tabla, los extras (alelos descartados, interpretación por gen, cobertura...) y el
+    texto del reporte en Markdown.
+    archivos_cobertura: [(nombre, contenido)] de mosdepth (regions y thresholds).
     """
     with tempfile.TemporaryDirectory() as carpeta:
         ruta_vcf = Path(carpeta) / nombre      # conserva .gz si lo tiene
         ruta_vcf.write_bytes(contenido)
-        tabla = reporte.generar_reporte(ruta_vcf, usar_vep=usar_vep, poblacion=poblacion)
+        ruta_cobertura = None
+        for nombre_archivo, contenido_archivo in archivos_cobertura:
+            (Path(carpeta) / nombre_archivo).write_bytes(contenido_archivo)
+            if ".regions.bed" in nombre_archivo:
+                ruta_cobertura = Path(carpeta) / nombre_archivo
+        tabla = reporte.generar_reporte(ruta_vcf, usar_vep=usar_vep, poblacion=poblacion,
+                                        ruta_cobertura=ruta_cobertura)
         ruta_md = Path(carpeta) / "reporte.md"
         reporte.escribir_markdown(tabla, ruta_md, nombre)
-        extras = {clave: tabla.attrs[clave] for clave in ("descartadas", "resumen_genes", "aviso_vep")}
+        extras = {clave: tabla.attrs.get(clave) for clave in
+                  ("descartadas", "resumen_genes", "aviso_vep", "cobertura_genes", "cobertura_exones")}
         tabla.attrs = {}   # Streamlit no sabe mostrar una tabla que guarda otra tabla en attrs
         return tabla, extras, ruta_md.read_text(encoding="utf-8")
 
@@ -99,6 +113,32 @@ def ficha(variante):
                     help="Marco bayesiano de ACMG (Tavtigian 2018): parte de un 10 % de probabilidad de ser patogénica y cada evidencia la multiplica (apoyo ×2.08, moderada ×4.33, fuerte ×18.7, muy fuerte ×350). No usa la clasificación de ClinVar ni la conservación, y no cambia la prioridad.")
 
 
+def mostrar_cobertura(genes, exones):
+    """Estado de cada gen según la cobertura de mosdepth, y el detalle por exón."""
+    st.subheader("Reporte del mapeo")
+    if genes is None:
+        st.info("Sin archivo de cobertura: no se sabe qué exones quedaron sin lecturas. Que un gen "
+                "no tenga variantes no quiere decir que se haya podido mirar.", icon="ℹ️")
+        return
+    cobertura = reporte.cobertura
+    st.caption(f"Un exón está cubierto si ≥ {cobertura.FRACCION_MINIMA:.0%} de sus bases tiene "
+               f"≥ {cobertura.PROFUNDIDAD_MINIMA} lecturas. Exones del transcrito MANE Select.")
+    columnas = st.columns(len(genes))
+    for columna, (_, g) in zip(columnas, genes.iterrows()):
+        columna.metric(g["gen"], cobertura.ESTADOS[g["estado"]],
+                       f"{g['exones_cubiertos']} exones · {g['profundidad_media']:.0f}×",
+                       delta_color="off")
+    for _, g in genes[genes["estado"] != "evaluable"].iterrows():
+        st.warning(f"**{g['gen']}:** {g['conclusion']} Exones: {g['exones_sin_cubrir']}.", icon="⚠️")
+    with st.expander("Cobertura por exón"):
+        st.dataframe(exones.assign(fraccion_10x=exones["fraccion_10x"].round(3))
+                     [["gen", "exon", "cromosoma", "inicio", "fin", "profundidad_media",
+                       "fraccion_10x", "cubierto"]]
+                     .rename(columns={"exon": "exón", "profundidad_media": "profundidad media",
+                                      "fraccion_10x": "bases ≥ 10×"}),
+                     hide_index=True)
+
+
 def mostrar():
     st.header("Reporte de variantes de un paciente")
     st.caption("Sube un VCF en GRCh38 (normalizado con `bcftools norm`). "
@@ -121,6 +161,19 @@ def mostrar():
         ejemplo = st.selectbox("…o usa un paciente simulado", list(EJEMPLOS), key="reporte_ejemplo")
         nombre, contenido = EJEMPLOS[ejemplo].name, EJEMPLOS[ejemplo].read_bytes()
 
+    # Cobertura (opcional): los 2 archivos de mosdepth. Los ejemplos traen una simulada
+    subidos = st.file_uploader(
+        "Cobertura por exón (opcional): `.regions.bed.gz` y `.thresholds.bed.gz` de mosdepth",
+        type=["bed", "gz"], accept_multiple_files=True, key="reporte_cobertura",
+        help="mosdepth --by exones_MANE_GRCh38.bed --thresholds 10,20,30 -n paciente paciente.bam")
+    if subidos:
+        archivos_cobertura = tuple((a.name, a.getvalue()) for a in subidos)
+    elif archivo is None and nombre in COBERTURA_EJEMPLOS:
+        archivos_cobertura = tuple((r.name, r.read_bytes()) for r in COBERTURA_EJEMPLOS[nombre] if r.exists())
+        st.caption("Se usa la cobertura **simulada** del ejemplo (analisis/cobertura.py simular).")
+    else:
+        archivos_cobertura = ()
+
     usar_vep = st.checkbox("Anotar con VEP las variantes que no están en ClinVar (API de Ensembl)",
                            help=reporte.vep.AVISO_PRIVACIDAD, key="reporte_vep")
     if usar_vep:
@@ -135,7 +188,8 @@ def mostrar():
 
     # 2. Generar el reporte (con caché)
     try:
-        tabla, extras, texto_markdown = crear_reporte(nombre, contenido, usar_vep, poblacion or None)
+        tabla, extras, texto_markdown = crear_reporte(nombre, contenido, usar_vep, poblacion or None,
+                                                      archivos_cobertura)
     except Exception as error:   # VCF mal formado, columnas que faltan, etc.
         st.error(f"No se pudo leer `{nombre}` como VCF: {error}")
         return
@@ -167,13 +221,20 @@ def mostrar():
                                 file_name=f"reporte_{nombre_base}.md", mime="text/markdown", key="reporte_descarga_md")
 
     # ---------------------------------------------------------------
-    # 4. Interpretación por gen (herencia)
+    # 4. Reporte del mapeo (cobertura)
+    # ---------------------------------------------------------------
+    mostrar_cobertura(extras.get("cobertura_genes"), extras.get("cobertura_exones"))
+
+    # ---------------------------------------------------------------
+    # 5. Interpretación por gen (herencia)
     # ---------------------------------------------------------------
     if not resumen_genes.empty:
         st.subheader("Interpretación por gen")
         st.caption("Las enfermedades de los 4 genes son autosómicas recesivas: se necesitan las dos "
                    "copias del gen alteradas para que aparezca la enfermedad.")
         columnas = ["gen", "enfermedad", "OMIM", "variantes_alta", "interpretacion"]
+        if "cobertura" in resumen_genes:
+            columnas.append("cobertura")
         if "riesgo_familiar" in resumen_genes:
             columnas.append("riesgo_familiar")
             st.caption("Riesgo familiar: si la pareja es de la misma población (frecuencias de gnomAD; "
@@ -184,7 +245,7 @@ def mostrar():
                      hide_index=True)
 
     # ---------------------------------------------------------------
-    # 5. Una ficha por variante, agrupadas por prioridad
+    # 6. Una ficha por variante, agrupadas por prioridad
     # ---------------------------------------------------------------
     for prioridad in reporte.ORDEN_PRIORIDAD:
         grupo = tabla[tabla["prioridad"] == prioridad]

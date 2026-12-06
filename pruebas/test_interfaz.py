@@ -44,6 +44,13 @@ def test_el_reporte_usa_el_paciente_de_prueba(app):
     assert app.metric[0].value == "9"   # 9 variantes en paciente_prueba.vcf
 
 
+def test_el_reporte_muestra_la_cobertura_simulada(app):
+    assert any(encabezado.value == "Reporte del mapeo" for encabezado in app.subheader)
+    # CD3E y CD247 tienen exones con poca cobertura en la simulación
+    avisos = " ".join(aviso.value for aviso in app.warning)
+    assert "CD3E" in avisos and "CD247" in avisos
+
+
 @pytest.mark.parametrize("gen", ["CD3D", "CD3E", "CD3G", "CD247"])
 def test_cada_proteina_en_cada_seccion(gen):
     prueba = AppTest.from_file(APP, default_timeout=60)
@@ -72,3 +79,5 @@ def test_el_otro_paciente_simulado():
     prueba.run()
     assert not prueba.exception, [error.value for error in prueba.exception]
     assert any("paciente_variantes_nuevas.vcf" in encabezado.value for encabezado in prueba.subheader)
+    # Este ejemplo no tiene cobertura: se avisa que no se sabe qué quedó sin mirar
+    assert any("Sin archivo de cobertura" in aviso.value for aviso in prueba.info)
