@@ -3,7 +3,6 @@ from pathlib import Path
 import pandas as pd
 import py3Dmol
 import streamlit as st
-import streamlit.components.v1 as components
 
 CARPETA_ESTRUCTURAS = Path("datos/estructuras")
 ARCHIVO_REGIONES = "datos/regiones_funcionales/regiones.csv"
@@ -152,7 +151,7 @@ vista.setBackgroundColor("white")
 vista.zoomTo()
 
 # Mostrar el visor dentro de la página de Streamlit
-components.html(vista._make_html(), height=520)
+st.iframe(vista._make_html(), height=520)
 
 # ---------------------------------------------------------------
 # 7. Leyenda

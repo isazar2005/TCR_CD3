@@ -28,7 +28,9 @@ se prueba con un paciente simulado (`datos/ejemplos/paciente_prueba.vcf`).
 | Variantes conocidas | `analisis/variantes_conocidas.py` | Filtra ClinVar (4 genes, GRCh38) y clasifica cada variante: consecuencia (missense, nonsense, *splicing*…), región de la proteína, **núcleo del ITAM** (la Y y la L/I en Y+3 de cada YxxL/I) y conservación. Verifica la numeración contra UniProt y AlphaFold |
 | Conservación | `analisis/conservacion.py` | Descarga ortólogos de 6 especies (ratón, rata, vaca, pollo, *Xenopus tropicalis*, fugu), los alinea con MAFFT y calcula, posición por posición, cuántas especies tienen el mismo aminoácido que el humano |
 | Reporte | `analisis/reporte.py` | Lee un VCF: control de calidad (FILTER, QUAL ≥ 20, DP ≥ 10), cigosidad por alelo, cruce con ClinVar y **prioridad** (Alta, Media, Baja, No evaluable). Genera un `.csv` y un `.md` con una ficha por variante |
-| Interfaz | `interfaz/ver_variantes.py` | Variantes de ClinVar sobre cada proteína, con filtros y visor 3D |
+| Interfaz | `interfaz/app.py` | **App principal** con menú que junta todas las páginas |
+| | `interfaz/ver_reporte.py` | Subir un VCF y ver el reporte: resumen, fichas por prioridad y descarga |
+| | `interfaz/ver_variantes.py` | Variantes de ClinVar sobre cada proteína, con filtros y visor 3D |
 | | `interfaz/ver_proteinas.py` | Regiones funcionales en barras |
 | | `interfaz/ver_estructura.py` | Modelo de AlphaFold coloreado por confianza o por región |
 | Pruebas | `pruebas/` | 77 pruebas automáticas con pytest |
@@ -45,7 +47,7 @@ se prueba con un paciente simulado (`datos/ejemplos/paciente_prueba.vcf`).
 | Carpeta | Contenido |
 |---|---|
 | `analisis/` | Scripts de análisis (ver la tabla de arriba) |
-| `interfaz/` | Páginas de Streamlit. `app.py` es una primera prueba; será la app principal con menú |
+| `interfaz/` | Páginas de Streamlit; `app.py` las junta en un menú |
 | `pruebas/` | Pruebas automáticas (pytest) |
 | `datos/regiones_funcionales/` | `regiones.csv`, curado a mano desde UniProt |
 | `datos/ortologos/` | `ortologos.csv` (accesiones elegidas a mano y su justificación) y lo que genera `conservacion.py`: secuencias, alineamientos, conservación por posición y registros de versión |
@@ -88,9 +90,7 @@ python analisis/variantes_conocidas.py        # → datos/ejemplos/variantes_con
 python analisis/reporte.py datos/ejemplos/paciente_prueba.vcf   # → resultados/reporte_paciente_prueba.md
 
 # 2. Interfaz (se abre en el navegador, http://localhost:8501)
-streamlit run interfaz/ver_variantes.py
-streamlit run interfaz/ver_proteinas.py
-streamlit run interfaz/ver_estructura.py
+streamlit run interfaz/app.py
 
 # 3. Pruebas
 pytest pruebas/
@@ -102,7 +102,6 @@ pytest pruebas/
 
 - **Bioinformática:** pipeline de Nanopore (NanoPlot/chopper → minimap2 → Clair3 o bcftools), reporte de mapeo y cobertura por gen, justificación de los filtros de calidad para Nanopore.
 - **Programación:**
-  - página para subir un VCF y ver el reporte, y una app única con menú;
   - usar la conservación en la prioridad, con una regla justificada;
   - anotar las variantes que no están en ClinVar.
 - **Opcional:** modelo de riesgo (Random Forest entrenado con las missense de ClinVar y/o modelo bayesiano con datos poblacionales).

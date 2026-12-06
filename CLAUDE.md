@@ -41,9 +41,8 @@ python analisis/variantes_conocidas.py                          # → datos/ejem
 python analisis/reporte.py datos/ejemplos/paciente_prueba.vcf   # → resultados/reporte_paciente_prueba.csv y .md
 pytest pruebas/                            # pruebas automáticas (correrlas después de cada cambio)
 
-streamlit run interfaz/ver_variantes.py    # variantes de ClinVar sobre las proteínas + visor 3D
-streamlit run interfaz/ver_proteinas.py    # regiones en barras
-streamlit run interfaz/ver_estructura.py   # modelo de AlphaFold coloreado
+streamlit run interfaz/app.py              # app principal con menú (todas las páginas)
+# Cada página también abre sola: streamlit run interfaz/ver_reporte.py (o ver_variantes, ver_proteinas, ver_estructura)
 ```
 
 ## Estructura
@@ -57,7 +56,8 @@ streamlit run interfaz/ver_estructura.py   # modelo de AlphaFold coloreado
 | `interfaz/ver_variantes.py` | Chupetines por grupo clínico, filtros con casillas, ★ en el núcleo del ITAM, visor 3D por variante (truncante o puntual) |
 | `interfaz/ver_proteinas.py` | Barras de regiones de `regiones.csv` |
 | `interfaz/ver_estructura.py` | Modelo de AlphaFold por pLDDT o por regiones; resalta tirosinas canónicas del ITAM |
-| `interfaz/app.py` | **Desactualizado:** primera prueba con datos inventados. Pendiente: convertirlo en la app principal con menú |
+| `interfaz/app.py` | **App principal**: menú con `st.navigation` (Inicio, Reporte de un paciente, Variantes conocidas, Regiones, Estructura 3D). La página de Inicio está dentro de `app.py` |
+| `interfaz/ver_reporte.py` | Subir un VCF (o usar el paciente de prueba) → resumen, fichas por prioridad, tabla y descarga `.csv`/`.md`. Solo muestra: la lógica está en `analisis/reporte.py` (`generar_reporte`, `escribir_markdown`) |
 | `datos/regiones_funcionales/regiones.csv` | Regiones de las 4 proteínas, **curado a mano desde UniProt** |
 | `datos/ortologos/` | `ortologos.csv` (**curado a mano**: accesión de UniProt de cada ortólogo y por qué se eligió). Lo demás lo genera `conservacion.py`: `<gen>_ortologos.fasta`, `<gen>_alineamiento.fasta`, `conservacion_por_posicion.csv`, `registro_descarga.txt` (fecha, release de UniProt, versión de cada secuencia) y `registro_alineamiento.txt` (versión y comando de MAFFT) |
 | `datos/referencias/` | FASTA canónicos de UniProt de las 4 proteínas (`<gen>_proteina.fasta`). CD3G y CD247 vienen de la descarga de Bioinformática (`Proyecto_Bioinfo/.../data/reference/`). Si falta uno, el código usa la secuencia de AlphaFold |
@@ -159,13 +159,12 @@ Para la auditoría: revisar si los scripts corren, de qué archivos dependen (ru
 - [x] `reporte.py`, indels: recorta REF/ALT a la forma mínima (arregla las multialélicas separadas, p. ej. `CT>CTT` → `C>CT`). El requisito `bcftools norm -m -any -f GRCh38.fa` está en el docstring; correr a la izquierda en homopolímeros sigue dependiendo de Bioinformática.
 - [x] Verificado con `paciente_prueba.vcf` (mismo resultado que antes) y con un VCF de 5 casos límite.
 - [x] Pruebas automáticas en `pruebas/` (pytest en `environment.yml`): 77 pruebas, todas pasan. Contra el `reporte.py` anterior a la corrección fallan 27 (comprobado).
+- [x] App principal con menú (`interfaz/app.py`) y página del reporte (`interfaz/ver_reporte.py`). `st.components.v1.html` → `st.iframe` en `ver_variantes.py` y `ver_estructura.py`. Las 5 páginas probadas con `streamlit.testing.v1.AppTest` (sin errores); visor 3D revisado a mano en el navegador.
 - [x] README reescrito: qué hace cada script, resultados principales, uso completo (análisis, interfaz, pruebas), pendientes y referencias (ClinVar, UniProt, MAFFT). Al cambiar algo visible, mantenerlo al día.
 
 **Programación**
-- [ ] Reporte en Streamlit: subir un VCF y ver las fichas (usar `generar_reporte` de `analisis/reporte.py`).
-- [ ] App única con menú (`interfaz/app.py`) que junte las páginas.
 - [ ] Juntar `COLORES`, `CARRILES` y `nombre_region` (repetidos en 3 scripts) en un módulo compartido.
-- [ ] Streamlit avisa que `st.components.v1.html` está obsoleto: cambiarlo por `st.iframe` en `ver_variantes.py` y `ver_estructura.py`.
+- [ ] Prueba automática de la interfaz (`AppTest`) en `pruebas/`, para que `pytest` también detecte páginas rotas.
 - [ ] Anotar variantes que no están en ClinVar (coordenada genómica → cambio de proteína; VEP de Ensembl o código propio con el transcrito).
 - [ ] Rango de genes en `reporte.py`: hoy se aproxima con las posiciones de ClinVar; reemplazar por el BED de Bioinformática.
 - [ ] Capa de riesgo: Random Forest de patogenicidad y/o modelo bayesiano. Usar BLOSUM62/Grantham en vez de la clasificación de `analizar_cambios_aa.py` (dice que Leu→Pro es "misma clase").

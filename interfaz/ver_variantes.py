@@ -6,7 +6,6 @@ import pandas as pd
 import plotly.graph_objects as go
 import py3Dmol
 import streamlit as st
-import streamlit.components.v1 as components
 from plotly.subplots import make_subplots
 
 st.title("Variantes de ClinVar sobre las proteínas CD3")
@@ -510,7 +509,7 @@ with pestana_variante:
                        "de la superficie puede quedar enterrado en el contacto con otras cadenas.")
 
     with columna_visor:
-        components.html(vista._make_html(), height=450)
+        st.iframe(vista._make_html(), height=450)
         mostrar_leyenda(incluir_perdida=es_truncante)
 
     mapa_lineal("mapa_variante", corte=posicion if es_truncante else None)
@@ -524,7 +523,7 @@ with pestana_normal:
 
     columna_visor, columna_info = st.columns([3, 2])
     with columna_visor:
-        components.html(vista_normal._make_html(), height=450)
+        st.iframe(vista_normal._make_html(), height=450)
         mostrar_leyenda()
     with columna_info:
         st.subheader(f"{gen} sin la variante")
