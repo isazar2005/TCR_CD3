@@ -39,6 +39,7 @@ python analisis/conservacion.py descargar   # ortólogos de UniProt (necesita in
 python analisis/conservacion.py alinear     # MAFFT → datos/ortologos/conservacion_por_posicion.csv
 python analisis/variantes_conocidas.py                          # → datos/ejemplos/variantes_conocidas.csv y .vcf
 python analisis/reporte.py datos/ejemplos/paciente_prueba.vcf   # → resultados/reporte_paciente_prueba.csv y .md
+pytest pruebas/                            # pruebas automáticas (correrlas después de cada cambio)
 
 streamlit run interfaz/ver_variantes.py    # variantes de ClinVar sobre las proteínas + visor 3D
 streamlit run interfaz/ver_proteinas.py    # regiones en barras
@@ -52,6 +53,7 @@ streamlit run interfaz/ver_estructura.py   # modelo de AlphaFold coloreado
 | `analisis/variantes_conocidas.py` | Filtra ClinVar (4 genes, GRCh38), clasifica, anota región y núcleo del ITAM, verifica la numeración contra FASTA/AlphaFold y une la conservación por posición. Genera el CSV y el VCF de prueba |
 | `analisis/conservacion.py` | Reemplaza a `analizar_conservacion.py` de Bioinformática. `descargar`: baja los ortólogos de `ortologos.csv` por accesión y verifica taxón, gen, longitud y revisión. `alinear`: MAFFT L-INS-i, verifica que la fila humana sea idéntica a `datos/referencias`, y calcula la conservación por posición en dos niveles (mamíferos y vertebrados) con los huecos aparte |
 | `analisis/reporte.py` | **VCF → reporte.** Control de calidad (FILTER, QUAL ≥ 20, DP ≥ 10), cigosidad, cruce con variantes conocidas, prioridad por reglas. Genera `.csv` y `.md` en `resultados/`. Tiene `generar_reporte(ruta)` para usarlo desde la interfaz |
+| `pruebas/` | Pruebas con pytest: `test_variantes_conocidas.py` (HGVS → consecuencia, ClinVar, núcleo del ITAM con los datos reales) y `test_reporte.py` (genotipos, multialélicas, indels, calidad, prioridad y un VCF con los casos límite). `conftest.py` permite importar `analisis/` y corre cada prueba desde la carpeta principal |
 | `interfaz/ver_variantes.py` | Chupetines por grupo clínico, filtros con casillas, ★ en el núcleo del ITAM, visor 3D por variante (truncante o puntual) |
 | `interfaz/ver_proteinas.py` | Barras de regiones de `regiones.csv` |
 | `interfaz/ver_estructura.py` | Modelo de AlphaFold por pLDDT o por regiones; resalta tirosinas canónicas del ITAM |
@@ -155,10 +157,11 @@ Para la auditoría: revisar si los scripts corren, de qué archivos dependen (ru
 **Hecho el 5 de diciembre**
 - [x] `reporte.py`, genotipos: la cigosidad se lee por índice de alelo (`0/2` → ALT 1 ausente, ALT 2 heterocigota; `1/2` → las dos heterocigotas). Los alelos con 0 copias (`0/0`, el otro ALT de un `0/2`) se descartan y se cuentan en el resumen. Si falta QUAL o DP → "sin datos de calidad" → No evaluable.
 - [x] `reporte.py`, indels: recorta REF/ALT a la forma mínima (arregla las multialélicas separadas, p. ej. `CT>CTT` → `C>CT`). El requisito `bcftools norm -m -any -f GRCh38.fa` está en el docstring; correr a la izquierda en homopolímeros sigue dependiendo de Bioinformática.
-- [x] Verificado con `paciente_prueba.vcf` (mismo resultado que antes) y con un VCF de 5 casos límite (fuera del repositorio).
+- [x] Verificado con `paciente_prueba.vcf` (mismo resultado que antes) y con un VCF de 5 casos límite.
+- [x] Pruebas automáticas en `pruebas/` (pytest en `environment.yml`): 77 pruebas, todas pasan. Contra el `reporte.py` anterior a la corrección fallan 27 (comprobado).
+- [x] README reescrito: qué hace cada script, resultados principales, uso completo (análisis, interfaz, pruebas), pendientes y referencias (ClinVar, UniProt, MAFFT). Al cambiar algo visible, mantenerlo al día.
 
 **Programación**
-- [ ] Pruebas automáticas (`pruebas/`, pytest) con los casos límite: multialélica `0/2` y `1/2`, `0/0`, indel sin recortar, QUAL/DP faltantes, `p.Met1` contra `p.Met119`.
 - [ ] Reporte en Streamlit: subir un VCF y ver las fichas (usar `generar_reporte` de `analisis/reporte.py`).
 - [ ] App única con menú (`interfaz/app.py`) que junte las páginas.
 - [ ] Juntar `COLORES`, `CARRILES` y `nombre_region` (repetidos en 3 scripts) en un módulo compartido.
@@ -166,7 +169,6 @@ Para la auditoría: revisar si los scripts corren, de qué archivos dependen (ru
 - [ ] Anotar variantes que no están en ClinVar (coordenada genómica → cambio de proteína; VEP de Ensembl o código propio con el transcrito).
 - [ ] Rango de genes en `reporte.py`: hoy se aproxima con las posiciones de ClinVar; reemplazar por el BED de Bioinformática.
 - [ ] Capa de riesgo: Random Forest de patogenicidad y/o modelo bayesiano. Usar BLOSUM62/Grantham en vez de la clasificación de `analizar_cambios_aa.py` (dice que Leu→Pro es "misma clase").
-- [ ] README: quitar `pruebas/` (si no se crea) y `app.py` como página principal; agregar `reporte.py`, `ver_variantes.py` y `Proyecto_Bioinfo/`.
 - [ ] Borrar `datos/clinvar/clinvar_CD3E.tsv` (ya no se usa).
 
 **Integración de `Proyecto_Bioinfo/`** (decidido en la auditoría)
