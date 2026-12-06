@@ -1,0 +1,17 @@
+##fileformat=VCFv4.2
+##reference=GRCh38
+##source=Paciente simulado para probar la anotación con VEP (python analisis/reporte.py <archivo> --vep). Ninguna variante está en ClinVar.
+##contig=<ID=chr11>
+##INFO=<ID=DP,Number=1,Type=Integer,Description="Profundidad total">
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotipo">
+##FORMAT=<ID=DP,Number=1,Type=Integer,Description="Profundidad de la muestra">
+##comentario=CD3E p.Tyr188Phe (núcleo del ITAM, Y1) y p.Asp137His (transmembrana, conservada): dos Alta heterocigotas en el mismo gen
+##comentario=CD3G p.Cys87Ser (Ig-like, conservada) homocigota
+##comentario=CD3E c.352+134G>A: intrónica profunda
+##comentario=chr11:118313000 con REF C: en GRCh38 la base es G (control de REF que no coincide)
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	PACIENTE_02
+chr11	118313000	.	G	A	50	PASS	DP=30	GT:DP	0/1:30
+chr11	118313000	.	C	T	50	PASS	DP=30	GT:DP	0/1:30
+chr11	118313763	.	G	C	55	PASS	DP=33	GT:DP	0/1:33
+chr11	118314490	.	A	T	58	PASS	DP=35	GT:DP	0/1:35
+chr11	118349922	.	T	A	60	PASS	DP=41	GT:DP	1/1:41

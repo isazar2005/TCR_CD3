@@ -28,12 +28,13 @@ se prueba con un paciente simulado (`datos/ejemplos/paciente_prueba.vcf`).
 | Variantes conocidas | `analisis/variantes_conocidas.py` | Filtra ClinVar (4 genes, GRCh38) y clasifica cada variante: consecuencia (missense, nonsense, *splicing*…), región de la proteína, **núcleo del ITAM** (la Y y la L/I en Y+3 de cada YxxL/I) y conservación. Verifica la numeración contra UniProt y AlphaFold |
 | Conservación | `analisis/conservacion.py` | Descarga ortólogos de 6 especies (ratón, rata, vaca, pollo, *Xenopus tropicalis*, fugu), los alinea con MAFFT y calcula, posición por posición, cuántas especies tienen el mismo aminoácido que el humano |
 | Reporte | `analisis/reporte.py` | Lee un VCF: control de calidad (FILTER, QUAL ≥ 20, DP ≥ 10), cigosidad por alelo, cruce con ClinVar y **prioridad** (Alta, Media, Baja, No evaluable), que considera la región, el núcleo del ITAM y la conservación. Agrega la enfermedad de cada gen y una **interpretación por herencia** (recesiva: portador, posible heterocigoto compuesto o compatible con la enfermedad). Genera un `.csv` y un `.md` con una ficha por variante |
+| VEP | `analisis/vep.py` | Con `--vep`, anota las variantes que **no** están en ClinVar con la API de Ensembl (cambio en la proteína, SIFT, PolyPhen, frecuencia en gnomAD) y comprueba que la REF del VCF sea la de GRCh38. Envía las coordenadas a Ensembl: solo con datos simulados o públicos |
 | Interfaz | `interfaz/app.py` | **App principal** con menú que junta todas las páginas |
 | | `interfaz/ver_reporte.py` | Subir un VCF y ver el reporte: resumen, fichas por prioridad y descarga |
 | | `interfaz/ver_variantes.py` | Variantes de ClinVar sobre cada proteína, con filtros y visor 3D |
 | | `interfaz/ver_proteinas.py` | Regiones funcionales en barras |
 | | `interfaz/ver_estructura.py` | Modelo de AlphaFold coloreado por confianza o por región |
-| Pruebas | `pruebas/` | 116 pruebas automáticas con pytest, incluida una validación ciega de la prioridad con las patogénicas y benignas de ClinVar |
+| Pruebas | `pruebas/` | 130 pruebas automáticas con pytest, incluida una validación ciega de la prioridad con las patogénicas y benignas de ClinVar |
 
 ## Resultados principales (ClinVar, noviembre de 2026)
 
@@ -90,6 +91,7 @@ Desde la carpeta principal del proyecto:
 python analisis/conservacion.py alinear       # conservación (los ortólogos ya están descargados)
 python analisis/variantes_conocidas.py        # → datos/ejemplos/variantes_conocidas.csv
 python analisis/reporte.py datos/ejemplos/paciente_prueba.vcf   # → resultados/reporte_paciente_prueba.md
+python analisis/reporte.py datos/ejemplos/paciente_variantes_nuevas.vcf --vep   # variantes que no están en ClinVar
 
 # 2. Interfaz (se abre en el navegador, http://localhost:8501)
 streamlit run interfaz/app.py
@@ -104,7 +106,7 @@ pytest pruebas/
 
 - **Bioinformática:** pipeline de Nanopore (NanoPlot/chopper → minimap2 → Clair3 o bcftools), reporte de mapeo y cobertura por gen, justificación de los filtros de calidad para Nanopore.
 - **Programación:**
-  - anotar las variantes que no están en ClinVar.
+  - VEP local (sin enviar datos afuera) para pacientes reales.
 - **Opcional:** modelo de riesgo (Random Forest entrenado con las missense de ClinVar y/o modelo bayesiano con datos poblacionales).
 
 ## Referencias

@@ -1,0 +1,295 @@
+{
+ "nota": "Respuesta real de la API de Ensembl (VEP y secuencia de GRCh38) para datos/ejemplos/paciente_variantes_nuevas.vcf. La usan las pruebas para no depender de internet.",
+ "vep": [
+  {
+   "seq_region_name": "11",
+   "allele_string": "G/A",
+   "assembly_name": "GRCh38",
+   "transcript_consequences": [
+    {
+     "strand": 1,
+     "mane_select": "ENST00000361763.9",
+     "gene_symbol_source": "EntrezGene",
+     "biotype": "protein_coding",
+     "variant_allele": "A",
+     "gene_symbol": "CD3E",
+     "mane": [
+      "MANE_Select"
+     ],
+     "used_ref": "G",
+     "hgvsc": "NM_000733.4:c.352+134G>A",
+     "gene_id": "916",
+     "transcript_id": "NM_000733.4",
+     "consequence_terms": [
+      "intron_variant"
+     ],
+     "given_ref": "G",
+     "impact": "MODIFIER"
+    }
+   ],
+   "start": 118313000,
+   "input": "11 118313000 . G A . . .",
+   "strand": 1,
+   "end": 118313000,
+   "most_severe_consequence": "intron_variant",
+   "id": "."
+  },
+  {
+   "start": 118313000,
+   "input": "11 118313000 . C T . . .",
+   "strand": 1,
+   "most_severe_consequence": "intron_variant",
+   "end": 118313000,
+   "id": ".",
+   "seq_region_name": "11",
+   "allele_string": "C/T",
+   "assembly_name": "GRCh38",
+   "transcript_consequences": [
+    {
+     "impact": "MODIFIER",
+     "consequence_terms": [
+      "intron_variant"
+     ],
+     "given_ref": "C",
+     "variant_allele": "T",
+     "gene_symbol": "CD3E",
+     "used_ref": "C",
+     "biotype": "protein_coding",
+     "mane": [
+      "MANE_Select"
+     ],
+     "hgvsc": "NM_000733.4:c.352+134G>T",
+     "gene_id": "916",
+     "transcript_id": "NM_000733.4",
+     "mane_select": "ENST00000361763.9",
+     "strand": 1,
+     "gene_symbol_source": "EntrezGene"
+    }
+   ]
+  },
+  {
+   "input": "11 118313763 . G C . . .",
+   "start": 118313763,
+   "end": 118313763,
+   "most_severe_consequence": "missense_variant",
+   "id": ".",
+   "strand": 1,
+   "allele_string": "G/C",
+   "seq_region_name": "11",
+   "transcript_consequences": [
+    {
+     "consequence_terms": [
+      "missense_variant"
+     ],
+     "cdna_end": 515,
+     "cdna_start": 515,
+     "protein_end": 137,
+     "given_ref": "G",
+     "gene_symbol_source": "EntrezGene",
+     "polyphen_score": 0.999,
+     "polyphen_prediction": "probably_damaging",
+     "gene_symbol": "CD3E",
+     "used_ref": "G",
+     "sift_prediction": "deleterious",
+     "hgvsp": "NP_000724.1:p.Asp137His",
+     "hgvsc": "NM_000733.4:c.409G>C",
+     "protein_start": 137,
+     "amino_acids": "D/H",
+     "impact": "MODERATE",
+     "cds_start": 409,
+     "cds_end": 409,
+     "strand": 1,
+     "mane_select": "ENST00000361763.9",
+     "gene_id": "916",
+     "sift_score": 0,
+     "transcript_id": "NM_000733.4",
+     "codons": "Gac/Cac",
+     "variant_allele": "C",
+     "mane": [
+      "MANE_Select"
+     ],
+     "biotype": "protein_coding"
+    }
+   ],
+   "assembly_name": "GRCh38"
+  },
+  {
+   "strand": 1,
+   "id": ".",
+   "end": 118314490,
+   "most_severe_consequence": "missense_variant",
+   "start": 118314490,
+   "input": "11 118314490 . A T . . .",
+   "assembly_name": "GRCh38",
+   "transcript_consequences": [
+    {
+     "protein_start": 188,
+     "impact": "MODERATE",
+     "cds_start": 563,
+     "amino_acids": "Y/F",
+     "mane_select": "ENST00000361763.9",
+     "strand": 1,
+     "cds_end": 563,
+     "biotype": "protein_coding",
+     "variant_allele": "T",
+     "mane": [
+      "MANE_Select"
+     ],
+     "codons": "tAt/tTt",
+     "transcript_id": "NM_000733.4",
+     "sift_score": 0,
+     "gene_id": "916",
+     "given_ref": "A",
+     "consequence_terms": [
+      "missense_variant"
+     ],
+     "protein_end": 188,
+     "cdna_start": 669,
+     "cdna_end": 669,
+     "polyphen_prediction": "probably_damaging",
+     "polyphen_score": 0.999,
+     "gene_symbol_source": "EntrezGene",
+     "hgvsp": "NP_000724.1:p.Tyr188Phe",
+     "sift_prediction": "deleterious",
+     "hgvsc": "NM_000733.4:c.563A>T",
+     "used_ref": "A",
+     "gene_symbol": "CD3E"
+    }
+   ],
+   "seq_region_name": "11",
+   "allele_string": "A/T"
+  },
+  {
+   "most_severe_consequence": "missense_variant",
+   "end": 118349922,
+   "id": ".",
+   "strand": 1,
+   "input": "11 118349922 . T A . . .",
+   "start": 118349922,
+   "transcript_consequences": [
+    {
+     "given_ref": "T",
+     "cdna_end": 339,
+     "consequence_terms": [
+      "missense_variant"
+     ],
+     "cdna_start": 339,
+     "protein_end": 87,
+     "hgvsp": "NP_000064.1:p.Cys87Ser",
+     "sift_prediction": "deleterious",
+     "hgvsc": "NM_000073.3:c.259T>A",
+     "gene_symbol": "CD3G",
+     "used_ref": "T",
+     "polyphen_prediction": "probably_damaging",
+     "polyphen_score": 0.996,
+     "gene_symbol_source": "EntrezGene",
+     "cds_start": 259,
+     "impact": "MODERATE",
+     "amino_acids": "C/S",
+     "protein_start": 87,
+     "transcript_id": "NM_000073.3",
+     "codons": "Tgt/Agt",
+     "gene_id": "917",
+     "sift_score": 0,
+     "biotype": "protein_coding",
+     "variant_allele": "A",
+     "mane": [
+      "MANE_Select"
+     ],
+     "strand": 1,
+     "cds_end": 259,
+     "mane_select": "ENST00000532917.3"
+    },
+    {
+     "cds_start": 259,
+     "amino_acids": "C/S",
+     "impact": "MODERATE",
+     "protein_start": 87,
+     "sift_score": 0,
+     "gene_id": "917",
+     "codons": "Tgt/Agt",
+     "transcript_id": "NM_001440319.1",
+     "biotype": "protein_coding",
+     "variant_allele": "A",
+     "strand": 1,
+     "cds_end": 259,
+     "consequence_terms": [
+      "missense_variant"
+     ],
+     "cdna_end": 339,
+     "cdna_start": 339,
+     "protein_end": 87,
+     "given_ref": "T",
+     "gene_symbol": "CD3G",
+     "used_ref": "T",
+     "hgvsc": "NM_001440319.1:c.259T>A",
+     "sift_prediction": "deleterious",
+     "hgvsp": "NP_001427248.1:p.Cys87Ser",
+     "gene_symbol_source": "EntrezGene",
+     "polyphen_prediction": "probably_damaging",
+     "polyphen_score": 0.996
+    },
+    {
+     "given_ref": "T",
+     "consequence_terms": [
+      "missense_variant"
+     ],
+     "protein_end": 87,
+     "cdna_start": 339,
+     "cdna_end": 339,
+     "hgvsp": "XP_005271781.1:p.Cys87Ser",
+     "hgvsc": "XM_005271724.5:c.259T>A",
+     "used_ref": "T",
+     "gene_symbol": "CD3G",
+     "gene_symbol_source": "EntrezGene",
+     "cds_start": 259,
+     "impact": "MODERATE",
+     "amino_acids": "C/S",
+     "protein_start": 87,
+     "transcript_id": "XM_005271724.5",
+     "codons": "Tgt/Agt",
+     "gene_id": "917",
+     "variant_allele": "A",
+     "biotype": "protein_coding",
+     "cds_end": 259,
+     "strand": 1
+    }
+   ],
+   "assembly_name": "GRCh38",
+   "allele_string": "T/A",
+   "seq_region_name": "11"
+  }
+ ],
+ "referencia": [
+  [
+   "11",
+   118313000,
+   "G",
+   "G"
+  ],
+  [
+   "11",
+   118313000,
+   "C",
+   "G"
+  ],
+  [
+   "11",
+   118313763,
+   "G",
+   "G"
+  ],
+  [
+   "11",
+   118314490,
+   "A",
+   "A"
+  ],
+  [
+   "11",
+   118349922,
+   "T",
+   "T"
+  ]
+ ]
+}

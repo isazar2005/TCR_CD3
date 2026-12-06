@@ -428,6 +428,33 @@ def agregar_conservacion(tabla):
 
 
 # ---------------------------------------------------------------------------
+# 6. Anotación de la proteína (la usa también reporte.py para las variantes de VEP)
+# ---------------------------------------------------------------------------
+def anotar_proteina(tabla):
+    """
+    A partir de GeneSymbol, hgvs_c y hgvs_p agrega: aa_ref, posicion_proteina,
+    consecuencia, regiones, tirosina_ITAM, nucleo_ITAM, revision_fasta y la
+    conservación. Así las variantes de ClinVar y las que anota VEP pasan por
+    las mismas reglas.
+    """
+    tabla = tabla.reset_index(drop=True)
+    tabla = pd.concat([tabla.drop(columns=["aa_ref", "posicion_proteina"], errors="ignore"),
+                       tabla["hgvs_p"].apply(posicion_proteina)], axis=1)
+    tabla["posicion_proteina"] = tabla["posicion_proteina"].astype("Int64")
+    tabla["consecuencia"] = [consecuencia(c, p) for c, p in zip(tabla["hgvs_c"], tabla["hgvs_p"])]
+
+    regiones = pd.read_csv(REGIONES)
+    secuencias, _origen = leer_secuencias(regiones)
+    tirosinas = tirosinas_canonicas_itam(regiones, secuencias)
+    tabla["regiones"] = tabla.apply(anotar_regiones, axis=1, regiones=regiones)
+    tabla["tirosina_ITAM"] = tabla.apply(tirosina_itam, axis=1, tirosinas=tirosinas)
+    nucleo = nucleo_itam(regiones, secuencias)
+    tabla["nucleo_ITAM"] = tabla.apply(marcar_nucleo, axis=1, nucleo=nucleo)
+    tabla["revision_fasta"] = tabla.apply(revisar_fasta, axis=1, secuencias=secuencias)
+    return agregar_conservacion(tabla)
+
+
+# ---------------------------------------------------------------------------
 # Programa principal
 # ---------------------------------------------------------------------------
 def main():
@@ -438,24 +465,17 @@ def main():
     print(f"Variantes en {', '.join(GENES)} ({ENSAMBLAJE}): {len(tabla)}")
 
     tabla = pd.concat([tabla, tabla["Name"].apply(separar_nombre)], axis=1)
-    tabla = pd.concat([tabla, tabla["hgvs_p"].apply(posicion_proteina)], axis=1)
-    tabla["posicion_proteina"] = tabla["posicion_proteina"].astype("Int64")
     tabla["grupo"] = tabla["ClinicalSignificance"].apply(grupo_clinico)
-    tabla["consecuencia"] = [consecuencia(c, p) for c, p in zip(tabla["hgvs_c"], tabla["hgvs_p"])]
+    tabla = anotar_proteina(tabla)
     # Variantes que ClinVar describe solo en coordenadas genómicas
     # (ej. "NC_000011.10:g.118343086G>A"): no hay cambio en el transcrito para leer
     solo_g = tabla["Name"].str.startswith("NC_", na=False) & tabla["hgvs_c"].isna()
     tabla.loc[solo_g, "consecuencia"] = "solo_genomica"
 
+    # Para el resumen de la terminal
     regiones = pd.read_csv(REGIONES)
     secuencias, origen = leer_secuencias(regiones)
     tirosinas = tirosinas_canonicas_itam(regiones, secuencias)
-    tabla["regiones"] = tabla.apply(anotar_regiones, axis=1, regiones=regiones)
-    tabla["tirosina_ITAM"] = tabla.apply(tirosina_itam, axis=1, tirosinas=tirosinas)
-    nucleo = nucleo_itam(regiones, secuencias)
-    tabla["nucleo_ITAM"] = tabla.apply(marcar_nucleo, axis=1, nucleo=nucleo)
-    tabla["revision_fasta"] = tabla.apply(revisar_fasta, axis=1, secuencias=secuencias)
-    tabla = agregar_conservacion(tabla)
 
     columnas_salida = [
         "GeneSymbol", "VariationID", "Name", "transcrito", "hgvs_c", "hgvs_p",

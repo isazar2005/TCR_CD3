@@ -16,7 +16,11 @@ import streamlit as st
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "analisis"))
 import reporte  # noqa: E402
 
-VCF_DE_PRUEBA = Path("datos/ejemplos/paciente_prueba.vcf")
+# Pacientes simulados (datos/ejemplos/)
+EJEMPLOS = {
+    "Paciente de prueba (variantes de ClinVar)": Path("datos/ejemplos/paciente_prueba.vcf"),
+    "Variantes nuevas (no están en ClinVar: usar VEP)": Path("datos/ejemplos/paciente_variantes_nuevas.vcf"),
+}
 
 COLORES_PRIORIDAD = {   # para los encabezados de cada grupo
     "Alta": "red", "Media": "orange", "Baja": "green",
@@ -38,22 +42,27 @@ if not reporte.VARIANTES_CONOCIDAS.exists():
 # 1. Elegir el VCF
 # ---------------------------------------------------------------
 archivo = st.file_uploader("Archivo VCF", type=["vcf", "gz"])
-usar_prueba = st.checkbox(f"Usar el paciente de prueba ({VCF_DE_PRUEBA.name})",
-                          value=archivo is None)
+ejemplo = st.selectbox("…o un paciente simulado", ["(ninguno)", *EJEMPLOS],
+                       index=0 if archivo is not None else 1)
 
-if archivo is not None and not usar_prueba:
+if ejemplo != "(ninguno)":
+    nombre, contenido = EJEMPLOS[ejemplo].name, EJEMPLOS[ejemplo].read_bytes()
+elif archivo is not None:
     nombre, contenido = archivo.name, archivo.getvalue()
-elif usar_prueba:
-    nombre, contenido = VCF_DE_PRUEBA.name, VCF_DE_PRUEBA.read_bytes()
 else:
     st.stop()
+
+usar_vep = st.checkbox("Anotar con VEP las variantes que no están en ClinVar (API de Ensembl)",
+                       help=reporte.vep.AVISO_PRIVACIDAD)
+if usar_vep:
+    st.warning(reporte.vep.AVISO_PRIVACIDAD, icon="⚠️")
 
 
 # ---------------------------------------------------------------
 # 2. Generar el reporte (se guarda en caché: no se repite si el VCF es el mismo)
 # ---------------------------------------------------------------
 @st.cache_data
-def crear_reporte(nombre, contenido):
+def crear_reporte(nombre, contenido, usar_vep):
     """
     generar_reporte() y escribir_markdown() trabajan con archivos, así que el VCF
     subido se guarda en una carpeta temporal. Devuelve la tabla, cuántos alelos se
@@ -62,19 +71,22 @@ def crear_reporte(nombre, contenido):
     with tempfile.TemporaryDirectory() as carpeta:
         ruta_vcf = Path(carpeta) / nombre      # conserva .gz si lo tiene
         ruta_vcf.write_bytes(contenido)
-        tabla = reporte.generar_reporte(ruta_vcf)
+        tabla = reporte.generar_reporte(ruta_vcf, usar_vep=usar_vep)
         ruta_md = Path(carpeta) / "reporte.md"
         reporte.escribir_markdown(tabla, ruta_md, nombre)
-        descartadas, resumen_genes = tabla.attrs["descartadas"], tabla.attrs["resumen_genes"]
+        extras = {clave: tabla.attrs[clave] for clave in ("descartadas", "resumen_genes", "aviso_vep")}
         tabla.attrs = {}   # Streamlit no sabe mostrar una tabla que guarda otra tabla en attrs
-        return tabla, descartadas, resumen_genes, ruta_md.read_text(encoding="utf-8")
+        return tabla, extras, ruta_md.read_text(encoding="utf-8")
 
 
 try:
-    tabla, descartadas, resumen_genes, texto_markdown = crear_reporte(nombre, contenido)
+    tabla, extras, texto_markdown = crear_reporte(nombre, contenido, usar_vep)
 except Exception as error:   # VCF mal formado, columnas que faltan, etc.
     st.error(f"No se pudo leer `{nombre}` como VCF: {error}")
     st.stop()
+descartadas, resumen_genes = extras["descartadas"], extras["resumen_genes"]
+if extras["aviso_vep"]:
+    st.warning(extras["aviso_vep"])
 
 
 # ---------------------------------------------------------------
@@ -86,7 +98,8 @@ columnas[0].metric("Variantes", len(tabla))
 columnas[1].metric("Pasan calidad", int((tabla["calidad_ok"] == "PASA").sum()),
                    help=f"FILTER = PASS, QUAL ≥ {reporte.CALIDAD_MINIMA}, "
                         f"DP ≥ {reporte.PROFUNDIDAD_MINIMA}")
-columnas[2].metric("En ClinVar", int(tabla["en_clinvar"].sum()))
+columnas[2].metric("En ClinVar", int(tabla["en_clinvar"].sum()),
+                   help=f"Anotadas con VEP: {int((tabla['anotada_con'] == 'VEP').sum())}")
 columnas[3].metric("Prioridad alta", int((tabla["prioridad"] == "Alta").sum()))
 if descartadas:
     st.caption(f"Se descartaron {descartadas} alelos que el paciente no tiene "
@@ -130,17 +143,21 @@ def ficha(variante):
         st.markdown(f"**Enfermedad del gen:** {variante['enfermedad']} · "
                     f"[OMIM {variante['OMIM']}](https://omim.org/entry/{variante['OMIM']}) · "
                     f"herencia {variante['herencia'].lower()} (ClinGen: {variante['validez_ClinGen'].lower()})")
-    if not variante["en_clinvar"]:
-        st.markdown("**ClinVar:** no está. Falta anotar el cambio en la proteína.")
+    if not variante["anotada_con"]:
+        st.markdown("**ClinVar:** no está. Falta anotar el cambio en la proteína "
+                    "(activar la casilla de VEP).")
         return
     nucleo = f" · ★ núcleo del ITAM ({variante['nucleo_ITAM']})" if variante["nucleo_ITAM"] else ""
-    id_clinvar = int(variante["VariationID"])
     st.markdown(f"**Cambio:** {texto(variante['hgvs_c'])} · {texto(variante['hgvs_p'])} "
                 f"({variante['consecuencia']})")
     st.markdown(f"**Región:** {texto(variante['regiones'], 'fuera de las regiones anotadas')}{nucleo}")
-    st.markdown(f"**ClinVar:** {variante['ClinicalSignificance']} ({texto(variante['ReviewStatus'])}) · "
-                f"[VariationID {id_clinvar}](https://www.ncbi.nlm.nih.gov/clinvar/variation/{id_clinvar}/)")
-    st.markdown(f"**Condición asociada:** {texto(variante['PhenotypeList'])}")
+    if variante["en_clinvar"]:
+        id_clinvar = int(variante["VariationID"])
+        st.markdown(f"**ClinVar:** {variante['ClinicalSignificance']} ({texto(variante['ReviewStatus'])}) · "
+                    f"[VariationID {id_clinvar}](https://www.ncbi.nlm.nih.gov/clinvar/variation/{id_clinvar}/)")
+        st.markdown(f"**Condición asociada:** {texto(variante['PhenotypeList'])}")
+    else:
+        st.markdown(f"**VEP** (no está en ClinVar): {reporte.linea_vep(variante)}")
     if variante["conservada"]:
         st.markdown(f"**Conservación:** `{reporte.linea_conservacion(variante)}`")
 

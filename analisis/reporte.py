@@ -7,6 +7,9 @@ Sale:  un reporte por variante con su calidad, gen, cambio en la proteína, regi
 
 Uso (desde la carpeta principal del proyecto):
   python analisis/reporte.py datos/ejemplos/paciente_prueba.vcf
+  python analisis/reporte.py datos/ejemplos/paciente_prueba.vcf --vep
+      --vep anota con VEP (API de Ensembl) las variantes que no están en ClinVar.
+      Envía sus coordenadas a Ensembl: solo con datos simulados o públicos.
 
 Genera en resultados/:
   reporte_<nombre>.csv   tabla completa
@@ -23,9 +26,13 @@ indel a la izquierda dentro de un homopolímero necesita el genoma de referencia
 
 import gzip
 import sys
+import urllib.error
 from pathlib import Path
 
 import pandas as pd
+
+import variantes_conocidas
+import vep
 
 VARIANTES_CONOCIDAS = Path("datos/ejemplos/variantes_conocidas.csv")
 # Enfermedad de cada gen (curada por Bioinformática desde ClinGen, OMIM y MONDO)
@@ -200,6 +207,56 @@ def anotar(vcf, conocidas):
     tabla["nucleo_ITAM"] = tabla["nucleo_ITAM"].fillna("")
     tabla["conservada"] = tabla["conservada"].fillna("")
     tabla["nota_alineamiento"] = tabla["nota_alineamiento"].fillna("")
+    tabla["anotada_con"] = tabla["en_clinvar"].map({True: "ClinVar", False: ""})
+    for columna in COLUMNAS_VEP:
+        tabla[columna] = None
+    tabla["ref_genoma"] = ""
+    return tabla
+
+
+# ---------------------------------------------------------------------------
+# 3b. Anotar con VEP las que no están en ClinVar (opcional: --vep)
+# ---------------------------------------------------------------------------
+COLUMNAS_VEP = ["transcrito_vep", "consecuencia_vep", "sift", "polyphen", "frecuencia_gnomad", "rsid"]
+COLUMNAS_PROTEINA = ["hgvs_c", "hgvs_p", "posicion_proteina", "consecuencia", "regiones",
+                     "tirosina_ITAM", "nucleo_ITAM", "aa_ortologos", "cons_iguales",
+                     "cons_comparables", "conservada", "nota_alineamiento"]
+
+
+def anotar_con_vep(tabla):
+    """
+    Para las variantes de los 4 genes que no están en ClinVar:
+      1. comprueba que la REF del VCF sea la de GRCh38 (columna ref_genoma);
+      2. pide a VEP el cambio en el transcrito de ClinVar, SIFT, PolyPhen y gnomAD;
+      3. pasa ese cambio por las mismas reglas que las variantes de ClinVar
+         (variantes_conocidas.anotar_proteina: región, ITAM, conservación, splicing).
+    """
+    pendientes = tabla[~tabla["en_clinvar"] & tabla["gen"].notna()]
+    if pendientes.empty:
+        return tabla
+    claves = ["cromosoma", "posicion", "ref", "alt"]
+    variantes = pendientes[claves].drop_duplicates()
+
+    referencia = vep.consultar_referencia(variantes)
+    anotadas = vep.leer_respuesta_vep(vep.consultar_vep(variantes))
+    anotadas["GeneSymbol"] = anotadas["gen_vep"]
+    anotadas = variantes_conocidas.anotar_proteina(anotadas)
+
+    anotadas = anotadas.set_index(claves)
+    for indice, fila in pendientes.iterrows():
+        clave = tuple(fila[claves])
+        ref_genoma = referencia.get((fila["cromosoma"], fila["posicion"], fila["ref"]), "")
+        tabla.at[indice, "ref_genoma"] = ref_genoma
+        if ref_genoma and ref_genoma != fila["ref"]:
+            continue   # VEP la anotaría con la base del genoma: sería otro alelo
+        if clave not in anotadas.index or pd.isna(anotadas.at[clave, "hgvs_c"]):
+            continue
+        for columna in COLUMNAS_PROTEINA + COLUMNAS_VEP:
+            tabla.at[indice, columna] = anotadas.at[clave, columna]
+        tabla.at[indice, "anotada_con"] = "VEP"
+    tabla["nucleo_ITAM"] = tabla["nucleo_ITAM"].fillna("")
+    tabla["conservada"] = tabla["conservada"].fillna("")
+    tabla["nota_alineamiento"] = tabla["nota_alineamiento"].fillna("")
     return tabla
 
 
@@ -213,6 +270,9 @@ REGIONES_CLAVE = {"ITAM", "transmembrana", "Ig-like", "peptido_senal"}
 # 5 de diciembre). La conservación solo SUBE la prioridad, nunca la baja: las 3
 # missense patogénicas de ClinVar (CD247 p.Gln70) están en una posición variable.
 REGIONES_CONSERVADAS_ALTA = {"ITAM", "transmembrana", "Ig-like"}
+# ACMG BA1 (Richards et al. 2015): una variante con frecuencia > 5 % en la población
+# es benigna por sí sola; ninguna enfermedad rara como la SCID puede ser tan común.
+FRECUENCIA_BENIGNA = 0.05
 
 
 def texto_conservacion(fila):
@@ -224,12 +284,23 @@ def texto_conservacion(fila):
 
 def prioridad(fila):
     """Devuelve (prioridad, motivo). Alta / Media / Baja / No evaluable / Fuera de los genes."""
+    nivel, motivo = prioridad_por_reglas(fila)
+    if fila.get("anotada_con") == "VEP" and nivel in ("Alta", "Media", "Baja"):
+        motivo += " · anotada con VEP (no está en ClinVar)"
+    return nivel, motivo
+
+
+def prioridad_por_reglas(fila):
     if fila["calidad_ok"] != "PASA":
         return "No evaluable", f"No pasa el control de calidad ({fila['calidad_ok']})"
     if pd.isna(fila["gen"]):
         return "Fuera de los genes", "No cae en CD3D, CD3E, CD3G ni CD247"
-    if not fila["en_clinvar"]:
-        return "Media", "No está en ClinVar: falta anotarla (cambio en la proteína pendiente)"
+    ref_genoma = fila.get("ref_genoma") or ""
+    if ref_genoma and ref_genoma != fila["ref"]:
+        return "No evaluable", (f"La REF del VCF ({fila['ref']}) no es la de GRCh38 ({ref_genoma}): "
+                                "¿VCF en GRCh37 o mal formado?")
+    if not fila["en_clinvar"] and fila.get("anotada_con") != "VEP":
+        return "Media", "No está en ClinVar: falta anotarla (correr con --vep)"
 
     grupo, consecuencia = fila["grupo"], fila["consecuencia"]
     # En regiones.csv la transmembrana tiene la descripción "helice"
@@ -237,6 +308,9 @@ def prioridad(fila):
 
     if grupo == "Patogenica":
         return "Alta", "Clasificada como patogénica en ClinVar"
+    frecuencia = fila.get("frecuencia_gnomad")
+    if frecuencia is not None and pd.notna(frecuencia) and frecuencia > FRECUENCIA_BENIGNA:
+        return "Baja", f"Frecuente en la población (gnomAD {frecuencia:.1%} > 5 %, criterio BA1)"
     if fila["nucleo_ITAM"]:
         que = "la tirosina" if fila["nucleo_ITAM"].startswith("Y") else "la L/I (Y+3)"
         return "Alta", f"Cambia {que} de un YxxL/I del ITAM ({fila['nucleo_ITAM']})"
@@ -399,6 +473,21 @@ def linea_conservacion(v):
     return linea
 
 
+def linea_vep(v):
+    """Ej.: 'missense_variant · SIFT deleterious · PolyPhen probably_damaging · gnomAD 0.002 % · rs123'."""
+    partes = [texto(v["consecuencia_vep"])]
+    if v["sift"]:
+        partes.append(f"SIFT {v['sift']}")
+    if v["polyphen"]:
+        partes.append(f"PolyPhen {v['polyphen']}")
+    frecuencia = v["frecuencia_gnomad"]
+    partes.append(f"gnomAD {frecuencia:.4%}" if frecuencia is not None and pd.notna(frecuencia)
+                  else "no está en gnomAD")
+    if v["rsid"]:
+        partes.append(str(v["rsid"]))
+    return " · ".join(partes)
+
+
 def escribir_markdown(tabla, ruta, nombre_vcf):
     lineas = [f"# Reporte de variantes TCR-CD3: `{nombre_vcf}`", "", f"> {AVISO}", "",
               "## Resumen", "",
@@ -406,6 +495,8 @@ def escribir_markdown(tabla, ruta, nombre_vcf):
               f"- Pasan el control de calidad (QUAL ≥ {CALIDAD_MINIMA}, DP ≥ {PROFUNDIDAD_MINIMA}): "
               f"**{(tabla['calidad_ok'] == 'PASA').sum()}**",
               f"- Encontradas en ClinVar: **{tabla['en_clinvar'].sum()}**",
+              f"- Anotadas con VEP (no están en ClinVar): **{(tabla['anotada_con'] == 'VEP').sum()}**"
+              + (f" · {tabla.attrs['aviso_vep']}" if tabla.attrs.get("aviso_vep") else ""),
               f"- Alelos descartados porque el paciente no los tiene (genotipo 0/0, "
               f"o el otro ALT de un 0/2): **{tabla.attrs.get('descartadas', 0)}**", "",
               "| Prioridad | Variantes |", "|---|---|"]
@@ -440,18 +531,23 @@ def escribir_markdown(tabla, ruta, nombre_vcf):
                 f"- **Calidad:** QUAL {texto(v['calidad'])}, DP {texto(v['profundidad'])}, "
                 f"{v['cigosidad']} ({texto(v['genotipo'])}) → {v['calidad_ok']}",
             ]
-            if v["en_clinvar"]:
+            if v["anotada_con"]:
                 lineas += [
                     f"- **Cambio:** {texto(v['hgvs_c'])} · {texto(v['hgvs_p'])} ({v['consecuencia']})",
                     f"- **Región de la proteína:** {texto(v['regiones'], 'fuera de las regiones anotadas')}"
                     + (f" · ★ núcleo del ITAM ({v['nucleo_ITAM']})" if v["nucleo_ITAM"] else ""),
+                ]
+            if v["en_clinvar"]:
+                lineas += [
                     f"- **ClinVar:** {v['ClinicalSignificance']} ({v['ReviewStatus']}) · "
                     f"[VariationID {int(v['VariationID'])}]"
                     f"(https://www.ncbi.nlm.nih.gov/clinvar/variation/{int(v['VariationID'])}/)",
                     f"- **Condición asociada:** {texto(v['PhenotypeList'])}",
                 ]
-                if v["conservada"]:
-                    lineas.append(f"- **Conservación:** {linea_conservacion(v)}")
+            if v["anotada_con"] == "VEP":
+                lineas.append(f"- **VEP:** {linea_vep(v)}")
+            if v["anotada_con"] and v["conservada"]:
+                lineas.append(f"- **Conservación:** {linea_conservacion(v)}")
             if v["enfermedad"]:
                 lineas.append(f"- **Enfermedad del gen:** {v['enfermedad']} · OMIM {v['OMIM']} · "
                               f"herencia {v['herencia'].lower()} (ClinGen: {v['validez_ClinGen'].lower()})")
@@ -461,8 +557,12 @@ def escribir_markdown(tabla, ruta, nombre_vcf):
     ruta.write_text("\n".join(lineas), encoding="utf-8")
 
 
-def generar_reporte(ruta_vcf):
-    """Todo el proceso para un VCF. Devuelve la tabla (la usa también la interfaz)."""
+def generar_reporte(ruta_vcf, usar_vep=False):
+    """
+    Todo el proceso para un VCF. Devuelve la tabla (la usa también la interfaz).
+    usar_vep=True anota con la API de VEP las variantes que no están en ClinVar
+    (envía sus coordenadas a Ensembl). Si la API falla, sigue sin VEP y lo avisa.
+    """
     conocidas = pd.read_csv(VARIANTES_CONOCIDAS)
     vcf = leer_vcf(ruta_vcf)
 
@@ -476,6 +576,12 @@ def generar_reporte(ruta_vcf):
     vcf["cigosidad"] = vcf.apply(cigosidad, axis=1)
 
     tabla = anotar(vcf, conocidas)
+    aviso_vep = ""
+    if usar_vep:
+        try:
+            tabla = anotar_con_vep(tabla)
+        except (urllib.error.URLError, TimeoutError, ValueError) as error:
+            aviso_vep = f"No se pudo consultar VEP ({error}); quedan sin anotar."
     tabla[["prioridad", "motivo"]] = tabla.apply(lambda f: pd.Series(prioridad(f)), axis=1)
     tabla["prioridad"] = pd.Categorical(tabla["prioridad"], ORDEN_PRIORIDAD, ordered=True)
     tabla = tabla.sort_values(["prioridad", "gen", "posicion"]).reset_index(drop=True)
@@ -483,18 +589,24 @@ def generar_reporte(ruta_vcf):
     enfermedades = leer_enfermedades()
     tabla = agregar_enfermedades(tabla, enfermedades)
     tabla.attrs["descartadas"] = descartadas
+    tabla.attrs["aviso_vep"] = aviso_vep
     tabla.attrs["resumen_genes"] = resumen_por_gen(tabla, enfermedades)
     return tabla
 
 
 def main():
-    if len(sys.argv) != 2:
-        raise SystemExit("Uso: python analisis/reporte.py <archivo.vcf>")
-    ruta_vcf = Path(sys.argv[1])
+    argumentos = sys.argv[1:]
+    usar_vep = "--vep" in argumentos
+    archivos = [a for a in argumentos if a != "--vep"]
+    if len(archivos) != 1:
+        raise SystemExit("Uso: python analisis/reporte.py <archivo.vcf> [--vep]")
+    ruta_vcf = Path(archivos[0])
+    if usar_vep:
+        print(f"Aviso: {vep.AVISO_PRIVACIDAD}\n")
     if not VARIANTES_CONOCIDAS.exists():
         raise SystemExit(f"Falta {VARIANTES_CONOCIDAS}. Corre primero analisis/variantes_conocidas.py")
 
-    tabla = generar_reporte(ruta_vcf)
+    tabla = generar_reporte(ruta_vcf, usar_vep=usar_vep)
 
     nombre = ruta_vcf.name.removesuffix(".gz").removesuffix(".vcf")
     SALIDA.mkdir(exist_ok=True)
@@ -504,6 +616,10 @@ def main():
     print(f"Variantes en el VCF: {len(tabla)}")
     print(f"Pasan el control de calidad: {(tabla['calidad_ok'] == 'PASA').sum()}")
     print(f"Encontradas en ClinVar: {tabla['en_clinvar'].sum()}")
+    if usar_vep:
+        print(f"Anotadas con VEP: {(tabla['anotada_con'] == 'VEP').sum()}")
+    if tabla.attrs["aviso_vep"]:
+        print(f"Aviso: {tabla.attrs['aviso_vep']}")
     print(f"Alelos descartados (el paciente no los tiene): {tabla.attrs['descartadas']}\n")
     print(tabla[["prioridad", "gen", "hgvs_p", "hgvs_c", "cigosidad", "motivo"]].to_string(index=False))
     resumen = tabla.attrs["resumen_genes"]
