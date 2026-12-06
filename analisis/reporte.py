@@ -255,6 +255,9 @@ def prioridad(fila):
         return "Media", f"{consecuencia} de significado incierto"
     if consecuencia == "perdida_stop":
         return "Media", "Pérdida del codón de parada: la proteína se alarga"
+    if consecuencia == "region_splicing":
+        return "Media", ("Región consenso de splicing (donador +3 a +6 o aceptor -3): "
+                         "puede alterar el procesamiento del ARN")
     if consecuencia in SIN_CAMBIO_PROTEINA:
         return "Baja", f"{consecuencia}: no cambia la proteína"
     # solo_genomica u otra: no sabemos qué le pasa a la proteína

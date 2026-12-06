@@ -150,11 +150,50 @@ def consecuencia(hgvs_c, hgvs_p):
         return "UTR_5"
     if re.match(r"c\.\*", c):
         return "UTR_3"
-    if re.search(r"[+-][12](?!\d)", c):
-        return "splicing"          # ±1 o ±2 del borde del exón
-    if re.search(r"\d[+-]\d", c):
-        return "intronica"
-    return "otra"
+    return consecuencia_intronica(c)
+
+
+def consecuencia_intronica(c):
+    """
+    Clasifica un cambio en el ADN sin cambio en la proteína según su distancia al exón.
+    En HGVS, "c.274+5G>A" es la base 5 del intrón después del exón que termina en c.274
+    (sitio donador); "c.275-3C>T" es la base 3 del intrón antes del exón que empieza en
+    c.275 (sitio aceptor).
+
+      splicing         ±1 o ±2: el GT del donador o el AG del aceptor (casi siempre
+                       rompe el splicing); o un rango que cruza del exón al intrón
+      region_splicing  donador +3 a +6, o aceptor -3: el resto de la secuencia consenso
+                       (GT-RAGT en el donador, YAG en el aceptor); puede alterar el splicing
+      intronica        más lejos dentro del intrón
+
+    La región consenso se eligió así (5 de diciembre) porque en ClinVar las variantes de
+    donador +3 a +6 y aceptor -3 son 2 patogénicas, 12 VUS y 2 benignas, mientras que de
+    -4 a -8 y +7/+8 son 56 benignas de 62. Las bases del exón junto al borde no se pueden
+    reconocer solo con la notación c. (haría falta la estructura de exones).
+    """
+    posiciones = re.match(r"c\.([\d+\-_]+)", c)
+    if not posiciones:
+        return "otra"
+    extremos = posiciones.group(1).split("_")   # "70_79+5" -> ["70", "79+5"]
+
+    distancias = []   # (signo, distancia al exón) de cada extremo dentro del intrón
+    en_exon = 0       # extremos que caen en el exón
+    for extremo in extremos:
+        m = re.fullmatch(r"\d+([+-])(\d+)", extremo)
+        if m:
+            distancias.append((m.group(1), int(m.group(2))))
+        else:
+            en_exon += 1
+
+    if not distancias:
+        return "otra"
+    if en_exon:
+        return "splicing"   # el rango cruza el borde exón-intrón (ej. c.70_79+5del)
+    if any(d <= 2 for _, d in distancias):
+        return "splicing"
+    if any((signo == "+" and d <= 6) or (signo == "-" and d == 3) for signo, d in distancias):
+        return "region_splicing"
+    return "intronica"
 
 
 # ---------------------------------------------------------------------------

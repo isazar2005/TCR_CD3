@@ -101,6 +101,7 @@ def fila_prioridad(**cambios):
     ({"consecuencia": "missense", "regiones": "ITAM"}, "Media"),
     ({"consecuencia": "perdida_stop"}, "Media"),
     ({"consecuencia": "intronica"}, "Baja"),
+    ({"consecuencia": "region_splicing"}, "Media"),
     ({"consecuencia": "solo_genomica"}, "Media"),
 ])
 def test_prioridad(cambios, esperada):
@@ -195,3 +196,29 @@ def test_paciente_de_prueba():
     assert (tabla["prioridad"] == "Alta").sum() == 4
     assert set(tabla.loc[tabla["prioridad"] == "Alta", "hgvs_p"].dropna()) == {
         "p.Leu152Pro", "p.Tyr188Cys", "p.Tyr171Ter"}
+
+
+# ---------------------------------------------------------------------------
+# Validación ciega con los controles de ClinVar (idea de Bioinformática):
+# se oculta la clasificación y se mira si las reglas solas separan
+# las patogénicas de las benignas.
+# ---------------------------------------------------------------------------
+@pytest.fixture(scope="module")
+def prioridad_ciega():
+    tabla = pd.read_csv(reporte.VARIANTES_CONOCIDAS, keep_default_na=False, na_values=[""])
+    tabla = tabla[tabla["grupo"].isin(["Patogenica", "Benigna"])].copy()
+    tabla["conservada"] = tabla["conservada"].fillna("")
+    tabla["nucleo_ITAM"] = tabla["nucleo_ITAM"].fillna("")
+    tabla["calidad_ok"], tabla["en_clinvar"] = "PASA", True
+    clasificacion_real = tabla["grupo"].copy()
+    tabla["grupo"] = "VUS"   # aquí se oculta
+    prioridades = tabla.apply(lambda fila: reporte.prioridad(fila)[0], axis=1)
+    return pd.crosstab(clasificacion_real, prioridades)
+
+
+def test_ninguna_patogenica_queda_en_baja(prioridad_ciega):
+    assert prioridad_ciega.loc["Patogenica"].get("Baja", 0) == 0
+
+
+def test_ninguna_benigna_sube_a_alta(prioridad_ciega):
+    assert prioridad_ciega.loc["Benigna"].get("Alta", 0) == 0

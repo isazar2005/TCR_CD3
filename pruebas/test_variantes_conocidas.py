@@ -30,6 +30,17 @@ import variantes_conocidas as vc
     ("c.520+2T>C", None, "splicing"),
     ("c.81-1G>A", None, "splicing"),
     ("c.520+12G>A", None, "intronica"),   # +12 no es +1 ni +2
+    # Región consenso de splicing: donador +3 a +6, aceptor -3
+    ("c.274+5G>A", None, "region_splicing"),   # patogénica en ClinVar (CD3D)
+    ("c.79+3A>G", None, "region_splicing"),
+    ("c.55+6G>C", None, "region_splicing"),
+    ("c.220-3T>C", None, "region_splicing"),
+    ("c.450+7G>A", None, "intronica"),         # +7: fuera del consenso
+    ("c.353-4A>G", None, "intronica"),         # -4: fuera del consenso
+    # Rangos
+    ("c.70_79+5del", None, "splicing"),        # cruza del exón al intrón (patogénica, CD3G)
+    ("c.59-3_59-2del", None, "splicing"),      # incluye el -2
+    ("c.394-8_394-5del", None, "intronica"),
     ("c.-15C>T", None, "UTR_5"),
     ("c.*450dup", None, "UTR_3"),
     (None, None, "otra"),
