@@ -30,8 +30,11 @@ ClinVar NO se usa, así que el resultado se puede comparar a ciegas con ClinVar)
   PM4            inserción/deleción sin corrimiento o pérdida del stop         ×4.33
   PP3 / BP4      Random Forest (modelo_patogenicidad.py), con la fuerza que se
                  MIDIÓ en la validación cruzada (datos/modelo/calibracion_rf.csv)
-  PM2_apoyo      la variante no está en gnomAD (poblaciones.py; ClinGen 2020: apoyo),
-                 solo en la región codificante y de splicing (cobertura de exoma)  ×2.08
+  PM2_apoyo      la variante no está en gnomAD (ClinGen 2020: apoyo), solo en la región
+                 codificante y de splicing (cobertura de exoma); o está pero es muy
+                 rara (en ningún grupo continental pasa de 0.05 %, FRECUENCIA_RARA) y
+                 cambia la proteína o el splicing. A una sinónima rara pero presente
+                 no se le da: se espera que sea silenciosa (BP7)                 ×2.08
   BP7            sinónima o intrónica profunda (fuera de la región de splicing) ÷2.08
   BA1            frecuencia > 5 % en algún grupo continental de gnomAD (o en la de
                  VEP): benigna sin más cálculo
@@ -66,6 +69,12 @@ SIN_EFECTO_PREVISTO = {"sinonima", "intronica"}
 # PM2 (ausente de gnomAD) solo donde los exomas leen: región codificante y bordes de
 # splicing. En intrones profundos y UTR casi no hay cobertura (la mayor parte de gnomAD
 # son exomas), así que "no está" no quiere decir "es rara".
+# PM2 "muy rara": frecuencia máxima creíble de un alelo patogénico (Whiffin et al., 2017).
+# Las deficiencias de CD3 son recesivas y rarísimas (prevalencia ≤ 1 en 1 000 000), así
+# que q ≈ √(1/1 000 000) = 0.001; si un solo alelo pudiera explicar hasta la mitad de
+# los casos (efecto fundador), el máximo es 0.0005 = 0.05 %. Más frecuente que eso en
+# algún grupo de gnomAD → no es lo bastante rara para causar una de estas enfermedades.
+FRECUENCIA_RARA = 0.0005
 CON_COBERTURA_DE_EXOMA = {"missense", "nonsense", "frameshift", "inframe_indel", "perdida_inicio",
                           "perdida_stop", "sinonima", "splicing", "region_splicing"}
 
@@ -143,13 +152,34 @@ def evidencia_pvs1(fila):
     return "PVS1_moderada", FACTOR["moderada"]
 
 
+def es_rara(fila):
+    """
+    True si la variante no está en gnomAD, o si está pero en ningún grupo continental
+    pasa de FRECUENCIA_RARA (salvo las sinónimas). False si es más frecuente o si no
+    hay datos de gnomAD.
+    Con este cambio (6 de diciembre), sobre las 930 de ClinVar: 246 variantes más
+    reciben PM2, pero solo cambia la clase de 22: 21 VUS de ClinVar y 1 sin clasificar
+    pasan de probablemente benignas a VUS (PM2 +1 compensa BP4 −1). Las benignas y las
+    patogénicas no cambian de clase y ninguna pasa a probablemente patogénica.
+    """
+    en_gnomad = fila.get("en_gnomad")
+    if en_gnomad is None or pd.isna(en_gnomad):
+        return False                      # no se sabe: no se aplica PM2
+    if not en_gnomad:
+        return True                       # no está en gnomAD
+    if fila.get("consecuencia") == "sinonima":
+        return False                      # presente y silenciosa: no se sube con PM2
+    frecuencia = fila.get("af_max_poblacion")
+    return frecuencia is not None and pd.notna(frecuencia) and frecuencia < FRECUENCIA_RARA
+
+
 def evidencias(fila, calibracion):
     """Lista de (código, factor) de una variante (fila con consecuencia, nucleo_ITAM, prob_rf...)."""
     consecuencia = fila.get("consecuencia")
     lista = []
-    # PM2: ausente de gnomAD. Solo si se sabe (en_gnomad False; vacío = sin datos)
+    # PM2: ausente de gnomAD o muy rara. Solo si se sabe (en_gnomad vacío = sin datos)
     # y si la posición tiene cobertura de exoma
-    if fila.get("en_gnomad") is False and consecuencia in CON_COBERTURA_DE_EXOMA:
+    if es_rara(fila) and consecuencia in CON_COBERTURA_DE_EXOMA:
         lista.append(("PM2_apoyo", FACTOR["apoyo"]))
     if consecuencia in TRUNCANTES:
         lista.append(evidencia_pvs1(fila))

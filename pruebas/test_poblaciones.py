@@ -103,6 +103,20 @@ def test_pm2_solo_con_cobertura_de_exoma():
     assert "PM2_apoyo" not in codigos({"consecuencia": "nonsense", "en_gnomad": pd.NA})   # sin datos
 
 
+def test_pm2_tambien_si_es_muy_rara():
+    # En gnomAD, pero en ningún grupo pasa de 0.05 % (ej. CD3D p.Leu152Pro, máx. 0.01 %)
+    assert "PM2_apoyo" in codigos({"consecuencia": "missense", "en_gnomad": True,
+                                   "af_max_poblacion": 0.0001})
+    # Más frecuente que eso en algún grupo: no es lo bastante rara
+    assert "PM2_apoyo" not in codigos({"consecuencia": "missense", "en_gnomad": True,
+                                       "af_max_poblacion": 0.009})
+    # Sinónima rara pero presente: no (se espera silenciosa)
+    assert "PM2_apoyo" not in codigos({"consecuencia": "sinonima", "en_gnomad": True,
+                                       "af_max_poblacion": 0.0001})
+    assert "PM2_apoyo" not in codigos({"consecuencia": "missense", "en_gnomad": True,
+                                       "af_max_poblacion": ba.FRECUENCIA_RARA})
+
+
 def test_ba1_con_la_frecuencia_de_un_grupo():
     tabla = pd.DataFrame([{"consecuencia": "missense", "nucleo_ITAM": "", "prob_rf": 0.95,
                            "en_gnomad": True, "af_max_poblacion": 0.08}])
