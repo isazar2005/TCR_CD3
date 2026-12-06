@@ -20,6 +20,7 @@ solo y la proporción de patogénicas de cada cambio en el entrenamiento.
 Genera:
   datos/modelo/probabilidad_por_cambio.csv   probabilidad para los 380 cambios
   datos/modelo/registro_modelo.txt           datos, validación e importancia de cada característica
+  datos/modelo/arbol_ejemplo.png             las primeras preguntas de uno de los 300 árboles
 
 Uso (desde la carpeta principal; necesita datos/clinvar/variant_summary.txt.gz):
   python analisis/modelo_patogenicidad.py
@@ -30,18 +31,24 @@ import datetime
 import re
 from pathlib import Path
 
+import matplotlib
 import numpy as np
 import pandas as pd
 import sklearn
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import GroupKFold
+from sklearn.tree import plot_tree
+
+matplotlib.use("Agg")   # dibujar en un archivo, sin abrir ventanas
+import matplotlib.pyplot as plt  # noqa: E402
 
 import variantes_conocidas as vc
 
 CARPETA = Path("datos/modelo")
 SALIDA = CARPETA / "probabilidad_por_cambio.csv"
 REGISTRO = CARPETA / "registro_modelo.txt"
+DIBUJO = CARPETA / "arbol_ejemplo.png"
 SEMILLA = 0             # para que el resultado sea el mismo cada vez
 NUMERO_DE_GRUPOS = 5    # validación cruzada: 5 grupos de genes
 
@@ -157,6 +164,37 @@ def validar(tabla, X):
 
 
 # ---------------------------------------------------------------------------
+# 3. Dibujo de un árbol (para entender qué aprendió)
+# ---------------------------------------------------------------------------
+def dibujar_arbol(modelo, nombres, ruta, numero=0, niveles=3):
+    """
+    Dibuja las primeras 'niveles' preguntas del árbol 'numero' del bosque.
+    En cada caja: la pregunta, cuántas variantes llegan ahí (% del total) y qué
+    fracción es benigna / patogénica (con el peso de class_weight="balanced").
+    Naranja = la mayoría es benigna; azul = la mayoría es patogénica.
+    Si la respuesta a la pregunta es "sí" se sigue por la izquierda; si es "no", por la derecha.
+    """
+    arbol = modelo.estimators_[numero]
+    figura, ejes = plt.subplots(figsize=(34, 10))
+    cajas = plot_tree(arbol, max_depth=niveles, feature_names=nombres,
+                      class_names=["benigna", "patogénica"], filled=True, proportion=True,
+                      impurity=False, rounded=True, precision=2, fontsize=11, ax=ejes)
+    # scikit-learn escribe las cajas en inglés: se traducen y se acortan
+    # ("value = [0.11, 0.89]" → "B 0.11 · P 0.89")
+    for caja in cajas:
+        texto = re.sub(r"value = \[([\d.]+), ([\d.]+)\]", r"B \1 · P \2", caja.get_text())
+        caja.set_text(texto.replace("samples", "variantes").replace("class", "mayoría")
+                      .replace("True", "sí").replace("False", "no"))
+    ejes.set_title(f"Árbol {numero + 1} de {len(modelo.estimators_)}: primeras {niveles} preguntas "
+                   f"(el árbol completo tiene {arbol.get_depth()} niveles y {arbol.get_n_leaves()} hojas)\n"
+                   "B / P = fracción de benignas / patogénicas que llegan a la caja · "
+                   "si la respuesta es «sí», se sigue a la izquierda", fontsize=14)
+    figura.savefig(ruta, dpi=120, bbox_inches="tight")
+    plt.close(figura)
+    return arbol.get_depth(), arbol.get_n_leaves()
+
+
+# ---------------------------------------------------------------------------
 # Programa principal
 # ---------------------------------------------------------------------------
 def main():
@@ -211,7 +249,9 @@ def main():
         *[f"  {nombre:<22} {valor:.3f}" for nombre, valor in importancia.items()],
         "",
     ]), encoding="utf-8")
+    profundidad, hojas = dibujar_arbol(modelo, list(X.columns), DIBUJO)
     print(f"\nGuardado: {SALIDA} ({len(salida)} cambios)")
+    print(f"Guardado: {DIBUJO} (árbol 1: {profundidad} niveles, {hojas} hojas)")
     print(f"Guardado: {REGISTRO}")
 
 

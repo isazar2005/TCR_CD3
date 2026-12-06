@@ -12,6 +12,7 @@ dependencies:
   - mafft        # alineamientos de ortólogos (analisis/conservacion.py)
   - pytest       # pruebas automáticas (pruebas/)
   - scikit-learn # Random Forest (analisis/modelo_patogenicidad.py)
+  - matplotlib-base  # dibujo del árbol (analisis/modelo_patogenicidad.py)
   - pip
   - pip:
       - py3Dmol
