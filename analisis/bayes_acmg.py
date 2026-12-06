@@ -20,6 +20,11 @@ Regla de Bayes, escrita con "odds" (probabilidad / (1 − probabilidad)):
 Evidencias que se usan (todas calculadas por la herramienta; la clasificación de
 ClinVar NO se usa, así que el resultado se puede comparar a ciegas con ClinVar):
   PVS1           nonsense, frameshift o splicing ±1/±2 (pérdida de función)    ×350
+                 Si el stop prematuro escapa del NMD (último exón o últimos 50 nt del
+                 penúltimo; variantes_conocidas.predecir_nmd) se fabrica una proteína
+                 corta y PVS1 baja (árbol de ClinGen, Abou Tayoun et al., 2018):
+                   fuerte (×18.7) si se pierde > 10 % de la proteína o parte de un ITAM
+                   moderada (×4.33) si no
   PVS1_moderada  pérdida del codón de inicio                                   ×4.33
   PM1            missense en el núcleo del ITAM (Y o L/I del YxxL/I)           ×4.33
   PM4            inserción/deleción sin corrimiento o pérdida del stop         ×4.33
@@ -34,14 +39,16 @@ ClinVar NO se usa, así que el resultado se puede comparar a ciegas con ClinVar)
 No se usan (decisiones del 6 de diciembre): la conservación de 7 especies (en ACMG
 es parte de PP3 y no se puede calibrar: solo existe para CD3) ni la región de
 splicing +3..+6 / −3 (haría falta un predictor como SpliceAI).
-Simplificación: PVS1 se da completo a toda variante truncante; la guía de ClinGen
-lo baja si la proteína escapa de la degradación del ARN (último exón).
+Simplificación: en el splicing ±1/±2 PVS1 se da completo; la guía de ClinGen lo
+gradúa según el exón que se salte (si mantiene el marco de lectura, etc.).
 """
 
 import math
 from pathlib import Path
 
 import pandas as pd
+
+import variantes_conocidas
 
 CALIBRACION = Path("datos/modelo/calibracion_rf.csv")   # la genera modelo_patogenicidad.py
 
@@ -53,6 +60,7 @@ CORTES_PUNTOS = [(10, "Patogénica"), (6, "Probablemente patogénica"), (0, "VUS
 FACTOR_POR_PUNTO = 350 ** (1 / 8)   # 2.08: un punto de evidencia
 
 TRUNCANTES = {"nonsense", "frameshift", "splicing"}
+FRACCION_CRITICA = 0.10   # ClinGen: perder > 10 % de la proteína → PVS1 fuerte
 CAMBIO_DE_LONGITUD = {"inframe_indel", "perdida_stop"}
 SIN_EFECTO_PREVISTO = {"sinonima", "intronica"}
 # PM2 (ausente de gnomAD) solo donde los exomas leen: región codificante y bordes de
@@ -99,6 +107,42 @@ def evidencia_random_forest(prob_rf, calibracion):
     return codigo, factor
 
 
+_proteinas = None
+
+
+def leer_proteinas():
+    """{gen: (largo de la proteína, [(inicio, fin) de cada ITAM])}."""
+    global _proteinas
+    if _proteinas is None:
+        regiones = pd.read_csv(variantes_conocidas.REGIONES)
+        secuencias, _origen = variantes_conocidas.leer_secuencias(regiones)
+        itam = regiones[regiones["descripcion"] == "ITAM"]
+        _proteinas = {gen: (len(secuencia), list(zip(itam.loc[itam["gen"] == gen, "inicio"],
+                                                     itam.loc[itam["gen"] == gen, "fin"])))
+                      for gen, secuencia in secuencias.items()}
+    return _proteinas
+
+
+def evidencia_pvs1(fila):
+    """
+    (código, factor, explicación) de PVS1 para una variante truncante.
+    Si el ARN se degrada (o no se sabe), PVS1 completo. Si escapa del NMD, la proteína
+    se fabrica sin su final: fuerte si pierde > 10 % o parte de un ITAM, si no moderada.
+    """
+    if fila.get("consecuencia") not in ("nonsense", "frameshift") or fila.get("nmd") != "escapa":
+        return "PVS1", FACTOR["muy_fuerte"]
+    posicion = fila.get("posicion_proteina")
+    proteina = leer_proteinas().get(fila.get("gen") or fila.get("GeneSymbol"))
+    if proteina is None or pd.isna(posicion):
+        return "PVS1_fuerte", FACTOR["fuerte"]   # escapa, pero no se sabe cuánto pierde
+    largo, itams = proteina
+    perdida = (largo - int(posicion) + 1) / largo
+    pierde_itam = any(fin >= int(posicion) for _inicio, fin in itams)
+    if perdida > FRACCION_CRITICA or pierde_itam:
+        return "PVS1_fuerte", FACTOR["fuerte"]
+    return "PVS1_moderada", FACTOR["moderada"]
+
+
 def evidencias(fila, calibracion):
     """Lista de (código, factor) de una variante (fila con consecuencia, nucleo_ITAM, prob_rf...)."""
     consecuencia = fila.get("consecuencia")
@@ -108,7 +152,7 @@ def evidencias(fila, calibracion):
     if fila.get("en_gnomad") is False and consecuencia in CON_COBERTURA_DE_EXOMA:
         lista.append(("PM2_apoyo", FACTOR["apoyo"]))
     if consecuencia in TRUNCANTES:
-        lista.append(("PVS1", FACTOR["muy_fuerte"]))
+        lista.append(evidencia_pvs1(fila))
     elif consecuencia == "perdida_inicio":
         lista.append(("PVS1_moderada", FACTOR["moderada"]))
     elif consecuencia in CAMBIO_DE_LONGITUD:

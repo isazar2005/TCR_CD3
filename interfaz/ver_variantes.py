@@ -91,7 +91,9 @@ def mostrar_acmg(variante):
     """Línea con la probabilidad bayesiana de ACMG (sin usar la clasificación de ClinVar)."""
     if variante["clase_acmg"]:
         st.markdown(f"ACMG bayesiano, sin mirar ClinVar: **{variante['prob_posterior']:.3f}** "
-                    f"({variante['clase_acmg']}) · {variante['evidencia_acmg']}",
+                    f"({variante['clase_acmg']}) · {variante['evidencia_acmg']}"
+                    + (f" · escapa del NMD: {variante['nota_nmd']}"
+                       if variante.get("nmd") == "escapa" else ""),
                     help="Marco bayesiano de ACMG (Tavtigian 2018): parte de un 10 % de probabilidad de ser patogénica y cada evidencia la multiplica (apoyo ×2.08, moderada ×4.33, fuerte ×18.7, muy fuerte ×350). No usa la clasificación de ClinVar ni la conservación, y no cambia la prioridad.")
 
 

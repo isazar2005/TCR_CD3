@@ -29,7 +29,7 @@ se prueba con un paciente simulado (`datos/ejemplos/paciente_prueba.vcf`).
 | Conservación | `analisis/conservacion.py` | Descarga ortólogos de 6 especies (ratón, rata, vaca, pollo, *Xenopus tropicalis*, fugu), los alinea con MAFFT y calcula, posición por posición, cuántas especies tienen el mismo aminoácido que el humano |
 | Reporte | `analisis/reporte.py` | Lee un VCF: control de calidad (FILTER, QUAL ≥ 20, DP ≥ 10), cigosidad por alelo, cruce con ClinVar y **prioridad** (Alta, Media, Baja, No evaluable), que considera la región, el núcleo del ITAM y la conservación. Agrega la enfermedad de cada gen y una **interpretación por herencia** (recesiva: portador, posible heterocigoto compuesto o compatible con la enfermedad). Genera un `.csv` y un `.md` con una ficha por variante |
 | Random Forest | `analisis/modelo_patogenicidad.py` | Modelo de patogenicidad entrenado con 187 856 missense de todo ClinVar (sin los genes CD3), con el cambio de aminoácido y la región de la proteína en UniProt. Da la probabilidad de que una missense sea patogénica (columna `prob_rf`). ROC-AUC 0.79 validado por gen, contra 0.67 de Grantham solo |
-| ACMG bayesiano | `analisis/bayes_acmg.py` | Combina la evidencia de cada variante (pérdida de función, núcleo del ITAM, Random Forest calibrado, frecuencia) con el marco bayesiano de ACMG (Tavtigian 2018) en una probabilidad de ser patogénica y una clase. No usa ClinVar: comparado a ciegas con sus 930 variantes, ninguna benigna sale patogénica ni ninguna patogénica sale benigna |
+| ACMG bayesiano | `analisis/bayes_acmg.py` | Combina la evidencia de cada variante (pérdida de función, graduada según si el ARN se degrada por NMD, núcleo del ITAM, Random Forest calibrado, frecuencia) con el marco bayesiano de ACMG (Tavtigian 2018) en una probabilidad de ser patogénica y una clase. No usa ClinVar: comparado a ciegas con sus 930 variantes, ninguna benigna sale patogénica ni ninguna patogénica sale benigna |
 | Poblaciones | `analisis/poblaciones.py` | Frecuencias de gnomAD v4 de los 4 genes y, con las patogénicas de ClinVar, cuántas personas son **portadoras** (≈ 2q) y cuántas estarían **afectadas** (≈ q²) en cada población. Con la población de origen del paciente, el reporte calcula el riesgo de que su pareja sea portadora y de tener un hijo afectado |
 | REF local | `analisis/referencia.py` | Comprueba que la REF del VCF sea la de GRCh38 con la secuencia de las 2 regiones guardada en el repositorio: no envía datos del paciente a ningún lado |
 | Reporte del mapeo | `analisis/cobertura.py` | Lee la cobertura por exón de mosdepth y dice, gen por gen, si se pudo evaluar. Un gen sin variantes pero con exones sin lecturas sale como "no se puede descartar", no como normal |
@@ -40,7 +40,7 @@ se prueba con un paciente simulado (`datos/ejemplos/paciente_prueba.vcf`).
 | | `interfaz/ver_proteinas.py` | Regiones funcionales en barras |
 | | `interfaz/ver_estructura.py` | Modelo de AlphaFold coloreado por confianza o por región |
 | | `interfaz/ver_poblaciones.py` | Portadores por gen y población (gnomAD) |
-| Pruebas | `pruebas/` | 264 pruebas automáticas con pytest (también de la interfaz), incluida una validación ciega de la prioridad con las patogénicas y benignas de ClinVar |
+| Pruebas | `pruebas/` | 277 pruebas automáticas con pytest (también de la interfaz), incluida una validación ciega de la prioridad con las patogénicas y benignas de ClinVar |
 
 ## Resultados principales (ClinVar, noviembre de 2026)
 

@@ -371,6 +371,89 @@ def ubicar_en_transcrito(cromosoma, posicion, ref, alt, gen):
     return categoria, detalle, cruza_borde
 
 
+# ---------------------------------------------------------------------------
+# 3c. ¿El ARN con un stop prematuro se degrada? (NMD, nonsense-mediated decay)
+# ---------------------------------------------------------------------------
+# La célula degrada el ARN que tiene un codón de parada prematuro (PTC) si después
+# del PTC todavía queda una unión entre exones a más de ~50 nucleótidos. Así que un
+# PTC en el ÚLTIMO exón, o en los últimos 50 nucleótidos del PENÚLTIMO, "escapa" del
+# NMD: se fabrica una proteína más corta, que puede conservar parte de su función.
+# Esto cambia la fuerza de PVS1 en ACMG (Abou Tayoun et al., 2018; ver bayes_acmg.py).
+NUCLEOTIDOS_NMD = 50
+PATRON_STOP_NUEVO = re.compile(r"fs(?:Ter|\*)(\d+)")   # p.Leu152ProfsTer23 → 23
+
+
+def indice_en_arn(exones, hebra, posicion):
+    """
+    Posición dentro del ARN maduro (exones pegados, contando desde el inicio del
+    exón 1) y número de exón. None si la base no está en un exón.
+    """
+    x = posicion * hebra
+    acumulado = 0
+    for numero, inicio, fin in exones:
+        cinco, tres = min(inicio * hebra, fin * hebra), max(inicio * hebra, fin * hebra)
+        if cinco <= x <= tres:
+            return acumulado + (x - cinco) + 1, numero
+        acumulado += tres - cinco + 1
+    return None
+
+
+def predecir_nmd(gen, cromosoma, posicion, ref, alt, consecuencia, hgvs_p):
+    """
+    Para nonsense y frameshift: ("se_degrada" | "escapa", explicación). ("", "") si
+    no aplica o no se puede ubicar.
+      - nonsense: el PTC es la propia variante.
+      - frameshift: el PTC está más adelante. Si se conoce dónde (p.…fsTer23: 23
+        codones después), se usa; si no (ClinVar escribe solo "p.Thr43fs"), se usa el
+        inicio del corrimiento, y se avisa.
+    """
+    if consecuencia not in ("nonsense", "frameshift"):
+        return "", ""
+    exones_por_gen = leer_exones()
+    if gen not in exones_por_gen:
+        return "", ""
+    cromosoma_gen, hebra, exones = exones_por_gen[gen]
+    if (str(cromosoma).removeprefix("chr") != cromosoma_gen
+            or not str(posicion).lstrip("-").isdigit() or pd.isna(ref) or pd.isna(alt)):
+        return "", ""
+    primera, ultima, _ = bases_afectadas(posicion, ref, alt)
+    # En la hebra - el primer nucleótido del cambio (en el sentido del ARN) es el de la derecha
+    ubicada = indice_en_arn(exones, hebra, primera if hebra == 1 else ultima)
+    if ubicada is None:
+        return "", ""
+    indice, _exon = ubicada
+
+    stop_nuevo = PATRON_STOP_NUEVO.search(str(hgvs_p))
+    sin_posicion = consecuencia == "frameshift" and not stop_nuevo
+    if stop_nuevo:
+        indice += 3 * (int(stop_nuevo.group(1)) - 1)
+
+    # Exón donde queda el PTC y cuánto falta para el final del penúltimo exón
+    largos = [max(i, f) - min(i, f) + 1 for _, i, f in exones]
+    fin_de_exon = [sum(largos[:k + 1]) for k in range(len(largos))]
+    exon_ptc = next((k + 1 for k, fin in enumerate(fin_de_exon) if indice <= fin), len(exones))
+    ultimo = len(exones)
+    aviso = " (posición del stop nuevo desconocida: se usa el inicio del corrimiento)" if sin_posicion else ""
+
+    if exon_ptc == ultimo:
+        return "escapa", f"stop prematuro en el último exón (exón {ultimo}){aviso}"
+    hasta_el_final = fin_de_exon[ultimo - 2] - indice
+    if exon_ptc == ultimo - 1 and hasta_el_final < NUCLEOTIDOS_NMD:
+        return "escapa", (f"stop prematuro a {hasta_el_final} nt del final del penúltimo exón "
+                          f"(exón {exon_ptc}; < {NUCLEOTIDOS_NMD} nt){aviso}")
+    return "se_degrada", f"stop prematuro en el exón {exon_ptc} de {ultimo}: el ARN se degrada{aviso}"
+
+
+def agregar_nmd(tabla, cromosoma, posicion, ref, alt, gen="GeneSymbol"):
+    """Columnas nmd ("se_degrada", "escapa" o "") y nota_nmd."""
+    predicciones = [predecir_nmd(g, c, p, r, a, q, h) for g, c, p, r, a, q, h in zip(
+        tabla[gen], tabla[cromosoma], tabla[posicion], tabla[ref], tabla[alt],
+        tabla["consecuencia"], tabla["hgvs_p"])]
+    tabla["nmd"] = [p[0] for p in predicciones]
+    tabla["nota_nmd"] = [p[1] for p in predicciones]
+    return tabla
+
+
 def agregar_ubicacion(tabla, cromosoma, posicion, ref, alt, gen="GeneSymbol"):
     """Columnas splicing_mane (categoría) y posicion_splicing (detalle)."""
     ubicaciones = [ubicar_en_transcrito(c, p, r, a, g) for c, p, r, a, g in
@@ -712,7 +795,7 @@ def agregar_conservacion(tabla):
 def anotar_proteina(tabla):
     """
     A partir de GeneSymbol, hgvs_c, hgvs_p y las coordenadas agrega: aa_ref, posicion_proteina,
-    splicing_mane, posicion_splicing, consecuencia, regiones, tirosina_ITAM, nucleo_ITAM, revision_fasta, el cambio
+    splicing_mane, posicion_splicing, consecuencia, nmd, nota_nmd, regiones, tirosina_ITAM, nucleo_ITAM, revision_fasta, el cambio
     de aminoácido (aa_alt, BLOSUM62, Grantham) y la conservación. Así las variantes de ClinVar y las que anota VEP pasan por
     las mismas reglas.
     """
@@ -722,14 +805,22 @@ def anotar_proteina(tabla):
     tabla["posicion_proteina"] = tabla["posicion_proteina"].astype("Int64")
     # Ubicación respecto a los exones: con las columnas de ClinVar o con las del VCF/VEP
     if "PositionVCF" in tabla:
-        tabla = agregar_ubicacion(tabla, "Chromosome", "PositionVCF",
-                                  "ReferenceAlleleVCF", "AlternateAlleleVCF")
+        coordenadas = ("Chromosome", "PositionVCF", "ReferenceAlleleVCF", "AlternateAlleleVCF")
     elif "posicion" in tabla:
-        tabla = agregar_ubicacion(tabla, "cromosoma", "posicion", "ref", "alt")
+        coordenadas = ("cromosoma", "posicion", "ref", "alt")
+    else:
+        coordenadas = None
+    if coordenadas:
+        tabla = agregar_ubicacion(tabla, *coordenadas)
     else:
         tabla["splicing_mane"], tabla["posicion_splicing"] = "", ""
     tabla["consecuencia"] = [consecuencia(c, p, u) for c, p, u
                              in zip(tabla["hgvs_c"], tabla["hgvs_p"], tabla["splicing_mane"])]
+    # ¿El ARN con el stop prematuro se degrada (NMD)? Lo usa PVS1 en bayes_acmg.py
+    if coordenadas:
+        tabla = agregar_nmd(tabla, *coordenadas)
+    else:
+        tabla["nmd"], tabla["nota_nmd"] = "", ""
 
     regiones = pd.read_csv(REGIONES)
     secuencias, _origen = leer_secuencias(regiones)
@@ -783,7 +874,7 @@ def main():
 
     columnas_salida = [
         "GeneSymbol", "VariationID", "Name", "transcrito", "hgvs_c", "hgvs_p",
-        "aa_ref", "posicion_proteina", "consecuencia", "splicing_mane", "posicion_splicing", "grupo",
+        "aa_ref", "posicion_proteina", "consecuencia", "splicing_mane", "posicion_splicing", "nmd", "nota_nmd", "grupo",
         "ClinicalSignificance", "ReviewStatus", "regiones", "tirosina_ITAM",
         "nucleo_ITAM", "revision_fasta", *COLUMNAS_CAMBIO, *COLUMNAS_CONSERVACION,
         "en_gnomad", "af_gnomad", "af_max_poblacion", "poblacion_max",

@@ -200,7 +200,7 @@ def anotar(vcf, conocidas):
                 "regiones", "tirosina_ITAM", "nucleo_ITAM", "PhenotypeList",
                 "aa_alt", "blosum62", "grantham", "tipo_cambio", "prob_rf",
                 "aa_ortologos", "cons_iguales", "cons_similares", "cons_comparables", "conservada",
-                "nota_alineamiento"]
+                "nota_alineamiento", "nmd", "nota_nmd"]
     tabla = vcf.merge(conocidas[columnas],
                       left_on=["cromosoma", "posicion", "ref", "alt"],
                       right_on=["cromosoma", "posicion", "ReferenceAlleleVCF", "AlternateAlleleVCF"],
@@ -218,6 +218,8 @@ def anotar(vcf, conocidas):
     tabla["conservada"] = tabla["conservada"].fillna("")
     tabla["nota_alineamiento"] = tabla["nota_alineamiento"].fillna("")
     tabla["tipo_cambio"] = tabla["tipo_cambio"].fillna("")
+    tabla["nmd"] = tabla["nmd"].fillna("")
+    tabla["nota_nmd"] = tabla["nota_nmd"].fillna("")
     tabla["anotada_con"] = tabla["en_clinvar"].map({True: "ClinVar", False: ""})
     for columna in COLUMNAS_VEP:
         tabla[columna] = None
@@ -237,7 +239,7 @@ COLUMNAS_PROTEINA = ["hgvs_c", "hgvs_p", "posicion_proteina", "consecuencia", "s
                      "posicion_splicing", "regiones",
                      "tirosina_ITAM", "nucleo_ITAM", "aa_alt", "blosum62", "grantham",
                      "tipo_cambio", "prob_rf", "aa_ortologos", "cons_iguales", "cons_similares",
-                     "cons_comparables", "conservada", "nota_alineamiento"]
+                     "cons_comparables", "conservada", "nota_alineamiento", "nmd", "nota_nmd"]
 
 
 def anotar_con_vep(tabla):
@@ -563,10 +565,16 @@ def linea_gnomad(v):
 
 
 def linea_acmg(v):
-    """Ej.: 'PM1 (×4.33) · PP3_fuerte (×18.7) → 0.900, probablemente patogénica'."""
+    """
+    Ej.: 'PM1 (×4.33) · PP3_fuerte (×18.7) → 0.900, probablemente patogénica'.
+    Si el stop prematuro escapa del NMD, se explica por qué PVS1 no es completo.
+    """
     if not v.get("clase_acmg"):
         return ""
-    return f"{v['evidencia_acmg']} → {v['prob_posterior']:.3f}, {v['clase_acmg']}"
+    linea = f"{v['evidencia_acmg']} → {v['prob_posterior']:.3f}, {v['clase_acmg']}"
+    if v.get("nmd") == "escapa":
+        linea += f" · PVS1 no es completo: {v['nota_nmd']}, escapa del NMD (se fabrica una proteína corta)"
+    return linea
 
 
 def linea_cambio(v):
