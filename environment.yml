@@ -10,6 +10,7 @@ dependencies:
   - streamlit
   - plotly
   - mafft        # alineamientos de ortólogos (analisis/conservacion.py)
+  - pytest       # pruebas automáticas (pruebas/)
   - pip
   - pip:
       - py3Dmol
