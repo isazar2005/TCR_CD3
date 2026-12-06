@@ -150,12 +150,15 @@ Para la auditoría: revisar si los scripts corren, de qué archivos dependen (ru
 - [x] `prioridad()`: `perdida_stop` → Media ("la proteína se alarga"); `solo_genomica` y `otra` → Media ("revisar a mano"); solo sinónimas, intrónicas y UTR dicen "no cambia la proteína".
 - [x] `ver_variantes.py`: "sin revisión" en lugar de "nan ★" cuando ClinVar no trae nivel de revisión.
 - [x] *(Commit `29a0425`.)* `CD3G_proteina.fasta` y `CD247_proteina.fasta` en `datos/referencias/`, copiados de `Proyecto_Bioinfo/.../data/reference/` (UniProt P09693 y P20963, isoforma canónica, 182 y 164 aa). Las 4 proteínas usan ahora "secuencia de FASTA"; `variantes_conocidas.csv` y `.vcf` no cambian.
-- [x] *(Sin commit todavía.)* `analisis/conservacion.py`, `datos/ortologos/` (7 especies, canónicas, con accesiones y justificación), MAFFT v7.526 en `environment.yml`, 8 columnas de conservación en `variantes_conocidas.csv` (las columnas viejas y el VCF no cambian). Ver "Conservación" en Biología y los resultados arriba.
+- [x] *(Commit `e7def01`.)* `analisis/conservacion.py`, `datos/ortologos/` (7 especies, canónicas, con accesiones y justificación), MAFFT v7.526 en `environment.yml`, 8 columnas de conservación en `variantes_conocidas.csv` (las columnas viejas y el VCF no cambian). Ver "Conservación" en Biología y los resultados arriba.
+
+**Hecho el 5 de diciembre**
+- [x] `reporte.py`, genotipos: la cigosidad se lee por índice de alelo (`0/2` → ALT 1 ausente, ALT 2 heterocigota; `1/2` → las dos heterocigotas). Los alelos con 0 copias (`0/0`, el otro ALT de un `0/2`) se descartan y se cuentan en el resumen. Si falta QUAL o DP → "sin datos de calidad" → No evaluable.
+- [x] `reporte.py`, indels: recorta REF/ALT a la forma mínima (arregla las multialélicas separadas, p. ej. `CT>CTT` → `C>CT`). El requisito `bcftools norm -m -any -f GRCh38.fa` está en el docstring; correr a la izquierda en homopolímeros sigue dependiendo de Bioinformática.
+- [x] Verificado con `paciente_prueba.vcf` (mismo resultado que antes) y con un VCF de 5 casos límite (fuera del repositorio).
 
 **Programación**
-- [ ] `reporte.py`, genotipos: con `GT=0/2` marca como heterocigotos los dos ALT (leer GT por índice de alelo); descartar filas `0/0` (hoy salen como variantes); marcar "sin datos de calidad" si QUAL o DP faltan (hoy pasan el filtro).
-- [ ] `reporte.py`, indels: solo coinciden con ClinVar si el VCF está normalizado. Exigirlo en el contrato con Bioinformática (`bcftools norm -m -any -f GRCh38.fa`) y documentarlo.
-- [ ] Pruebas automáticas (`pruebas/`) con los casos límite de la auditoría: multialélica, `0/0`, indel sin normalizar, `p.Met1` contra `p.Met119`.
+- [ ] Pruebas automáticas (`pruebas/`, pytest) con los casos límite: multialélica `0/2` y `1/2`, `0/0`, indel sin recortar, QUAL/DP faltantes, `p.Met1` contra `p.Met119`.
 - [ ] Reporte en Streamlit: subir un VCF y ver las fichas (usar `generar_reporte` de `analisis/reporte.py`).
 - [ ] App única con menú (`interfaz/app.py`) que junte las páginas.
 - [ ] Juntar `COLORES`, `CARRILES` y `nombre_region` (repetidos en 3 scripts) en un módulo compartido.
@@ -185,7 +188,7 @@ Para la auditoría: revisar si los scripts corren, de qué archivos dependen (ru
 - [ ] Pipeline: NanoPlot/chopper → minimap2 → samtools (BED) → Clair3 o bcftools → VCF; reporte de cobertura.
 - [ ] Documentar los filtros del llamado de variantes.
 - [ ] Unificar los ambientes `tcrcd3` y `bioinfo` en `environment.yml` (`mafft` ya está; fijar versiones).
-- [ ] Entregar el VCF normalizado (`bcftools norm`) y justificar los filtros QUAL/DP para Nanopore (hoy QUAL ≥ 20 y DP ≥ 10 sin justificación; los errores típicos de Nanopore son indels en homopolímeros).
+- [ ] Entregar el VCF normalizado (`bcftools norm -m -any -f GRCh38.fa`; `reporte.py` lo exige) y justificar los filtros QUAL/DP para Nanopore (hoy QUAL ≥ 20 y DP ≥ 10 sin justificación; los errores típicos de Nanopore son indels en homopolímeros).
 
 **Por definir**
 - [ ] Confirmar con el profesor que el repositorio puede ser público.

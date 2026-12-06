@@ -13,6 +13,12 @@ Genera en resultados/:
   reporte_<nombre>.md    reporte legible, una ficha por variante
 
 Necesita datos/ejemplos/variantes_conocidas.csv (python analisis/variantes_conocidas.py).
+
+Requisito del VCF (contrato con Bioinformática): debe venir normalizado con
+  bcftools norm -m -any -f GRCh38.fa entrada.vcf.gz -Oz -o normalizado.vcf.gz
+Así cada indel queda escrito de una sola forma (corrido a la izquierda) y coincide
+con ClinVar. Este script solo recorta las bases repetidas entre REF y ALT; correr un
+indel a la izquierda dentro de un homopolímero necesita el genoma de referencia.
 """
 
 import gzip
@@ -37,11 +43,42 @@ AVISO = ("Herramienta con fines informativos y de apoyo al análisis bioinformá
 # ---------------------------------------------------------------------------
 # 1. Leer el VCF
 # ---------------------------------------------------------------------------
+def recortar_alelos(posicion, ref, alt):
+    """
+    Deja REF y ALT en su forma mínima, como bcftools norm:
+      1. quita las bases finales iguales (GTT>GT -> GT>G),
+      2. quita las bases iniciales iguales, dejando una base de anclaje.
+    Hace falta sobre todo al separar multialélicas: REF=GT ALT=G,GTT da GT>GTT,
+    que en ClinVar está escrito G>GT.
+    """
+    while len(ref) > 1 and len(alt) > 1 and ref[-1] == alt[-1]:
+        ref, alt = ref[:-1], alt[:-1]
+    while len(ref) > 1 and len(alt) > 1 and ref[0] == alt[0]:
+        ref, alt, posicion = ref[1:], alt[1:], posicion + 1
+    return posicion, ref, alt
+
+
+def copias_del_alelo(gt, indice_alelo):
+    """
+    Cuántas copias del alelo número indice_alelo (1 = primer ALT) tiene el genotipo.
+    '0/1' -> 1, '1/1' -> 2, '0/2' -> 0 para el ALT 1 y 1 para el ALT 2.
+    Devuelve None si no hay genotipo o tiene alelos sin leer ('./.').
+    """
+    if not isinstance(gt, str):
+        return None
+    alelos = gt.replace("|", "/").split("/")
+    if "." in alelos:
+        return None
+    return alelos.count(str(indice_alelo))
+
+
 def leer_vcf(ruta):
     """
     Lee un VCF (puede estar comprimido .gz) y devuelve una fila por variante.
-    Si una línea tiene varios alelos alternativos (ALT = "A,T"), se separan.
-    Si hay una muestra, saca su genotipo (GT) y su profundidad (DP).
+    Si una línea tiene varios alelos alternativos (ALT = "A,T"), se separan y
+    cada uno se recorta a su forma mínima.
+    Si hay una muestra, saca su genotipo (GT), su profundidad (DP) y cuántas
+    copias tiene de cada alelo alternativo.
     """
     abrir = gzip.open if str(ruta).endswith(".gz") else open
     filas = []
@@ -62,17 +99,20 @@ def leer_vcf(ruta):
                 muestra = dict(zip(campos[8].split(":"), campos[9].split(":")))
 
             profundidad = muestra.get("DP", info_dict.get("DP"))
-            for alt in alts.split(","):
+            genotipo = muestra.get("GT")
+            for indice, alt in enumerate(alts.split(","), start=1):
+                posicion, ref_min, alt_min = recortar_alelos(int(pos), ref, alt)
                 filas.append({
                     "cromosoma": chrom.removeprefix("chr"),
-                    "posicion": int(pos),
+                    "posicion": posicion,
                     "id": ident,
-                    "ref": ref,
-                    "alt": alt,
+                    "ref": ref_min,
+                    "alt": alt_min,
                     "calidad": None if qual == "." else float(qual),
                     "filtro_vcf": filtro,
                     "profundidad": None if profundidad in (None, ".") else int(profundidad),
-                    "genotipo": muestra.get("GT"),
+                    "genotipo": genotipo,
+                    "copias_alt": copias_del_alelo(genotipo, indice),
                 })
     return pd.DataFrame(filas)
 
@@ -83,6 +123,10 @@ def leer_vcf(ruta):
 def revisar_calidad(fila):
     """Devuelve 'PASA' o el motivo por el que la variante no es confiable."""
     motivos = []
+    faltan = [nombre for nombre, valor in (("QUAL", fila["calidad"]), ("DP", fila["profundidad"]))
+              if pd.isna(valor)]
+    if faltan:
+        motivos.append(f"sin datos de calidad (falta {' y '.join(faltan)})")
     if fila["filtro_vcf"] not in ("PASS", "."):
         motivos.append(f"filtro del VCF: {fila['filtro_vcf']}")
     if pd.notna(fila["calidad"]) and fila["calidad"] < CALIDAD_MINIMA:
@@ -92,16 +136,19 @@ def revisar_calidad(fila):
     return "PASA" if not motivos else "; ".join(motivos)
 
 
-def cigosidad(gt):
-    """'0/1' -> heterocigota, '1/1' -> homocigota."""
-    if not isinstance(gt, str):
+def cigosidad(fila):
+    """
+    Según las copias de ESTE alelo alternativo (no del genotipo completo):
+    1 copia -> heterocigota, 2 -> homocigota. En '1/2' cada ALT es heterocigota
+    (el paciente tiene los dos alelos alternativos, uno en cada cromosoma).
+    """
+    copias = fila["copias_alt"]
+    if pd.isna(copias):
         return "desconocida"
-    alelos = gt.replace("|", "/").split("/")
-    if "." in alelos:
-        return "desconocida"
-    if len(set(alelos)) == 1:
-        return "homocigota" if alelos[0] != "0" else "referencia"
-    return "heterocigota"
+    ploidia = len(fila["genotipo"].replace("|", "/").split("/"))
+    if ploidia == 1:
+        return "hemicigota" if copias == 1 else "referencia"
+    return {0: "referencia", 1: "heterocigota"}.get(int(copias), "homocigota")
 
 
 # ---------------------------------------------------------------------------
@@ -212,7 +259,9 @@ def escribir_markdown(tabla, ruta, nombre_vcf):
               f"- Variantes en el VCF: **{len(tabla)}**",
               f"- Pasan el control de calidad (QUAL ≥ {CALIDAD_MINIMA}, DP ≥ {PROFUNDIDAD_MINIMA}): "
               f"**{(tabla['calidad_ok'] == 'PASA').sum()}**",
-              f"- Encontradas en ClinVar: **{tabla['en_clinvar'].sum()}**", "",
+              f"- Encontradas en ClinVar: **{tabla['en_clinvar'].sum()}**",
+              f"- Alelos descartados porque el paciente no los tiene (genotipo 0/0, "
+              f"o el otro ALT de un 0/2): **{tabla.attrs.get('descartadas', 0)}**", "",
               "| Prioridad | Variantes |", "|---|---|"]
     for p in ORDEN_PRIORIDAD:
         n = (tabla["prioridad"] == p).sum()
@@ -251,13 +300,22 @@ def generar_reporte(ruta_vcf):
     """Todo el proceso para un VCF. Devuelve la tabla (la usa también la interfaz)."""
     conocidas = pd.read_csv(VARIANTES_CONOCIDAS)
     vcf = leer_vcf(ruta_vcf)
+
+    # Quitar los alelos que el paciente no tiene (0 copias). Si no hay genotipo,
+    # no se puede saber y la variante se queda.
+    no_presentes = vcf["copias_alt"] == 0
+    descartadas = int(no_presentes.sum())
+    vcf = vcf[~no_presentes].reset_index(drop=True)
+
     vcf["calidad_ok"] = vcf.apply(revisar_calidad, axis=1)
-    vcf["cigosidad"] = vcf["genotipo"].apply(cigosidad)
+    vcf["cigosidad"] = vcf.apply(cigosidad, axis=1)
 
     tabla = anotar(vcf, conocidas)
     tabla[["prioridad", "motivo"]] = tabla.apply(lambda f: pd.Series(prioridad(f)), axis=1)
     tabla["prioridad"] = pd.Categorical(tabla["prioridad"], ORDEN_PRIORIDAD, ordered=True)
-    return tabla.sort_values(["prioridad", "gen", "posicion"]).reset_index(drop=True)
+    tabla = tabla.sort_values(["prioridad", "gen", "posicion"]).reset_index(drop=True)
+    tabla.attrs["descartadas"] = descartadas
+    return tabla
 
 
 def main():
@@ -276,7 +334,8 @@ def main():
 
     print(f"Variantes en el VCF: {len(tabla)}")
     print(f"Pasan el control de calidad: {(tabla['calidad_ok'] == 'PASA').sum()}")
-    print(f"Encontradas en ClinVar: {tabla['en_clinvar'].sum()}\n")
+    print(f"Encontradas en ClinVar: {tabla['en_clinvar'].sum()}")
+    print(f"Alelos descartados (el paciente no los tiene): {tabla.attrs['descartadas']}\n")
     print(tabla[["prioridad", "gen", "hgvs_p", "hgvs_c", "cigosidad", "motivo"]].to_string(index=False))
     print(f"\nGuardado: {SALIDA / f'reporte_{nombre}.csv'}")
     print(f"Guardado: {SALIDA / f'reporte_{nombre}.md'}")
