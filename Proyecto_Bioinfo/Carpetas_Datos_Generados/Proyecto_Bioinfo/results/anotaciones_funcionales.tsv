@@ -1,0 +1,50 @@
+Gen	Proteina	Longitud_aa	Caracteristica	Descripcion	Inicio	Final	Longitud_region
+CD3D	P04234	171	Signal		1	21	21
+CD3D	P04234	171	Chain	T-cell surface glycoprotein CD3 delta chain	22	171	150
+CD3D	P04234	171	Topological domain	Extracellular	22	105	84
+CD3D	P04234	171	Transmembrane	Helical	106	126	21
+CD3D	P04234	171	Topological domain	Cytoplasmic	127	171	45
+CD3D	P04234	171	Domain	ITAM	138	166	29
+CD3D	P04234	171	Modified residue	Phosphotyrosine	149	149	1
+CD3D	P04234	171	Modified residue	Phosphotyrosine	160	160	1
+CD3D	P04234	171	Glycosylation	N-linked (GlcNAc...) asparagine	38	38	1
+CD3D	P04234	171	Glycosylation	N-linked (GlcNAc...) asparagine	74	74	1
+CD3D	P04234	171	Disulfide bond		37	73	37
+CD3E	P07766	207	Signal		1	22	22
+CD3E	P07766	207	Chain	T-cell surface glycoprotein CD3 epsilon chain	23	207	185
+CD3E	P07766	207	Topological domain	Extracellular	23	126	104
+CD3E	P07766	207	Transmembrane	Helical	127	152	26
+CD3E	P07766	207	Topological domain	Cytoplasmic	153	207	55
+CD3E	P07766	207	Domain	Ig-like	32	112	81
+CD3E	P07766	207	Domain	ITAM	178	205	28
+CD3E	P07766	207	Modified residue	Phosphotyrosine	188	188	1
+CD3E	P07766	207	Modified residue	Phosphotyrosine	199	199	1
+CD3E	P07766	207	Disulfide bond		49	98	50
+CD3G	P09693	182	Signal		1	22	22
+CD3G	P09693	182	Chain	T-cell surface glycoprotein CD3 gamma chain	23	182	160
+CD3G	P09693	182	Topological domain	Extracellular	23	116	94
+CD3G	P09693	182	Transmembrane	Helical	117	137	21
+CD3G	P09693	182	Topological domain	Cytoplasmic	138	182	45
+CD3G	P09693	182	Domain	Ig-like	37	94	58
+CD3G	P09693	182	Domain	ITAM	149	177	29
+CD3G	P09693	182	Modified residue	Phosphoserine	145	145	1
+CD3G	P09693	182	Modified residue	Phosphoserine; by PKC	148	148	1
+CD3G	P09693	182	Glycosylation	N-linked (GlcNAc...) asparagine	52	52	1
+CD3G	P09693	182	Glycosylation	N-linked (GlcNAc...) asparagine	92	92	1
+CD3G	P09693	182	Disulfide bond		46	87	42
+CD247	P20963	164	Signal		1	21	21
+CD247	P20963	164	Chain	T-cell surface glycoprotein CD3 zeta chain	22	164	143
+CD247	P20963	164	Topological domain	Extracellular	22	30	9
+CD247	P20963	164	Transmembrane	Helical	31	51	21
+CD247	P20963	164	Topological domain	Cytoplasmic	52	164	113
+CD247	P20963	164	Domain	ITAM 1	61	89	29
+CD247	P20963	164	Domain	ITAM 2	100	128	29
+CD247	P20963	164	Domain	ITAM 3	131	159	29
+CD247	P20963	164	Modified residue	Phosphoserine	58	58	1
+CD247	P20963	164	Modified residue	Phosphotyrosine	64	64	1
+CD247	P20963	164	Modified residue	Phosphotyrosine	72	72	1
+CD247	P20963	164	Modified residue	Phosphotyrosine	83	83	1
+CD247	P20963	164	Modified residue	Phosphotyrosine	111	111	1
+CD247	P20963	164	Modified residue	Phosphotyrosine	123	123	1
+CD247	P20963	164	Modified residue	Phosphotyrosine	142	142	1
+CD247	P20963	164	Modified residue	Phosphotyrosine	153	153	1

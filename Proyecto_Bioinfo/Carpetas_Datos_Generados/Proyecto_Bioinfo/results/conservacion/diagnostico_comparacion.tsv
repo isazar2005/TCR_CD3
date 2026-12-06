@@ -1,0 +1,13 @@
+Categoria	Gen	Registros_totales	Transcrito_esperado	Otros_transcritos_o_registros	Sin_anotacion_proteica	Fuera_de_rango	Variantes_mapeadas
+Patogenicas	CD3D	17	17	0	6	0	11
+Patogenicas	CD3E	20	20	0	8	0	12
+Patogenicas	CD3G	22	21	1	7	0	14
+Patogenicas	CD247	9	9	0	0	0	9
+Benignas	CD3D	120	117	3	62	0	55
+Benignas	CD3E	181	180	1	116	1	63
+Benignas	CD3G	73	73	0	43	0	30
+Benignas	CD247	126	124	2	85	0	39
+VUS	CD3D	82	81	1	9	0	72
+VUS	CD3E	86	84	2	19	0	65
+VUS	CD3G	69	69	0	17	0	52
+VUS	CD247	70	70	0	10	1	59

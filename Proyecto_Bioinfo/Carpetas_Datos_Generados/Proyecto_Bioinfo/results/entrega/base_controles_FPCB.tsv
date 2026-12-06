@@ -1,0 +1,234 @@
+Tipo_control	Gen	Posicion	Aminoacido_normal	Aminoacido_alterado	Tipo_cambio_proteico	Conservacion	Dominio_o_region	Condicion_asociada	VariationID	HGVS	Clasificacion_clinica	ReviewStatus	NumberSubmitters	Verificacion_aminoacido_referencia
+Positivo	CD3E	59	W	*	nonsense/stop-gain	Completamente conservada	Extracelular	Immunodeficiency 18	12745	NM_000733.4(CD3E):c.176G>A (p.Trp59Ter)	Pathogenic	no assertion criteria provided	1	Coincide
+Positivo	CD3E	43	T	FS	frameshift	Identidad alta	Extracelular	Immunodeficiency 18, severe combined immunodeficiency variant	12746	NM_000733.4(CD3E):c.128_129del (p.Thr43fs)	Pathogenic	no assertion criteria provided	1	Coincide
+Positivo	CD3D	68	R	*	nonsense/stop-gain	Completamente conservada	Extracelular	CD3D-related disorder | Immunodeficiency 19	12747	NM_000732.6(CD3D):c.202C>T (p.Arg68Ter)	Pathogenic	criteria provided, multiple submitters, no conflicts	7	Coincide
+Positivo	CD3D	93	C	*	nonsense/stop-gain	Completamente conservada	Extracelular	Immunodeficiency 19	12748	NM_000732.6(CD3D):c.279C>A (p.Cys93Ter)	Pathogenic	criteria provided, multiple submitters, no conflicts	3	Coincide
+Positivo	CD247	70	Q	*	nonsense/stop-gain	Identidad alta	Citoplasmática	Immunodeficiency 25	12749	NM_198053.3(CD247):c.208C>T (p.Gln70Ter)	Pathogenic	no assertion criteria provided	1	Coincide
+Positivo	CD247	70	Q	W	missense	Identidad alta	Citoplasmática	Immunodeficiency 25	12750	NM_198053.3(CD247):c.208_209inv (p.Gln70Trp)	Pathogenic	no assertion criteria provided	1	Coincide
+Positivo	CD247	70	Q	L	missense	Identidad alta	Citoplasmática	Immunodeficiency 25	12751	NM_198053.3(CD247):c.209A>T (p.Gln70Leu)	Pathogenic	no assertion criteria provided	1	Coincide
+Positivo	CD247	70	Q	Y	missense	Identidad alta	Citoplasmática	Immunodeficiency 25	12752	NM_198053.3(CD247):c.208_210delinsTAT (p.Gln70Tyr)	Pathogenic	no assertion criteria provided	1	Coincide
+Positivo	CD3G	1	M	V	missense	Completamente conservada	Péptido señal	Combined immunodeficiency due to CD3gamma deficiency	12753	NM_000073.3(CD3G):c.1A>G (p.Met1Val)	Pathogenic/Likely pathogenic	criteria provided, multiple submitters, no conflicts	3	Coincide
+Positivo	CD3G	69	K	*	nonsense/stop-gain	Completamente conservada	Extracelular	CD3G-related disorder | Combined immunodeficiency due to CD3gamma deficiency	100626	NM_000073.3(CD3G):c.205A>T (p.Lys69Ter)	Pathogenic	criteria provided, multiple submitters, no conflicts	8	Coincide
+Positivo	CD247	1	M	T	missense	Cobertura incompleta	Péptido señal	Immunodeficiency 25	162005	NM_198053.3(CD247):c.2T>C (p.Met1Thr)	Pathogenic	no assertion criteria provided	1	Coincide
+Positivo	CD247	101	Q	*	nonsense/stop-gain	Completamente conservada	Citoplasmática	Adrenocortical carcinoma, hereditary | CD247-related disorder | Cervical cancer | Immunodeficiency 25 | Severe combined immunodeficiency disease	419227	NM_198053.3(CD247):c.301C>T (p.Gln101Ter)	Pathogenic/Likely pathogenic	criteria provided, multiple submitters, no conflicts	8	Coincide
+Positivo	CD247	18	I	FS	frameshift	Identidad baja	Péptido señal	CD247-related disorder | Immunodeficiency 25	534695	NM_198053.3(CD247):c.51dup (p.Ile18fs)	Pathogenic/Likely pathogenic	criteria provided, multiple submitters, no conflicts	2	Coincide
+Positivo	CD3G	71	K	FS	frameshift	Identidad alta	Extracelular	Combined immunodeficiency due to CD3gamma deficiency | Severe combined immunodeficiency disease	541654	NM_000073.3(CD3G):c.213del (p.Lys71fs)	Pathogenic/Likely pathogenic	criteria provided, multiple submitters, no conflicts	3	Coincide
+Positivo	CD3G	72	W	FS	frameshift	Identidad alta	Extracelular	CD3G-related disorder | Combined immunodeficiency due to CD3gamma deficiency | Severe combined immunodeficiency disease	580586	NM_000073.3(CD3G):c.213dup (p.Trp72fs)	Pathogenic/Likely pathogenic	criteria provided, multiple submitters, no conflicts	6	Coincide
+Positivo	CD3D	43	W	*	nonsense/stop-gain	Identidad baja	Extracelular	Immunodeficiency 19	643120	NM_000732.6(CD3D):c.128G>A (p.Trp43Ter)	Pathogenic	criteria provided, single submitter	1	Coincide
+Positivo	CD3E	88	S	FS	frameshift	Completamente conservada	Extracelular	Immunodeficiency 18	847887	NM_000733.4(CD3E):c.261_262del (p.Ser88fs)	Pathogenic	criteria provided, single submitter	1	Coincide
+Positivo	CD3E	164	R	*	nonsense/stop-gain	Completamente conservada	Citoplasmática	Immunodeficiency 18	847888	NM_000733.4(CD3E):c.490C>T (p.Arg164Ter)	Pathogenic	criteria provided, single submitter	1	Coincide
+Positivo	CD3G	5	K	*	nonsense/stop-gain	Completamente conservada	Péptido señal	Combined immunodeficiency due to CD3gamma deficiency	965164	NM_000073.3(CD3G):c.13A>T (p.Lys5Ter)	Pathogenic	criteria provided, single submitter	1	Coincide
+Positivo	CD3D	18	Q	FS	frameshift	Identidad alta	Péptido señal	Immunodeficiency 19	1075708	NM_000732.6(CD3D):c.51_52del (p.Gln18fs)	Pathogenic	criteria provided, single submitter	1	Coincide
+Positivo	CD3G	60	K	*	nonsense/stop-gain	Identidad baja	Extracelular	Combined immunodeficiency due to CD3gamma deficiency	1070478	NM_000073.3(CD3G):c.178A>T (p.Lys60Ter)	Pathogenic	criteria provided, single submitter	1	Coincide
+Positivo	CD3G	24	S	*	nonsense/stop-gain	Identidad baja	Extracelular	Combined immunodeficiency due to CD3gamma deficiency	1452317	NM_000073.3(CD3G):c.71C>G (p.Ser24Ter)	Pathogenic	criteria provided, single submitter	1	Coincide
+Positivo	CD247	79	R	*	nonsense/stop-gain	Identidad alta	Citoplasmática	Immunodeficiency 25	1367517	NM_198053.3(CD247):c.235C>T (p.Arg79Ter)	Pathogenic	criteria provided, single submitter	1	Coincide
+Positivo	CD3G	166	R	*	nonsense/stop-gain	Completamente conservada	Citoplasmática	Combined immunodeficiency due to CD3gamma deficiency	1457956	NM_000073.3(CD3G):c.496C>T (p.Arg166Ter)	Pathogenic	criteria provided, single submitter	1	Coincide
+Positivo	CD3G	91	Q	*	nonsense/stop-gain	Identidad intermedia	Extracelular	Severe combined immunodeficiency disease	1696074	NM_000073.3(CD3G):c.271C>T (p.Gln91Ter)	Likely pathogenic	criteria provided, single submitter	1	Coincide
+Positivo	CD3G	120	F	FS	frameshift	Completamente conservada	Transmembrana	Combined immunodeficiency due to CD3gamma deficiency	1993104	NM_000073.3(CD3G):c.357_358del (p.Phe120fs)	Pathogenic	criteria provided, single submitter	1	Coincide
+Positivo	CD3G	171	Y	*	nonsense/stop-gain	Completamente conservada	Citoplasmática	Combined immunodeficiency due to CD3gamma deficiency	2053595	NM_000073.3(CD3G):c.513C>G (p.Tyr171Ter)	Pathogenic	criteria provided, single submitter	1	Coincide
+Positivo	CD3E	96	Y	*	nonsense/stop-gain	Completamente conservada	Extracelular	Immunodeficiency 18 | Severe combined immunodeficiency disease	2445836	NM_000733.4(CD3E):c.288T>A (p.Tyr96Ter)	Pathogenic/Likely pathogenic	criteria provided, multiple submitters, no conflicts	2	Coincide
+Positivo	CD3D	36	N	FS	frameshift	Identidad baja	Extracelular	Severe combined immunodeficiency disease	2691273	NM_000732.6(CD3D):c.107del (p.Asn36fs)	Pathogenic	criteria provided, single submitter	1	Coincide
+Positivo	CD3E	44	T	FS	frameshift	Identidad baja	Extracelular	Immunodeficiency 18	2695048	NM_000733.4(CD3E):c.131_132del (p.Thr44fs)	Pathogenic/Likely pathogenic	criteria provided, multiple submitters, no conflicts	2	Coincide
+Positivo	CD3D	3	H	FS	frameshift	Completamente conservada	Péptido señal	Immunodeficiency 19	2697867	NM_000732.6(CD3D):c.9_10del (p.His3fs)	Pathogenic	criteria provided, single submitter	1	Coincide
+Positivo	CD3E	64	K	*	nonsense/stop-gain	Identidad baja	Extracelular	Immunodeficiency 18	2704456	NM_000733.4(CD3E):c.190A>T (p.Lys64Ter)	Pathogenic	criteria provided, single submitter	1	Coincide
+Positivo	CD3D	7	L	FS	frameshift	Completamente conservada	Péptido señal	Immunodeficiency 19	2739601	NM_000732.6(CD3D):c.18dup (p.Leu7fs)	Pathogenic/Likely pathogenic	criteria provided, multiple submitters, no conflicts	2	Coincide
+Positivo	CD3E	143	G	FS	frameshift	Completamente conservada	Transmembrana	Immunodeficiency 18	2735763	NM_000733.4(CD3E):c.428del (p.Gly143fs)	Pathogenic	criteria provided, single submitter	1	Coincide
+Positivo	CD3D	79	Y	*	nonsense/stop-gain	Identidad baja	Extracelular	Immunodeficiency 19	2754021	NM_000732.6(CD3D):c.237C>G (p.Tyr79Ter)	Pathogenic	criteria provided, single submitter	1	Coincide
+Positivo	CD3D	15	L	FS	frameshift	Identidad intermedia	Péptido señal	Immunodeficiency 19	2772341	NM_000732.6(CD3D):c.40_41dup (p.Leu15fs)	Pathogenic	criteria provided, single submitter	1	Coincide
+Positivo	CD3D	7	L	FS	frameshift	Completamente conservada	Péptido señal	Immunodeficiency 19	2766936	NM_000732.6(CD3D):c.15del (p.Leu7fs)	Pathogenic	criteria provided, single submitter	1	Coincide
+Positivo	CD3G	37	Q	*	nonsense/stop-gain	Identidad intermedia	Extracelular	Combined immunodeficiency due to CD3gamma deficiency	2833798	NM_000073.3(CD3G):c.109C>T (p.Gln37Ter)	Pathogenic	criteria provided, single submitter	1	Coincide
+Positivo	CD3E	158	K	*	nonsense/stop-gain	Identidad alta	Citoplasmática	Immunodeficiency 18	2864291	NM_000733.4(CD3E):c.472A>T (p.Lys158Ter)	Pathogenic	criteria provided, single submitter	1	Coincide
+Positivo	CD3D	91	R	*	nonsense/stop-gain	Completamente conservada	Extracelular	Immunodeficiency 19	2869561	NM_000732.6(CD3D):c.271C>T (p.Arg91Ter)	Pathogenic	criteria provided, single submitter	1	Coincide
+Positivo	CD3E	58	L	FS	frameshift	Identidad intermedia	Extracelular		3340358	NM_000733.4(CD3E):c.173del (p.Leu58fs)	Pathogenic	criteria provided, multiple submitters, no conflicts	2	Coincide
+Positivo	CD3E	104	K	*	nonsense/stop-gain	Identidad baja	Extracelular	Immunodeficiency 18	3647560	NM_000733.4(CD3E):c.310A>T (p.Lys104Ter)	Pathogenic	criteria provided, single submitter	1	Coincide
+Positivo	CD3G	1	M	K	missense	Completamente conservada	Péptido señal	Combined immunodeficiency due to CD3gamma deficiency	3652400	NM_000073.3(CD3G):c.2T>A (p.Met1Lys)	Likely pathogenic	criteria provided, single submitter	1	Coincide
+Positivo	CD3E	139	C	FS	frameshift	Completamente conservada	Transmembrana	Immunodeficiency 18	4721598	NM_000733.4(CD3E):c.416dup (p.Cys139fs)	Pathogenic	criteria provided, single submitter	1	Coincide
+Positivo	CD3G	1	M	T	missense	Completamente conservada	Péptido señal	Combined immunodeficiency due to CD3gamma deficiency	4712950	NM_000073.3(CD3G):c.2T>C (p.Met1Thr)	Likely pathogenic	criteria provided, single submitter	1	Coincide
+Positivo	CD247	136	K	FS	frameshift	Completamente conservada	Citoplasmática	CD247-related disorder	4920438	NM_198053.3(CD247):c.399_405dup (p.Lys136fs)	Likely pathogenic	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	166	A	A	sinónima	Identidad intermedia		CD3E-related disorder | Immunodeficiency 18 | Lung cancer | Uterine corpus endometrial carcinoma	35806	NM_000733.4(CD3E):c.498G>A (p.Ala166=)	Benign/Likely benign	criteria provided, multiple submitters, no conflicts	7	Coincide
+Negativo	CD3E	169	G	G	sinónima	Completamente conservada		Immunodeficiency 18 | Severe combined immunodeficiency disease	35807	NM_000733.4(CD3E):c.507C>T (p.Gly169=)	Benign/Likely benign	criteria provided, multiple submitters, no conflicts	5	Coincide
+Negativo	CD3E	72	D	D	sinónima	Cobertura incompleta		Immunodeficiency 18	136690	NM_000733.4(CD3E):c.216T>C (p.Asp72=)	Benign	criteria provided, multiple submitters, no conflicts	4	Coincide
+Negativo	CD3E	35	P	S	missense	Identidad baja		Immunodeficiency 18	302661	NM_000733.4(CD3E):c.103C>T (p.Pro35Ser)	Benign/Likely benign	criteria provided, multiple submitters, no conflicts	6	Coincide
+Negativo	CD3G	130	A	A	sinónima	Completamente conservada		Combined immunodeficiency due to CD3gamma deficiency	302684	NM_000073.3(CD3G):c.390T>C (p.Ala130=)	Benign/Likely benign	criteria provided, multiple submitters, no conflicts	8	Coincide
+Negativo	CD3E	18	G	G	sinónima	Identidad alta		Immunodeficiency 18	302659	NM_000733.4(CD3E):c.54C>T (p.Gly18=)	Benign	criteria provided, multiple submitters, no conflicts	9	Coincide
+Negativo	CD3G	131	V	F	missense	Identidad alta		Combined immunodeficiency due to CD3gamma deficiency	302685	NM_000073.3(CD3G):c.391G>T (p.Val131Phe)	Benign/Likely benign	criteria provided, multiple submitters, no conflicts	8	Coincide
+Negativo	CD3D	137	A	A	sinónima	Identidad alta		Immunodeficiency 19	389289	NM_000732.6(CD3D):c.411C>T (p.Ala137=)	Likely benign	criteria provided, multiple submitters, no conflicts	2	Coincide
+Negativo	CD247	83	Y	Y	sinónima	Completamente conservada		Immunodeficiency 25	466354	NM_198053.3(CD247):c.249C>T (p.Tyr83=)	Benign/Likely benign	criteria provided, multiple submitters, no conflicts	6	Coincide
+Negativo	CD247	82	E	E	sinónima	Completamente conservada		Immunodeficiency 25	466353	NM_198053.3(CD247):c.246G>A (p.Glu82=)	Benign	criteria provided, multiple submitters, no conflicts	4	Coincide
+Negativo	CD247	13	Q	Q	sinónima	Cobertura incompleta		Immunodeficiency 25	466357	NM_198053.3(CD247):c.39G>A (p.Gln13=)	Likely benign	criteria provided, multiple submitters, no conflicts	3	Coincide
+Negativo	CD247	9	A	A	sinónima	Cobertura incompleta		Immunodeficiency 25	466355	NM_198053.3(CD247):c.27G>A (p.Ala9=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD247	59	A	A	sinónima	Completamente conservada		Immunodeficiency 25	466352	NM_198053.3(CD247):c.177A>G (p.Ala59=)	Benign/Likely benign	criteria provided, multiple submitters, no conflicts	2	Coincide
+Negativo	CD3E	108	A	V	missense	Cobertura incompleta		CD3E-related disorder | Immunodeficiency 18	474802	NM_000733.4(CD3E):c.323C>T (p.Ala108Val)	Benign	criteria provided, multiple submitters, no conflicts	4	Coincide
+Negativo	CD3G	131	V	F	missense	Identidad alta		Combined immunodeficiency due to CD3gamma deficiency	474799	NM_000073.3(CD3G):c.390_391delinsCT (p.Val131Phe)	Benign	criteria provided, multiple submitters, no conflicts	2	Coincide
+Negativo	CD3G	22	A	T	missense	Completamente conservada		Combined immunodeficiency due to CD3gamma deficiency	474800	NM_000073.3(CD3G):c.64G>A (p.Ala22Thr)	Benign/Likely benign	criteria provided, multiple submitters, no conflicts	3	Coincide
+Negativo	CD247	98	G	G	sinónima	Completamente conservada		Immunodeficiency 25	534697	NM_198053.3(CD247):c.294A>G (p.Gly98=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD247	137	G	G	sinónima	Completamente conservada		Immunodeficiency 25	534699	NM_198053.3(CD247):c.411G>C (p.Gly137=)	Likely benign	criteria provided, multiple submitters, no conflicts	4	Coincide
+Negativo	CD247	5	A	A	sinónima	Cobertura incompleta		Immunodeficiency 25	534698	NM_198053.3(CD247):c.15G>A (p.Ala5=)	Likely benign	criteria provided, multiple submitters, no conflicts	2	Coincide
+Negativo	CD247	154	D	D	sinónima	Completamente conservada		Immunodeficiency 25	534696	NM_198053.3(CD247):c.462C>T (p.Asp154=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	18	Q	K	missense	Identidad alta		Immunodeficiency 19	541671	NM_000732.6(CD3D):c.52C>A (p.Gln18Lys)	Likely benign	criteria provided, multiple submitters, no conflicts	2	Coincide
+Negativo	CD247	120	A	A	sinónima	Completamente conservada		CD247-related disorder | Immunodeficiency 25	704386	NM_198053.3(CD247):c.360G>A (p.Ala120=)	Likely benign	criteria provided, multiple submitters, no conflicts	5	Coincide
+Negativo	CD247	34	L	L	sinónima	Identidad alta		Immunodeficiency 25	723755	NM_198053.3(CD247):c.100C>T (p.Leu34=)	Benign/Likely benign	criteria provided, multiple submitters, no conflicts	2	Coincide
+Negativo	CD3D	10	L	L	sinónima	Completamente conservada		Immunodeficiency 19	722807	NM_000732.6(CD3D):c.30G>T (p.Leu10=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	14	L	L	sinónima	Completamente conservada			735308	NM_000733.4(CD3E):c.42C>A (p.Leu14=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD247	138	H	H	sinónima	Completamente conservada		Immunodeficiency 25	757680	NM_198053.3(CD247):c.414C>T (p.His138=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD247	84	D	G	missense	Identidad intermedia		Immunodeficiency 25 | Thyroid cancer, nonmedullary, 1	762586	NM_198053.3(CD247):c.251A>G (p.Asp84Gly)	Likely benign	criteria provided, single submitter	2	Coincide
+Negativo	CD3E	9	V	V	sinónima	Identidad intermedia		Immunodeficiency 18	757751	NM_000733.4(CD3E):c.27T>G (p.Val9=)	Likely benign	criteria provided, multiple submitters, no conflicts	2	Coincide
+Negativo	CD3E	17	V	V	sinónima	Identidad alta		Immunodeficiency 18	755526	NM_000733.4(CD3E):c.51T>G (p.Val17=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	108	A	A	sinónima	Cobertura incompleta		Immunodeficiency 18	766150	NM_000733.4(CD3E):c.324G>A (p.Ala108=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	160	K	K	sinónima	Identidad alta		Immunodeficiency 18	763727	NM_000733.4(CD3E):c.480G>A (p.Lys160=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	130	T	T	sinónima	Completamente conservada			764400	NM_000732.6(CD3D):c.390T>C (p.Thr130=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	120	L	L	sinónima	Completamente conservada		Immunodeficiency 19	763721	NM_000732.6(CD3D):c.360G>A (p.Leu120=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	103	T	T	sinónima	Completamente conservada		Immunodeficiency 19	755525	NM_000732.6(CD3D):c.309C>T (p.Thr103=)	Likely benign	criteria provided, multiple submitters, no conflicts	3	Coincide
+Negativo	CD3D	68	R	R	sinónima	Completamente conservada		Immunodeficiency 19	761076	NM_000732.6(CD3D):c.202C>A (p.Arg68=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3G	139	Q	Q	sinónima	Completamente conservada			756049	NM_000073.3(CD3G):c.417G>A (p.Gln139=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	99	Y	Y	sinónima	Completamente conservada		Immunodeficiency 18	792968	NM_000733.4(CD3E):c.297C>T (p.Tyr99=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3G	73	N	N	sinónima	Identidad alta		Combined immunodeficiency due to CD3gamma deficiency	796059	NM_000073.3(CD3G):c.219T>C (p.Asn73=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD247	37	G	G	sinónima	Completamente conservada		Immunodeficiency 25	935732	NM_198053.3(CD247):c.111A>T (p.Gly37=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	42	T	T	sinónima	Identidad baja		Immunodeficiency 19	1037829	NM_000732.6(CD3D):c.126A>G (p.Thr42=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD247	26	L	L	sinónima	Completamente conservada		Immunodeficiency 25	1093434	NM_198053.3(CD247):c.76C>T (p.Leu26=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	3	S	S	sinónima	Identidad intermedia		Immunodeficiency 18	1085774	NM_000733.4(CD3E):c.9G>A (p.Ser3=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	169	G	G	sinónima	Completamente conservada		Immunodeficiency 18	1095783	NM_000733.4(CD3E):c.507C>A (p.Gly169=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3G	24	S	S	sinónima	Identidad baja		Combined immunodeficiency due to CD3gamma deficiency	1110222	NM_000073.3(CD3G):c.72A>C (p.Ser24=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3G	24	S	S	sinónima	Identidad baja		Combined immunodeficiency due to CD3gamma deficiency	1116724	NM_000073.3(CD3G):c.72A>T (p.Ser24=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3G	131	V	V	sinónima	Identidad alta		Combined immunodeficiency due to CD3gamma deficiency	1114340	NM_000073.3(CD3G):c.393T>C (p.Val131=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	129	S	S	sinónima	Identidad intermedia		Immunodeficiency 18	1120334	NM_000733.4(CD3E):c.387G>A (p.Ser129=)	Likely benign	criteria provided, multiple submitters, no conflicts	2	Coincide
+Negativo	CD3E	193	K	K	sinónima	Completamente conservada		Immunodeficiency 18	1128884	NM_000733.4(CD3E):c.579A>G (p.Lys193=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	52	L	L	sinónima	Identidad intermedia		Immunodeficiency 19	1128088	NM_000732.6(CD3D):c.156C>G (p.Leu52=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	17	S	S	sinónima	Identidad intermedia		Immunodeficiency 19	1120579	NM_000732.6(CD3D):c.51G>T (p.Ser17=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3G	63	G	G	sinónima	Identidad baja		Combined immunodeficiency due to CD3gamma deficiency	1140354	NM_000073.3(CD3G):c.189C>T (p.Gly63=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3G	23	Q	Q	sinónima	Identidad alta		Combined immunodeficiency due to CD3gamma deficiency	1156640	NM_000073.3(CD3G):c.69G>A (p.Gln23=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3G	38	E	E	sinónima	Identidad intermedia		Combined immunodeficiency due to CD3gamma deficiency	1153228	NM_000073.3(CD3G):c.114A>G (p.Glu38=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD247	162	P	P	sinónima	Identidad alta		Immunodeficiency 25	1170137	NM_198053.3(CD247):c.486C>T (p.Pro162=)	Benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	63	R	R	sinónima	Identidad intermedia		Immunodeficiency 19	1499666	NM_000732.6(CD3D):c.189C>T (p.Arg63=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	201	G	G	sinónima	Completamente conservada		Immunodeficiency 18	1347171	NM_000733.4(CD3E):c.603C>T (p.Gly201=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	5	T	T	sinónima	Identidad baja		Immunodeficiency 19	1635601	NM_000732.6(CD3D):c.15G>A (p.Thr5=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	165	G	G	sinónima	Completamente conservada		Immunodeficiency 18	1650023	NM_000733.4(CD3E):c.495A>G (p.Gly165=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD247	115	Q	Q	sinónima	Identidad alta		Immunodeficiency 25	1605344	NM_198053.3(CD247):c.345G>A (p.Gln115=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3G	41	S	S	sinónima	Completamente conservada		Combined immunodeficiency due to CD3gamma deficiency	1548064	NM_000073.3(CD3G):c.123G>A (p.Ser41=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3G	77	N	N	sinónima	Identidad baja		Combined immunodeficiency due to CD3gamma deficiency	1640592	NM_000073.3(CD3G):c.231T>C (p.Asn77=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	58	L	L	sinónima	Identidad alta		Immunodeficiency 19	1555319	NM_000732.6(CD3D):c.172C>T (p.Leu58=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3G	127	F	F	sinónima	Completamente conservada		Combined immunodeficiency due to CD3gamma deficiency	1611526	NM_000073.3(CD3G):c.381C>T (p.Phe127=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD247	148	A	A	sinónima	Completamente conservada		Immunodeficiency 25	1589228	NM_198053.3(CD247):c.444C>T (p.Ala148=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	149	Y	Y	sinónima	Completamente conservada		Immunodeficiency 18	1636628	NM_000733.4(CD3E):c.447C>T (p.Tyr149=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	114	A	A	sinónima	Completamente conservada		Immunodeficiency 19	1626019	NM_000732.6(CD3D):c.342C>T (p.Ala114=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	27	E	E	sinónima	Identidad baja		Immunodeficiency 19	1565732	NM_000732.6(CD3D):c.81G>A (p.Glu27=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	126	A	A	sinónima	Completamente conservada		Immunodeficiency 19	1567417	NM_000732.6(CD3D):c.378T>C (p.Ala126=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	178	E	E	sinónima	Identidad alta		Immunodeficiency 18	1561836	NM_000733.4(CD3E):c.534G>A (p.Glu178=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	85	T	T	sinónima	Identidad baja		Immunodeficiency 19	1634334	NM_000732.6(CD3D):c.255C>T (p.Thr85=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	151	P	P	sinónima	Completamente conservada		Immunodeficiency 19	1662389	NM_000732.6(CD3D):c.453C>T (p.Pro151=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	154	N	N	sinónima	Identidad baja		Immunodeficiency 18	1544848	NM_000733.4(CD3E):c.462T>C (p.Asn154=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3G	54	T	T	sinónima	Identidad intermedia		Combined immunodeficiency due to CD3gamma deficiency	2139858	NM_000073.3(CD3G):c.162A>G (p.Thr54=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD247	51	L	L	sinónima	Completamente conservada		Immunodeficiency 25	2162606	NM_198053.3(CD247):c.151C>T (p.Leu51=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	71	Y	Y	sinónima	Completamente conservada		Immunodeficiency 19	2173729	NM_000732.6(CD3D):c.213T>C (p.Tyr71=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3G	37	Q	Q	sinónima	Identidad intermedia		Combined immunodeficiency due to CD3gamma deficiency	2163727	NM_000073.3(CD3G):c.111A>G (p.Gln37=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	21	G	G	sinónima	Identidad baja		Immunodeficiency 18	2179376	NM_000733.4(CD3E):c.63G>A (p.Gly21=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3G	54	T	T	sinónima	Identidad intermedia		Combined immunodeficiency due to CD3gamma deficiency	1945363	NM_000073.3(CD3G):c.162A>C (p.Thr54=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	47	T	T	sinónima	Identidad alta		Immunodeficiency 19	1945367	NM_000732.6(CD3D):c.141G>A (p.Thr47=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3G	4	G	G	sinónima	Identidad alta		Combined immunodeficiency due to CD3gamma deficiency	1954180	NM_000073.3(CD3G):c.12G>A (p.Gly4=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD247	97	G	G	sinónima	Completamente conservada		Immunodeficiency 25	1958146	NM_198053.3(CD247):c.291G>A (p.Gly97=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD247	127	G	G	sinónima	Completamente conservada		Immunodeficiency 25	1966588	NM_198053.3(CD247):c.381G>T (p.Gly127=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3G	64	F	F	sinónima	Identidad baja		Combined immunodeficiency due to CD3gamma deficiency	1970078	NM_000073.3(CD3G):c.192C>T (p.Phe64=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	140	I	I	sinónima	Identidad intermedia		Immunodeficiency 18	1978349	NM_000733.4(CD3E):c.420C>T (p.Ile140=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD247	110	L	L	sinónima	Identidad alta		Immunodeficiency 25	1990728	NM_198053.3(CD247):c.328C>T (p.Leu110=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	78	D	D	sinónima	Cobertura incompleta		Immunodeficiency 18	2017358	NM_000733.4(CD3E):c.234T>C (p.Asp78=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD247	74	E	E	sinónima	Completamente conservada		Immunodeficiency 25	2013577	NM_198053.3(CD247):c.222G>A (p.Glu74=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD247	17	P	P	sinónima	Identidad alta		Immunodeficiency 25	2078653	NM_198053.3(CD247):c.51G>A (p.Pro17=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3G	65	L	L	sinónima	Identidad baja		Combined immunodeficiency due to CD3gamma deficiency	2080151	NM_000073.3(CD3G):c.193C>T (p.Leu65=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD247	139	D	D	sinónima	Completamente conservada		Immunodeficiency 25	2104434	NM_198053.3(CD247):c.417T>C (p.Asp139=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	10	L	L	sinónima	Completamente conservada		Immunodeficiency 18	2119063	NM_000733.4(CD3E):c.30G>A (p.Leu10=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	70	I	M	missense	Identidad intermedia		Inborn genetic diseases	2605830	NM_000732.6(CD3D):c.210A>G (p.Ile70Met)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD247	24	F	C	missense	Identidad alta		EBV-positive nodal T- and NK-cell lymphoma	2681708	NM_198053.3(CD247):c.71T>G (p.Phe24Cys)	Likely benign	no assertion criteria provided	1	Coincide
+Negativo	CD3G	94	S	S	sinónima	Completamente conservada		Combined immunodeficiency due to CD3gamma deficiency	2703772	NM_000073.3(CD3G):c.282A>G (p.Ser94=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	137	A	A	sinónima	Identidad alta		Immunodeficiency 19	2701304	NM_000732.6(CD3D):c.411C>A (p.Ala137=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	128	H	H	sinónima	Completamente conservada		Immunodeficiency 19	2717911	NM_000732.6(CD3D):c.384T>C (p.His128=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	86	E	E	sinónima	Identidad baja		Immunodeficiency 18	2732572	NM_000733.4(CD3E):c.258A>G (p.Glu86=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	195	Q	Q	sinónima	Completamente conservada		Immunodeficiency 18	2725198	NM_000733.4(CD3E):c.585G>A (p.Gln195=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD247	8	T	T	sinónima	Cobertura incompleta		Immunodeficiency 25	2730319	NM_198053.3(CD247):c.24C>T (p.Thr8=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	132	R	R	sinónima	Completamente conservada		Immunodeficiency 19	2736334	NM_000732.6(CD3D):c.396G>A (p.Arg132=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	114	L	L	sinónima	Completamente conservada		Immunodeficiency 18	2738174	NM_000733.4(CD3E):c.342G>C (p.Leu114=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	164	R	R	sinónima	Completamente conservada		Immunodeficiency 18	2746790	NM_000733.4(CD3E):c.490C>A (p.Arg164=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	196	R	R	sinónima	Identidad alta		Immunodeficiency 18	2741018	NM_000733.4(CD3E):c.586C>A (p.Arg196=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	133	L	L	sinónima	Identidad baja		Immunodeficiency 19	2740560	NM_000732.6(CD3D):c.399G>C (p.Leu133=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	166	A	A	sinónima	Identidad intermedia		Immunodeficiency 18	2740600	NM_000733.4(CD3E):c.498G>C (p.Ala166=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	54	D	D	sinónima	Identidad baja		Immunodeficiency 19	2753154	NM_000732.6(CD3D):c.162C>T (p.Asp54=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	49	C	C	sinónima	Completamente conservada		Immunodeficiency 18	2761719	NM_000733.4(CD3E):c.147C>T (p.Cys49=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	144	R	R	sinónima	Identidad baja		Immunodeficiency 19	2746145	NM_000732.6(CD3D):c.430A>C (p.Arg144=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	156	K	K	sinónima	Completamente conservada		Immunodeficiency 18	2746183	NM_000733.4(CD3E):c.468G>A (p.Lys156=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	116	L	L	sinónima	Identidad alta		Immunodeficiency 19	2772015	NM_000732.6(CD3D):c.346C>T (p.Leu116=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	9	G	G	sinónima	Identidad baja		Immunodeficiency 19	2771923	NM_000732.6(CD3D):c.27C>T (p.Gly9=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	17	S	S	sinónima	Identidad intermedia		Immunodeficiency 19	2769563	NM_000732.6(CD3D):c.51G>A (p.Ser17=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	146	L	L	sinónima	Identidad intermedia		Immunodeficiency 18	2787892	NM_000733.4(CD3E):c.436C>T (p.Leu146=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	10	L	L	sinónima	Completamente conservada		Immunodeficiency 19	2815726	NM_000732.6(CD3D):c.30G>A (p.Leu10=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	108	A	A	sinónima	Cobertura incompleta		Immunodeficiency 18	2806266	NM_000733.4(CD3E):c.324G>T (p.Ala108=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	168	A	A	sinónima	Identidad alta		Immunodeficiency 18	2817581	NM_000733.4(CD3E):c.504T>G (p.Ala168=)	Likely benign	criteria provided, multiple submitters, no conflicts	2	Coincide
+Negativo	CD3D	28	E	E	sinónima	Completamente conservada		Immunodeficiency 19	2821002	NM_000732.6(CD3D):c.84A>G (p.Glu28=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	46	G	G	sinónima	Completamente conservada		Immunodeficiency 19	2822544	NM_000732.6(CD3D):c.138A>C (p.Gly46=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	162	H	H	sinónima	Identidad intermedia		Immunodeficiency 19	2822781	NM_000732.6(CD3D):c.486C>T (p.His162=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	14	L	L	sinónima	Completamente conservada		Immunodeficiency 18	2827117	NM_000733.4(CD3E):c.42C>T (p.Leu14=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	101	P	P	sinónima	Identidad intermedia		Immunodeficiency 19	2824653	NM_000732.6(CD3D):c.303A>G (p.Pro101=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	155	R	R	sinónima	Completamente conservada		Immunodeficiency 19	2836217	NM_000732.6(CD3D):c.465A>C (p.Arg155=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	100	D	D	sinónima	Identidad alta		Immunodeficiency 19	2839166	NM_000732.6(CD3D):c.300T>C (p.Asp100=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD247	103	R	R	sinónima	Identidad intermedia		Immunodeficiency 25	2840093	NM_198053.3(CD247):c.309G>A (p.Arg103=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	96	Y	Y	sinónima	Completamente conservada		Immunodeficiency 18	2856311	NM_000733.4(CD3E):c.288T>C (p.Tyr96=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	74	N	N	sinónima	Identidad alta		Immunodeficiency 19	2845934	NM_000732.6(CD3D):c.222T>C (p.Asn74=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD247	116	K	K	sinónima	Completamente conservada		Immunodeficiency 25	2845215	NM_198053.3(CD247):c.348A>G (p.Lys116=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	94	G	G	sinónima	Completamente conservada		Immunodeficiency 18	2845278	NM_000733.4(CD3E):c.282T>G (p.Gly94=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3G	58	D	D	sinónima	Completamente conservada		Combined immunodeficiency due to CD3gamma deficiency	2848491	NM_000073.3(CD3G):c.174T>C (p.Asp58=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	143	G	G	sinónima	Completamente conservada		Immunodeficiency 18	2861545	NM_000733.4(CD3E):c.429C>A (p.Gly143=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	16	L	L	sinónima	Completamente conservada		Immunodeficiency 19	2860774	NM_000732.6(CD3D):c.48C>T (p.Leu16=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	36	N	N	sinónima	Identidad baja		Immunodeficiency 19	2865305	NM_000732.6(CD3D):c.108T>C (p.Asn36=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	53	S	S	sinónima	Identidad baja		Immunodeficiency 19	2881716	NM_000732.6(CD3D):c.159A>T (p.Ser53=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	63	D	D	sinónima	Identidad alta		Immunodeficiency 18	2875694	NM_000733.4(CD3E):c.189T>C (p.Asp63=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD247	2	K	K	sinónima	Cobertura incompleta		Immunodeficiency 25	2892432	NM_198053.3(CD247):c.6G>A (p.Lys2=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	159	Q	Q	sinónima	Completamente conservada		Immunodeficiency 19	2893415	NM_000732.6(CD3D):c.477G>A (p.Gln159=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	5	T	T	sinónima	Identidad baja		Immunodeficiency 18	2899332	NM_000733.4(CD3E):c.15T>C (p.Thr5=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	173	R	R	sinónima	Completamente conservada		Immunodeficiency 18	2902865	NM_000733.4(CD3E):c.517A>C (p.Arg173=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	67	G	G	sinónima	Identidad baja		Immunodeficiency 18	2901635	NM_000733.4(CD3E):c.201C>T (p.Gly67=)	Likely benign	criteria provided, multiple submitters, no conflicts	2	Coincide
+Negativo	CD247	5	A	A	sinónima	Cobertura incompleta		Immunodeficiency 25	2902914	NM_198053.3(CD247):c.15G>T (p.Ala5=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	148	V	V	sinónima	Identidad alta		Immunodeficiency 19	2912701	NM_000732.6(CD3D):c.444C>G (p.Val148=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	145	L	L	sinónima	Completamente conservada		Immunodeficiency 18	2909719	NM_000733.4(CD3E):c.435G>A (p.Leu145=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	127	G	G	sinónima	Completamente conservada		Immunodeficiency 19	2966146	NM_000732.6(CD3D):c.381A>C (p.Gly127=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	139	C	C	sinónima	Completamente conservada		Immunodeficiency 18	2967725	NM_000733.4(CD3E):c.417C>T (p.Cys139=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	109	V	V	sinónima	Identidad intermedia		Immunodeficiency 19	2960765	NM_000732.6(CD3D):c.327C>T (p.Val109=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	160	Y	Y	sinónima	Completamente conservada		Immunodeficiency 19	2962597	NM_000732.6(CD3D):c.480C>T (p.Tyr160=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	117	L	L	sinónima	Completamente conservada		Immunodeficiency 19	2960196	NM_000732.6(CD3D):c.351C>T (p.Leu117=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	95	Y	Y	sinónima	Completamente conservada		Immunodeficiency 18	2963757	NM_000733.4(CD3E):c.285T>C (p.Tyr95=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	70	E	E	sinónima	Identidad baja		Immunodeficiency 18	2973170	NM_000733.4(CD3E):c.210G>A (p.Glu70=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	120	E	E	sinónima	Identidad intermedia		Immunodeficiency 18	2974433	NM_000733.4(CD3E):c.360G>A (p.Glu120=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	5	T	T	sinónima	Identidad baja		Immunodeficiency 18	2983402	NM_000733.4(CD3E):c.15T>G (p.Thr5=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	198	L	L	sinónima	Completamente conservada		Immunodeficiency 18	2991683	NM_000733.4(CD3E):c.592C>T (p.Leu198=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	17	S	S	sinónima	Identidad intermedia		Immunodeficiency 19	2982303	NM_000732.6(CD3D):c.51G>C (p.Ser17=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	75	G	G	sinónima	Identidad intermedia		Immunodeficiency 19	3000531	NM_000732.6(CD3D):c.225G>A (p.Gly75=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	90	L	L	sinónima	Identidad intermedia		Immunodeficiency 18	2999914	NM_000733.4(CD3E):c.268T>C (p.Leu90=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	10	L	L	sinónima	Completamente conservada		Immunodeficiency 18	3002893	NM_000733.4(CD3E):c.30G>T (p.Leu10=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD247	149	T	T	sinónima	Completamente conservada		Immunodeficiency 25	3010713	NM_198053.3(CD247):c.447C>T (p.Thr149=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	13	C	C	sinónima	Identidad intermedia		Immunodeficiency 18	3009432	NM_000733.4(CD3E):c.39C>T (p.Cys13=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	57	I	I	sinónima	Identidad intermedia		Immunodeficiency 18	3011383	NM_000733.4(CD3E):c.171A>C (p.Ile57=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	5	T	M	missense	Identidad baja		Inborn genetic diseases	3140578	NM_000732.6(CD3D):c.14C>T (p.Thr5Met)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3G	150	K	K	sinónima	Completamente conservada		Combined immunodeficiency due to CD3gamma deficiency	3605020	NM_000073.3(CD3G):c.450G>A (p.Lys150=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	2	Q	Q	sinónima	Identidad alta		Immunodeficiency 18	3637438	NM_000733.4(CD3E):c.6G>A (p.Gln2=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	53	P	P	sinónima	Identidad baja		Immunodeficiency 18	3639429	NM_000733.4(CD3E):c.159T>A (p.Pro53=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	60	L	L	sinónima	Completamente conservada		Immunodeficiency 19	3640767	NM_000732.6(CD3D):c.180G>A (p.Leu60=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	46	G	G	sinónima	Completamente conservada		Immunodeficiency 19	3654958	NM_000732.6(CD3D):c.138A>G (p.Gly46=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	35	P	P	sinónima	Identidad baja		Immunodeficiency 18	3656958	NM_000733.4(CD3E):c.105A>G (p.Pro35=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	115	T	T	sinónima	Completamente conservada		Immunodeficiency 19	3674913	NM_000732.6(CD3D):c.345T>C (p.Thr115=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD247	137	G	G	sinónima	Completamente conservada		Immunodeficiency 25	3690142	NM_198053.3(CD247):c.411G>A (p.Gly137=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	157	A	A	sinónima	Completamente conservada		Immunodeficiency 18	3691055	NM_000733.4(CD3E):c.471C>A (p.Ala157=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	60	L	L	sinónima	Completamente conservada		Immunodeficiency 19	3699321	NM_000732.6(CD3D):c.178C>T (p.Leu60=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3G	143	R	R	sinónima	Completamente conservada		Combined immunodeficiency due to CD3gamma deficiency	3704059	NM_000073.3(CD3G):c.429C>G (p.Arg143=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD247	153	Y	Y	sinónima	Completamente conservada		Immunodeficiency 25	3716617	NM_198053.3(CD247):c.459C>T (p.Tyr153=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	162	V	V	sinónima	Identidad alta		Immunodeficiency 18	3722195	NM_000733.4(CD3E):c.486G>C (p.Val162=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3D	4	S	S	sinónima	Identidad intermedia		Immunodeficiency 19	4696463	NM_000732.6(CD3D):c.12C>T (p.Ser4=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD247	110	L	L	sinónima	Identidad alta		Immunodeficiency 25	4703499	NM_198053.3(CD247):c.330G>A (p.Leu110=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD247	75	L	L	sinónima	Completamente conservada		Immunodeficiency 25	4708915	NM_198053.3(CD247):c.225C>T (p.Leu75=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3G	15	I	I	sinónima	Identidad baja		Combined immunodeficiency due to CD3gamma deficiency	4720195	NM_000073.3(CD3G):c.45T>A (p.Ile15=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD247	33	Y	Y	sinónima	Completamente conservada		Immunodeficiency 25	4721831	NM_198053.3(CD247):c.99C>T (p.Tyr33=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3G	156	N	N	sinónima	Completamente conservada		Combined immunodeficiency due to CD3gamma deficiency	4725672	NM_000073.3(CD3G):c.468T>C (p.Asn156=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3G	180	R	R	sinónima	Cobertura incompleta		Combined immunodeficiency due to CD3gamma deficiency	4743761	NM_000073.3(CD3G):c.540G>A (p.Arg180=)	Likely benign	criteria provided, multiple submitters, no conflicts	2	Coincide
+Negativo	CD3E	186	P	P	sinónima	Completamente conservada		Immunodeficiency 18	4739608	NM_000733.4(CD3E):c.558A>G (p.Pro186=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3G	7	L	L	sinónima	Completamente conservada		Combined immunodeficiency due to CD3gamma deficiency	4762663	NM_000073.3(CD3G):c.21G>T (p.Leu7=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD247	89	R	R	sinónima	Identidad intermedia		Immunodeficiency 25	4763615	NM_198053.3(CD247):c.267A>G (p.Arg89=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	115	R	R	sinónima	Identidad intermedia		Immunodeficiency 18	4781182	NM_000733.4(CD3E):c.345G>A (p.Arg115=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3G	14	I	I	sinónima	Identidad intermedia		Combined immunodeficiency due to CD3gamma deficiency	4797269	NM_000073.3(CD3G):c.42C>T (p.Ile14=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD247	144	G	G	sinónima	Completamente conservada		Immunodeficiency 25	4799389	NM_198053.3(CD247):c.432T>G (p.Gly144=)	Likely benign	criteria provided, single submitter	1	Coincide
+Negativo	CD3E	110	F	F	sinónima	Cobertura incompleta			4914209	NM_000733.4(CD3E):c.330T>C (p.Phe110=)	Likely benign	criteria provided, single submitter	1	Coincide

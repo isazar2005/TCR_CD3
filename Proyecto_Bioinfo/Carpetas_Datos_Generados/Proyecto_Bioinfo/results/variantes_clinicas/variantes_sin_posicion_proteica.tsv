@@ -1,0 +1,23 @@
+Gene	VariationID	Variant	ClinicalSignificance	Protein_position	Functional_region	Overlapping_domains
+CD3E	12744	NM_000733.4(CD3E):c.520+2T>C	Likely pathogenic		No asignable directamente	Sin posición proteica
+CD3G	12754	NC_000011.10:g.118349744_118349760del	Pathogenic		No asignable directamente	Sin posición proteica
+CD3D	180674	NM_000732.6(CD3D):c.274+5G>A	Pathogenic/Likely pathogenic		No asignable directamente	Sin posición proteica
+CD3E	570046	NM_000733.4(CD3E):c.103+1G>T	Likely pathogenic		No asignable directamente	Sin posición proteica
+CD3E	835442	NM_000733.4(CD3E):c.103+1G>A	Likely pathogenic		No asignable directamente	Sin posición proteica
+CD3D	1468778	NM_000732.6(CD3D):c.407-2A>G	Likely pathogenic		No asignable directamente	Sin posición proteica
+CD3D	1508408	NM_000732.6(CD3D):c.407-1G>A	Likely pathogenic		No asignable directamente	Sin posición proteica
+CD3G	1705260	NM_000073.3(CD3G):c.484-1G>A	Likely pathogenic		No asignable directamente	Sin posición proteica
+CD3G	1964376	NM_000073.3(CD3G):c.70_79+5del	Likely pathogenic		No asignable directamente	Sin posición proteica
+CD3E	2700001	NM_000733.4(CD3E):c.353-1G>A	Likely pathogenic		No asignable directamente	Sin posición proteica
+CD3E	2708832	NM_000733.4(CD3E):c.520+1G>A	Likely pathogenic		No asignable directamente	Sin posición proteica
+CD3E	2735762	NM_000733.4(CD3E):c.49+1G>C	Pathogenic		No asignable directamente	Sin posición proteica
+CD3D	2759883	NM_000732.6(CD3D):c.274+2T>C	Likely pathogenic		No asignable directamente	Sin posición proteica
+CD3E	2786487	NM_000733.4(CD3E):c.49+1G>A	Pathogenic		No asignable directamente	Sin posición proteica
+CD3D	2810710	NM_000732.6(CD3D):c.406+1G>T	Likely pathogenic		No asignable directamente	Sin posición proteica
+CD3D	3599120	NM_000732.6(CD3D):c.450+1G>A	Likely pathogenic		No asignable directamente	Sin posición proteica
+CD3G	3599122	NM_000073.3(CD3G):c.55+1G>T	Likely pathogenic		No asignable directamente	Sin posición proteica
+CD3G	3599123	NM_000073.3(CD3G):c.56-1G>A	Likely pathogenic		No asignable directamente	Sin posición proteica
+CD3E	3635757	NM_000733.4(CD3E):c.86-1G>A	Likely pathogenic		No asignable directamente	Sin posición proteica
+CD3G	4709890	NM_000073.3(CD3G):c.80-1G>C	Pathogenic		No asignable directamente	Sin posición proteica
+CD3G	4738867	NM_000073.3(CD3G):c.79+1G>A	Likely pathogenic		No asignable directamente	Sin posición proteica
+CD3G	4845742	NM_000073.3(CD3G):c.56-2del	Likely pathogenic		No asignable directamente	Sin posición proteica

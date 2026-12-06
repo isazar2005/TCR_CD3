@@ -1,0 +1,42 @@
+Clasificacion	Gen	Tipo	Cantidad
+Patogenicas	CD247	Duplication	2
+Patogenicas	CD3E	Deletion	4
+Patogenicas	CD3D	Duplication	2
+Patogenicas	CD3D	single nucleotide variant	11
+Patogenicas	CD247	single nucleotide variant	5
+Patogenicas	CD247	Inversion	1
+Patogenicas	CD3E	Duplication	1
+Patogenicas	CD3D	Deletion	4
+Patogenicas	CD3G	Duplication	1
+Patogenicas	CD3E	Microsatellite	1
+Patogenicas	CD247	Indel	1
+Patogenicas	CD3E	single nucleotide variant	14
+Patogenicas	CD3G	Microsatellite	1
+Patogenicas	CD3G	Deletion	4
+Patogenicas	CD3G	single nucleotide variant	16
+Benignas	CD3E	Deletion	5
+Benignas	CD3D	Duplication	1
+Benignas	CD3D	single nucleotide variant	110
+Benignas	CD247	Microsatellite	1
+Benignas	CD247	single nucleotide variant	122
+Benignas	CD3G	Indel	1
+Benignas	CD3E	Duplication	5
+Benignas	CD3D	Deletion	2
+Benignas	CD3E	Microsatellite	3
+Benignas	CD3D	Microsatellite	7
+Benignas	CD3E	single nucleotide variant	168
+Benignas	CD247	Deletion	3
+Benignas	CD3G	Deletion	4
+Benignas	CD3G	single nucleotide variant	68
+VUS	CD3E	Deletion	4
+VUS	CD3D	Indel	1
+VUS	CD3D	single nucleotide variant	78
+VUS	CD247	Microsatellite	1
+VUS	CD247	single nucleotide variant	69
+VUS	CD3G	Indel	2
+VUS	CD3E	Duplication	3
+VUS	CD3D	Deletion	3
+VUS	CD3G	Duplication	1
+VUS	CD3E	single nucleotide variant	79
+VUS	CD3G	Deletion	1
+VUS	CD3G	single nucleotide variant	65

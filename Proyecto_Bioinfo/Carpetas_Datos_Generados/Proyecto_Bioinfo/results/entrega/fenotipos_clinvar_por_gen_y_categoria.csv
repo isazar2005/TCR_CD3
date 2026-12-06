@@ -1,0 +1,42 @@
+﻿Categoria_clinica;Gen;Fenotipo_ClinVar;Numero_variantes_unicas
+Patogénicas;CD3D;Immunodeficiency 19;16
+Patogénicas;CD3D;CD3D-related disorder;2
+Patogénicas;CD3D;Severe combined immunodeficiency disease;1
+Patogénicas;CD3E;Immunodeficiency 18;18
+Patogénicas;CD3E;Immunodeficiency 18, severe combined immunodeficiency variant;1
+Patogénicas;CD3E;Severe combined immunodeficiency disease;1
+Patogénicas;CD3G;Combined immunodeficiency due to CD3gamma deficiency;20
+Patogénicas;CD3G;CD3G-related disorder;3
+Patogénicas;CD3G;Severe combined immunodeficiency disease;4
+Patogénicas;CD247;Immunodeficiency 25;8
+Patogénicas;CD247;CD247-related disorder;3
+Patogénicas;CD247;Adrenocortical carcinoma, hereditary;1
+Patogénicas;CD247;Cervical cancer;1
+Patogénicas;CD247;Severe combined immunodeficiency disease;1
+VUS;CD3D;Immunodeficiency 19;70
+VUS;CD3D;Inborn genetic diseases;23
+VUS;CD3E;Immunodeficiency 18;67
+VUS;CD3E;Inborn genetic diseases;21
+VUS;CD3E;Severe combined immunodeficiency disease;2
+VUS;CD3E;CD3E-related disorder;1
+VUS;CD3G;Combined immunodeficiency due to CD3gamma deficiency;58
+VUS;CD247;Immunodeficiency 25;54
+VUS;CD247;CD247-related disorder;1
+Benignas;CD3D;Immunodeficiency 19;107
+Benignas;CD3D;Immunodeficiency 104;1
+Benignas;CD3D;Inborn genetic diseases;2
+Benignas;CD3E;Immunodeficiency 18;160
+Benignas;CD3E;CD3E-related disorder;2
+Benignas;CD3E;Lung cancer;1
+Benignas;CD3E;Malignant tumor of esophagus;1
+Benignas;CD3E;Severe combined immunodeficiency disease;1
+Benignas;CD3E;Thymoma;1
+Benignas;CD3E;Uterine corpus endometrial carcinoma;1
+Benignas;CD3G;Combined immunodeficiency due to CD3gamma deficiency;71
+Benignas;CD3G;Acute myeloid leukemia;1
+Benignas;CD3G;Ovarian serous cystadenocarcinoma;1
+Benignas;CD247;Immunodeficiency 25;99
+Benignas;CD247;CD247-related disorder;1
+Benignas;CD247;EBV-positive nodal T- and NK-cell lymphoma;1
+Benignas;CD247;Nonpapillary renal cell carcinoma;1
+Benignas;CD247;Thyroid cancer, nonmedullary, 1;1
