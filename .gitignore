@@ -33,3 +33,6 @@ desktop.ini
 # --- Copias de descargas (wget agrega .1, .2... si el archivo ya existe) ---
 *.gz.*
 **/datos_crudos/
+
+/datos_crudos/variant_summary.txt.gz
+/ensembl-vep/

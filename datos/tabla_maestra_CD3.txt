@@ -1,0 +1,940 @@
+GeneSymbol	VariationID	Type	Name	ClinicalSignificance	Assembly
+CD3E	12744	single nucleotide variant	NM_000733.4(CD3E):c.520+2T>C	Likely pathogenic	GRCh37
+CD3E	12745	single nucleotide variant	NM_000733.4(CD3E):c.176G>A (p.Trp59Ter)	Pathogenic	GRCh37
+CD3E	12746	Deletion	NM_000733.4(CD3E):c.128_129del (p.Thr43fs)	Pathogenic	GRCh37
+CD3D	12747	single nucleotide variant	NM_000732.6(CD3D):c.202C>T (p.Arg68Ter)	Pathogenic	GRCh37
+CD3D	12748	single nucleotide variant	NM_000732.6(CD3D):c.279C>A (p.Cys93Ter)	Pathogenic	GRCh37
+CD247	12749	single nucleotide variant	NM_198053.3(CD247):c.208C>T (p.Gln70Ter)	Pathogenic	GRCh37
+CD247	12750	Inversion	NM_198053.3(CD247):c.208_209inv (p.Gln70Trp)	Pathogenic	GRCh37
+CD247	12751	single nucleotide variant	NM_198053.3(CD247):c.209A>T (p.Gln70Leu)	Pathogenic	GRCh37
+CD247	12752	Indel	NM_198053.3(CD247):c.208_210delinsTAT (p.Gln70Tyr)	Pathogenic	GRCh37
+CD3G	12753	single nucleotide variant	NM_000073.3(CD3G):c.1A>G (p.Met1Val)	Pathogenic/Likely pathogenic	GRCh37
+CD3G	12754	Deletion	NC_000011.10:g.118349744_118349760del	Pathogenic	GRCh37
+CD3D	35805	single nucleotide variant	NM_000732.6(CD3D):c.450+6C>T	Conflicting classifications of pathogenicity	GRCh37
+CD3E	35806	single nucleotide variant	NM_000733.4(CD3E):c.498G>A (p.Ala166=)	Benign/Likely benign	GRCh37
+CD3E	35807	single nucleotide variant	NM_000733.4(CD3E):c.507C>T (p.Gly169=)	Benign/Likely benign	GRCh37
+CD3E	35808	Deletion	NM_000733.4(CD3E):c.567+65_567+66del	Uncertain significance	GRCh37
+CD3E	35809	Deletion	NM_000733.4(CD3E):c.70+4del	Uncertain significance	GRCh37
+CD3E	35810	Duplication	NM_000733.4(CD3E):c.*98_*101dup	Uncertain significance	GRCh37
+CD3G	100626	single nucleotide variant	NM_000073.3(CD3G):c.205A>T (p.Lys69Ter)	Pathogenic	GRCh37
+CD3D	136688	single nucleotide variant	NM_000732.6(CD3D):c.406+18G>A	Benign	GRCh37
+CD3E	136689	single nucleotide variant	NM_000733.4(CD3E):c.104-17C>T	Benign	GRCh37
+CD3E	136690	single nucleotide variant	NM_000733.4(CD3E):c.216T>C (p.Asp72=)	Benign	GRCh37
+CD247	162005	single nucleotide variant	NM_198053.3(CD247):c.2T>C (p.Met1Thr)	Pathogenic	GRCh37
+CD3D	180674	single nucleotide variant	NM_000732.6(CD3D):c.274+5G>A	Pathogenic/Likely pathogenic	GRCh37
+CD247	190989	single nucleotide variant	NM_198053.3(CD247):c.58+8C>T	Conflicting classifications of pathogenicity	GRCh37
+CD3D	252496	single nucleotide variant	NM_000732.6(CD3D):c.62C>A (p.Pro21His)	Uncertain significance	GRCh37
+CD247	279740	single nucleotide variant	NM_198053.3(CD247):c.162+6T>C	Uncertain significance	GRCh37
+CD3E	302658	single nucleotide variant	NM_000733.4(CD3E):c.-73T>C	Uncertain significance	GRCh37
+CD3E	302661	single nucleotide variant	NM_000733.4(CD3E):c.103C>T (p.Pro35Ser)	Benign/Likely benign	GRCh37
+CD3D	302676	single nucleotide variant	NM_000732.6(CD3D):c.-93C>T	Uncertain significance	GRCh37
+CD3G	302680	single nucleotide variant	NM_000073.3(CD3G):c.32T>C (p.Ile11Thr)	Uncertain significance	GRCh37
+CD3G	302681	single nucleotide variant	NM_000073.3(CD3G):c.158T>C (p.Ile53Thr)	Conflicting classifications of pathogenicity	GRCh37
+CD3G	302684	single nucleotide variant	NM_000073.3(CD3G):c.390T>C (p.Ala130=)	Benign/Likely benign	GRCh37
+CD3G	302691	single nucleotide variant	NM_000073.3(CD3G):c.*450T>G	Uncertain significance	GRCh37
+CD3E	302657	single nucleotide variant	NM_000733.3(CD3E):c.-112G>A	Benign	GRCh37
+CD3E	302660	single nucleotide variant	NM_000733.4(CD3E):c.73A>G (p.Asn25Asp)	Uncertain significance	GRCh37
+CD3E	302666	single nucleotide variant	NM_000733.4(CD3E):c.*55C>A	Benign	GRCh37
+CD3D	302671	single nucleotide variant	NM_000732.6(CD3D):c.274+4C>T	Uncertain significance	GRCh37
+CD3D	302675	single nucleotide variant	NM_000732.6(CD3D):c.-46T>C	Uncertain significance	GRCh37
+CD3G	302682	single nucleotide variant	NM_000073.3(CD3G):c.307+13C>T	Likely benign	GRCh37
+CD3G	302688	single nucleotide variant	NM_000073.3(CD3G):c.*244A>G	Benign	GRCh37
+CD3G	302694	single nucleotide variant	NM_000073.3(CD3G):c.*500G>A	Uncertain significance	GRCh37
+CD3E	302662	single nucleotide variant	NM_000733.4(CD3E):c.211G>C (p.Asp71His)	Conflicting classifications of pathogenicity	GRCh37
+CD3E	302663	single nucleotide variant	NM_000733.4(CD3E):c.458A>C (p.Lys153Thr)	Uncertain significance	GRCh37
+CD3E	302667	single nucleotide variant	NM_000733.4(CD3E):c.*441C>T	Uncertain significance	GRCh37
+CD3D	302670	single nucleotide variant	NM_000732.6(CD3D):c.510C>T (p.Asn170=)	Conflicting classifications of pathogenicity	GRCh37
+CD3D	302674	single nucleotide variant	NM_000732.6(CD3D):c.-44G>A	Uncertain significance	GRCh37
+CD3G	302686	single nucleotide variant	NM_000073.3(CD3G):c.511T>C (p.Tyr171His)	Conflicting classifications of pathogenicity	GRCh37
+CD3G	302687	single nucleotide variant	NM_000073.3(CD3G):c.*112C>T	Uncertain significance	GRCh37
+CD3G	302690	Duplication	NM_000073.3(CD3G):c.*450dup	Uncertain significance	GRCh37
+CD3G	302693	single nucleotide variant	NM_000073.3(CD3G):c.*453G>T	Benign	GRCh37
+CD3E	302656	single nucleotide variant	NM_000733.3(CD3E):c.-166G>A	Uncertain significance	GRCh37
+CD3E	302659	single nucleotide variant	NM_000733.4(CD3E):c.54C>T (p.Gly18=)	Benign	GRCh37
+CD3E	302664	single nucleotide variant	NM_000733.4(CD3E):c.580G>A (p.Gly194Ser)	Uncertain significance	GRCh37
+CD3E	302665	single nucleotide variant	NM_000733.4(CD3E):c.*48C>A	Benign	GRCh37
+CD3E	302668	single nucleotide variant	NM_000733.4(CD3E):c.*535C>G	Uncertain significance	GRCh37
+CD3D	302669	single nucleotide variant	NM_000732.6(CD3D):c.*59C>T	Benign	GRCh37
+CD3D	302672	single nucleotide variant	NM_000732.6(CD3D):c.121A>G (p.Ile41Val)	Uncertain significance	GRCh37
+CD3D	302677	single nucleotide variant	NM_000732.4(CD3D):c.-128G>T	Uncertain significance	GRCh37
+CD3G	302679	single nucleotide variant	NM_000073.3(CD3G):c.-17G>T	Conflicting classifications of pathogenicity	GRCh37
+CD3G	302683	single nucleotide variant	NM_000073.3(CD3G):c.308-4A>G	Conflicting classifications of pathogenicity	GRCh37
+CD3G	302685	single nucleotide variant	NM_000073.3(CD3G):c.391G>T (p.Val131Phe)	Benign/Likely benign	GRCh37
+CD3G	302689	single nucleotide variant	NM_000073.3(CD3G):c.*308G>A	Uncertain significance	GRCh37
+CD3D	389289	single nucleotide variant	NM_000732.6(CD3D):c.411C>T (p.Ala137=)	Likely benign	GRCh37
+CD247	419227	single nucleotide variant	NM_198053.3(CD247):c.301C>T (p.Gln101Ter)	Pathogenic/Likely pathogenic	GRCh37
+CD3D	420806	single nucleotide variant	NM_000732.6(CD3D):c.416C>T (p.Thr139Ile)	Uncertain significance	GRCh37
+CD3E	426577	single nucleotide variant	NM_000733.4(CD3E):c.55G>A (p.Val19Ile)	Conflicting classifications of pathogenicity	GRCh37
+CD3G	445361	single nucleotide variant	NM_000073.3(CD3G):c.439+12C>T	Conflicting classifications of pathogenicity	GRCh37
+CD247	450604	single nucleotide variant	NM_198053.3(CD247):c.356T>C (p.Met119Thr)	Uncertain significance	GRCh37
+CD247	466358	single nucleotide variant	NM_198053.3(CD247):c.427C>T (p.Gln143Ter)	Uncertain significance	GRCh37
+CD247	466354	single nucleotide variant	NM_198053.3(CD247):c.249C>T (p.Tyr83=)	Benign/Likely benign	GRCh37
+CD247	466353	single nucleotide variant	NM_198053.3(CD247):c.246G>A (p.Glu82=)	Benign	GRCh37
+CD247	466357	single nucleotide variant	NM_198053.3(CD247):c.39G>A (p.Gln13=)	Likely benign	GRCh37
+CD247	466355	single nucleotide variant	NM_198053.3(CD247):c.27G>A (p.Ala9=)	Likely benign	GRCh37
+CD247	466356	single nucleotide variant	NM_198053.3(CD247):c.300+8T>A	Benign	GRCh37
+CD247	466352	single nucleotide variant	NM_198053.3(CD247):c.177A>G (p.Ala59=)	Benign/Likely benign	GRCh37
+CD3E	474802	single nucleotide variant	NM_000733.4(CD3E):c.323C>T (p.Ala108Val)	Benign	GRCh37
+CD3G	474801	single nucleotide variant	NM_000073.3(CD3G):c.79+10A>G	Conflicting classifications of pathogenicity	GRCh37
+CD3G	474799	Indel	NM_000073.3(CD3G):c.390_391delinsCT (p.Val131Phe)	Benign	GRCh37
+CD3D	474829	single nucleotide variant	NM_000732.6(CD3D):c.463C>T (p.Arg155Ter)	Uncertain significance	GRCh37
+CD3G	474800	single nucleotide variant	NM_000073.3(CD3G):c.64G>A (p.Ala22Thr)	Benign/Likely benign	GRCh37
+CD3E	496074	single nucleotide variant	NM_000733.4(CD3E):c.470C>T (p.Ala157Val)	Conflicting classifications of pathogenicity	GRCh37
+CD3D	506971	single nucleotide variant	NM_000732.6(CD3D):c.56-17T>C	Benign/Likely benign	GRCh37
+CD3D	518236	single nucleotide variant	NM_000732.6(CD3D):c.451-18T>G	Benign	GRCh37
+CD247	534697	single nucleotide variant	NM_198053.3(CD247):c.294A>G (p.Gly98=)	Likely benign	GRCh37
+CD247	534699	single nucleotide variant	NM_198053.3(CD247):c.411G>C (p.Gly137=)	Likely benign	GRCh37
+CD247	534695	Duplication	NM_198053.3(CD247):c.51dup (p.Ile18fs)	Pathogenic/Likely pathogenic	GRCh37
+CD247	534698	single nucleotide variant	NM_198053.3(CD247):c.15G>A (p.Ala5=)	Likely benign	GRCh37
+CD247	534696	single nucleotide variant	NM_198053.3(CD247):c.462C>T (p.Asp154=)	Likely benign	GRCh37
+CD3D	541675	single nucleotide variant	NM_000732.6(CD3D):c.274+8C>T	Likely benign	GRCh37
+CD3D	541672	single nucleotide variant	NM_000732.6(CD3D):c.76A>G (p.Ile26Val)	Uncertain significance	GRCh37
+CD3G	541653	single nucleotide variant	NM_000073.3(CD3G):c.170A>C (p.Lys57Thr)	Uncertain significance	GRCh37
+CD3G	541654	Deletion	NM_000073.3(CD3G):c.213del (p.Lys71fs)	Pathogenic/Likely pathogenic	GRCh37
+CD3E	541658	single nucleotide variant	NM_000733.4(CD3E):c.49+3G>A	Conflicting classifications of pathogenicity	GRCh37
+CD3D	541671	single nucleotide variant	NM_000732.6(CD3D):c.52C>A (p.Gln18Lys)	Likely benign	GRCh37
+CD3G	541656	single nucleotide variant	NM_000073.3(CD3G):c.56G>A (p.Gly19Asp)	Conflicting classifications of pathogenicity	GRCh37
+CD3G	541655	single nucleotide variant	NM_000073.3(CD3G):c.496C>A (p.Arg166=)	Conflicting classifications of pathogenicity	GRCh37
+CD3E	541657	single nucleotide variant	NM_000733.4(CD3E):c.353-5C>A	Conflicting classifications of pathogenicity	GRCh37
+CD3D	541673	single nucleotide variant	NM_000732.6(CD3D):c.418C>A (p.Gln140Lys)	Uncertain significance	GRCh37
+CD3D	541674	single nucleotide variant	NM_000732.6(CD3D):c.244A>G (p.Lys82Glu)	Uncertain significance	GRCh37
+CD247	581037	single nucleotide variant	NM_198053.3(CD247):c.250G>C (p.Asp84His)	Uncertain significance	GRCh37
+CD247	575487	single nucleotide variant	NM_198053.3(CD247):c.128G>T (p.Gly43Val)	Uncertain significance	GRCh37
+CD247	575904	single nucleotide variant	NM_198053.3(CD247):c.394C>T (p.Arg132Cys)	Uncertain significance	GRCh37
+CD3E	569657	single nucleotide variant	NM_000733.4(CD3E):c.567+10G>T	Likely benign	GRCh37
+CD3G	580586	Duplication	NM_000073.3(CD3G):c.213dup (p.Trp72fs)	Pathogenic/Likely pathogenic	GRCh37
+CD3G	572829	single nucleotide variant	NM_000073.3(CD3G):c.187G>A (p.Gly63Ser)	Conflicting classifications of pathogenicity	GRCh37
+CD3G	580921	single nucleotide variant	NM_000073.3(CD3G):c.33C>G (p.Ile11Met)	Conflicting classifications of pathogenicity	GRCh37
+CD3E	570046	single nucleotide variant	NM_000733.4(CD3E):c.103+1G>T	Likely pathogenic	GRCh37
+CD247	626075	single nucleotide variant	NM_198053.3(CD247):c.491G>A (p.Arg164His)	Uncertain significance	GRCh37
+CD3E	632739	single nucleotide variant	NM_000733.4(CD3E):c.281G>C (p.Gly94Ala)	Uncertain significance	GRCh37
+CD3D	636432	single nucleotide variant	NM_000732.6(CD3D):c.386A>G (p.Glu129Gly)	Uncertain significance	GRCh37
+CD247	644174	single nucleotide variant	NM_198053.3(CD247):c.275G>A (p.Arg92Gln)	Uncertain significance	GRCh37
+CD247	643887	single nucleotide variant	NM_198053.3(CD247):c.263A>G (p.Lys88Arg)	Uncertain significance	GRCh37
+CD3E	646902	single nucleotide variant	NM_000733.4(CD3E):c.298C>A (p.Pro100Thr)	Uncertain significance	GRCh37
+CD3E	645439	single nucleotide variant	NM_000733.4(CD3E):c.499G>A (p.Gly167Ser)	Uncertain significance	GRCh37
+CD3E	646469	single nucleotide variant	NM_000733.4(CD3E):c.575G>A (p.Arg192Gln)	Uncertain significance	GRCh37
+CD3E	652168	single nucleotide variant	NM_000733.4(CD3E):c.617G>A (p.Arg206His)	Uncertain significance	GRCh37
+CD3D	639952	single nucleotide variant	NM_000732.6(CD3D):c.485A>T (p.His162Leu)	Uncertain significance	GRCh37
+CD3D	653087	single nucleotide variant	NM_000732.6(CD3D):c.457C>G (p.Arg153Gly)	Uncertain significance	GRCh37
+CD3D	645619	single nucleotide variant	NM_000732.6(CD3D):c.440A>G (p.Gln147Arg)	Uncertain significance	GRCh37
+CD3D	656796	single nucleotide variant	NM_000732.6(CD3D):c.211T>C (p.Tyr71His)	Uncertain significance	GRCh37
+CD3D	643120	single nucleotide variant	NM_000732.6(CD3D):c.128G>A (p.Trp43Ter)	Pathogenic	GRCh37
+CD3D	658379	single nucleotide variant	NM_000732.6(CD3D):c.60C>G (p.Ser20Arg)	Uncertain significance	GRCh37
+CD3G	649896	single nucleotide variant	NM_000073.3(CD3G):c.36G>A (p.Leu12=)	Conflicting classifications of pathogenicity	GRCh37
+CD3G	643291	single nucleotide variant	NM_000073.3(CD3G):c.40A>G (p.Ile14Val)	Conflicting classifications of pathogenicity	GRCh37
+CD3G	661867	single nucleotide variant	NM_000073.3(CD3G):c.122C>T (p.Ser41Leu)	Uncertain significance	GRCh37
+CD3G	648713	single nucleotide variant	NM_000073.3(CD3G):c.128T>C (p.Leu43Pro)	Uncertain significance	GRCh37
+CD3G	640654	single nucleotide variant	NM_000073.3(CD3G):c.273G>C (p.Gln91His)	Uncertain significance	GRCh37
+CD3G	644192	single nucleotide variant	NM_000073.3(CD3G):c.326A>G (p.Glu109Gly)	Uncertain significance	GRCh37
+CD3G	661539	Indel	NM_000073.3(CD3G):c.389_391delinsTCT (p.Ala130_Val131delinsValPhe)	Uncertain significance	GRCh37
+CD247	665272	single nucleotide variant	NM_198053.3(CD247):c.162+8C>A	Likely benign	GRCh37
+CD247	704386	single nucleotide variant	NM_198053.3(CD247):c.360G>A (p.Ala120=)	Likely benign	GRCh37
+CD247	703238	single nucleotide variant	NM_198053.3(CD247):c.430-6C>T	Likely benign	GRCh37
+CD247	705623	single nucleotide variant	NM_198053.3(CD247):c.337-7T>C	Benign/Likely benign	GRCh37
+CD247	723755	single nucleotide variant	NM_198053.3(CD247):c.100C>T (p.Leu34=)	Benign/Likely benign	GRCh37
+CD3D	722807	single nucleotide variant	NM_000732.6(CD3D):c.30G>T (p.Leu10=)	Likely benign	GRCh37
+CD3E	735308	single nucleotide variant	NM_000733.4(CD3E):c.42C>A (p.Leu14=)	Likely benign	GRCh37
+CD3E	744708	single nucleotide variant	NM_000733.4(CD3E):c.103+10T>C	Conflicting classifications of pathogenicity	GRCh37
+CD3E	739300	single nucleotide variant	NM_000733.4(CD3E):c.567+6G>A	Likely benign	GRCh37
+CD3D	742068	single nucleotide variant	NM_000732.6(CD3D):c.275-5C>T	Likely benign	GRCh37
+CD247	757680	single nucleotide variant	NM_198053.3(CD247):c.414C>T (p.His138=)	Likely benign	GRCh37
+CD247	762586	single nucleotide variant	NM_198053.3(CD247):c.251A>G (p.Asp84Gly)	Likely benign	GRCh37
+CD3E	757751	single nucleotide variant	NM_000733.4(CD3E):c.27T>G (p.Val9=)	Likely benign	GRCh37
+CD3E	755526	single nucleotide variant	NM_000733.4(CD3E):c.51T>G (p.Val17=)	Likely benign	GRCh37
+CD3E	766150	single nucleotide variant	NM_000733.4(CD3E):c.324G>A (p.Ala108=)	Likely benign	GRCh37
+CD3E	763727	single nucleotide variant	NM_000733.4(CD3E):c.480G>A (p.Lys160=)	Likely benign	GRCh37
+CD3D	764400	single nucleotide variant	NM_000732.6(CD3D):c.390T>C (p.Thr130=)	Likely benign	GRCh37
+CD3D	763721	single nucleotide variant	NM_000732.6(CD3D):c.360G>A (p.Leu120=)	Likely benign	GRCh37
+CD3D	755525	single nucleotide variant	NM_000732.6(CD3D):c.309C>T (p.Thr103=)	Likely benign	GRCh37
+CD3D	761076	single nucleotide variant	NM_000732.6(CD3D):c.202C>A (p.Arg68=)	Likely benign	GRCh37
+CD3G	756049	single nucleotide variant	NM_000073.3(CD3G):c.417G>A (p.Gln139=)	Likely benign	GRCh37
+CD3E	792968	single nucleotide variant	NM_000733.4(CD3E):c.297C>T (p.Tyr99=)	Likely benign	GRCh37
+CD3G	796059	single nucleotide variant	NM_000073.3(CD3G):c.219T>C (p.Asn73=)	Likely benign	GRCh37
+CD247	799755	Deletion	NM_198053.3(CD247):c.394-8_394-5del	Likely benign	GRCh37
+CD3G	794659	single nucleotide variant	NM_000073.3(CD3G):c.56-5T>C	Likely benign	GRCh37
+CD247	835176	single nucleotide variant	NM_198053.3(CD247):c.112A>G (p.Ile38Val)	Uncertain significance	GRCh37
+CD247	863731	single nucleotide variant	NM_198053.3(CD247):c.37C>A (p.Gln13Lys)	Uncertain significance	GRCh37
+CD3E	841090	single nucleotide variant	NM_000733.4(CD3E):c.17A>C (p.His6Pro)	Uncertain significance	GRCh37
+CD3E	838943	single nucleotide variant	NM_000733.4(CD3E):c.202G>A (p.Gly68Ser)	Uncertain significance	GRCh37
+CD3E	847887	Deletion	NM_000733.4(CD3E):c.261_262del (p.Ser88fs)	Pathogenic	GRCh37
+CD3E	862305	single nucleotide variant	NM_000733.4(CD3E):c.292T>C (p.Cys98Arg)	Uncertain significance	GRCh37
+CD3E	860753	single nucleotide variant	NM_000733.4(CD3E):c.360G>C (p.Glu120Asp)	Uncertain significance	GRCh37
+CD3E	847888	single nucleotide variant	NM_000733.4(CD3E):c.490C>T (p.Arg164Ter)	Pathogenic	GRCh37
+CD3E	856082	single nucleotide variant	NM_000733.4(CD3E):c.500G>T (p.Gly167Val)	Uncertain significance	GRCh37
+CD3E	855359	Deletion	NM_000733.4(CD3E):c.530del (p.Lys177fs)	Uncertain significance	GRCh37
+CD3D	849523	single nucleotide variant	NM_000732.6(CD3D):c.455T>C (p.Leu152Pro)	Uncertain significance	GRCh37
+CD3D	846720	single nucleotide variant	NM_000732.6(CD3D):c.403G>A (p.Gly135Arg)	Uncertain significance	GRCh37
+CD3D	840028	single nucleotide variant	NM_000732.6(CD3D):c.317G>A (p.Gly106Asp)	Uncertain significance	GRCh37
+CD3D	844932	single nucleotide variant	NM_000732.6(CD3D):c.262G>A (p.Val88Ile)	Uncertain significance	GRCh37
+CD3D	842296	single nucleotide variant	NM_000732.6(CD3D):c.247G>A (p.Glu83Lys)	Uncertain significance	GRCh37
+CD3D	845145	single nucleotide variant	NM_000732.6(CD3D):c.114T>A (p.Asn38Lys)	Uncertain significance	GRCh37
+CD3D	848861	single nucleotide variant	NM_000732.6(CD3D):c.112A>G (p.Asn38Asp)	Uncertain significance	GRCh37
+CD3G	845191	single nucleotide variant	NM_000073.3(CD3G):c.37G>A (p.Ala13Thr)	Uncertain significance	GRCh37
+CD3G	849416	single nucleotide variant	NM_000073.3(CD3G):c.353T>C (p.Phe118Ser)	Uncertain significance	GRCh37
+CD247	845328	single nucleotide variant	NM_198053.3(CD247):c.337-6C>A	Likely benign	GRCh37
+CD3E	835442	single nucleotide variant	NM_000733.4(CD3E):c.103+1G>A	Likely pathogenic	GRCh37
+CD3G	863273	single nucleotide variant	NM_000073.3(CD3G):c.79+4G>A	Uncertain significance	GRCh37
+CD3E	877840	single nucleotide variant	NM_000733.4(CD3E):c.82A>C (p.Met28Leu)	Uncertain significance	GRCh37
+CD3E	877842	single nucleotide variant	NM_000733.4(CD3E):c.408G>A (p.Val136=)	Conflicting classifications of pathogenicity	GRCh37
+CD3E	877998	single nucleotide variant	NM_000733.4(CD3E):c.441G>A (p.Leu147=)	Conflicting classifications of pathogenicity	GRCh37
+CD3E	877999	single nucleotide variant	NM_000733.4(CD3E):c.611A>G (p.Gln204Arg)	Uncertain significance	GRCh37
+CD3E	878000	single nucleotide variant	NM_000733.4(CD3E):c.*196C>G	Uncertain significance	GRCh37
+CD3E	879461	single nucleotide variant	NM_000733.4(CD3E):c.*247C>T	Uncertain significance	GRCh37
+CD3E	879462	single nucleotide variant	NM_000733.4(CD3E):c.*311C>T	Uncertain significance	GRCh37
+CD3E	879463	single nucleotide variant	NM_000733.4(CD3E):c.*383C>T	Uncertain significance	GRCh37
+CD3E	879464	single nucleotide variant	NM_000733.4(CD3E):c.*410A>G	Likely benign	GRCh37
+CD3E	879465	single nucleotide variant	NM_000733.4(CD3E):c.*522C>G	Uncertain significance	GRCh37
+CD3E	879466	single nucleotide variant	NM_000733.4(CD3E):c.*557T>C	Uncertain significance	GRCh37
+CD3E	879821	single nucleotide variant	NM_000733.4(CD3E):c.*559G>C	Uncertain significance	GRCh37
+CD3E	879822	single nucleotide variant	NM_000733.4(CD3E):c.*604G>T	Uncertain significance	GRCh37
+CD3D	877885	single nucleotide variant	NM_000732.6(CD3D):c.-8G>A	Uncertain significance	GRCh37
+CD3D	877886	single nucleotide variant	NM_000732.6(CD3D):c.-77G>A	Uncertain significance	GRCh37
+CD3G	878050	single nucleotide variant	NM_000073.3(CD3G):c.243T>C (p.Pro81=)	Conflicting classifications of pathogenicity	GRCh37
+CD3G	879514	single nucleotide variant	NM_000073.3(CD3G):c.467A>G (p.Asn156Ser)	Uncertain significance	GRCh37
+CD3G	879515	single nucleotide variant	NM_000073.3(CD3G):c.*141G>A	Uncertain significance	GRCh37
+CD3G	879516	single nucleotide variant	NM_000073.3(CD3G):c.*216C>A	Uncertain significance	GRCh37
+CD3G	879878	single nucleotide variant	NM_000073.3(CD3G):c.*253G>A	Uncertain significance	GRCh37
+CD3G	879879	single nucleotide variant	NM_000073.3(CD3G):c.*363C>T	Uncertain significance	GRCh37
+CD3G	879880	single nucleotide variant	NM_000073.3(CD3G):c.*426T>G	Uncertain significance	GRCh37
+CD3G	879881	single nucleotide variant	NM_000073.3(CD3G):c.*551C>T	Uncertain significance	GRCh37
+CD3G	877939	single nucleotide variant	NM_000073.3(CD3G):c.*617G>T	Uncertain significance	GRCh37
+CD3G	877940	single nucleotide variant	NM_000073.3(CD3G):c.*650C>T	Uncertain significance	GRCh37
+CD3E	877841	single nucleotide variant	NM_000733.4(CD3E):c.353-11A>T	Benign/Likely benign	GRCh37
+CD3E	879823	single nucleotide variant	NM_000733.3(CD3E):c.*639T>C	Uncertain significance	GRCh37
+CD3D	879824	single nucleotide variant	NM_000732.6(CD3D):c.450+7G>T	Conflicting classifications of pathogenicity	GRCh37
+CD247	947935	single nucleotide variant	NM_198053.3(CD247):c.490C>T (p.Arg164Cys)	Uncertain significance	GRCh37
+CD247	951502	single nucleotide variant	NM_198053.3(CD247):c.359C>T (p.Ala120Val)	Uncertain significance	GRCh37
+CD247	952188	single nucleotide variant	NM_198053.3(CD247):c.300G>A (p.Pro100=)	Uncertain significance	GRCh37
+CD247	946910	single nucleotide variant	NM_198053.3(CD247):c.288G>T (p.Met96Ile)	Uncertain significance	GRCh37
+CD247	947324	single nucleotide variant	NM_198053.3(CD247):c.268C>T (p.Arg90Cys)	Uncertain significance	GRCh37
+CD247	948788	single nucleotide variant	NM_198053.3(CD247):c.235C>G (p.Arg79Gly)	Uncertain significance	GRCh37
+CD247	944598	single nucleotide variant	NM_198053.3(CD247):c.187G>C (p.Ala63Pro)	Uncertain significance	GRCh37
+CD3E	951896	single nucleotide variant	NM_000733.4(CD3E):c.398T>C (p.Ile133Thr)	Uncertain significance	GRCh37
+CD3D	952605	single nucleotide variant	NM_000732.6(CD3D):c.356C>T (p.Ala119Val)	Uncertain significance	GRCh37
+CD3G	950997	single nucleotide variant	NM_000073.3(CD3G):c.11G>T (p.Gly4Val)	Uncertain significance	GRCh37
+CD247	939907	single nucleotide variant	NM_198053.3(CD247):c.495A>C (p.Ter165Tyr)	Uncertain significance	GRCh37
+CD247	937736	single nucleotide variant	NM_198053.3(CD247):c.463G>A (p.Ala155Thr)	Uncertain significance	GRCh37
+CD247	937259	single nucleotide variant	NM_198053.3(CD247):c.386A>G (p.Lys129Arg)	Uncertain significance	GRCh37
+CD247	935817	single nucleotide variant	NM_198053.3(CD247):c.370A>T (p.Ser124Cys)	Uncertain significance	GRCh37
+CD247	935732	single nucleotide variant	NM_198053.3(CD247):c.111A>T (p.Gly37=)	Likely benign	GRCh37
+CD3D	940758	single nucleotide variant	NM_000732.6(CD3D):c.457C>T (p.Arg153Ter)	Conflicting classifications of pathogenicity	GRCh37
+CD3G	937048	single nucleotide variant	NM_000073.3(CD3G):c.223G>A (p.Gly75Arg)	Uncertain significance	GRCh37
+CD3G	949724	Deletion	NM_000073.3(CD3G):c.308-13_308-6del	Likely benign	GRCh37
+CD3D	962292	single nucleotide variant	NM_000732.6(CD3D):c.505C>T (p.Arg169Trp)	Uncertain significance	GRCh37
+CD3E	967299	Deletion	NM_000733.4(CD3E):c.202_228del (p.Gly68_Gly76del)	Uncertain significance	GRCh37
+CD3D	970636	single nucleotide variant	NM_000732.6(CD3D):c.382C>A (p.His128Asn)	Uncertain significance	GRCh37
+CD3G	965164	single nucleotide variant	NM_000073.3(CD3G):c.13A>T (p.Lys5Ter)	Pathogenic	GRCh37
+CD247	953720	single nucleotide variant	NM_198053.3(CD247):c.300+3A>G	Uncertain significance	GRCh37
+CD247	992558	single nucleotide variant	NM_198053.3(CD247):c.398G>A (p.Arg133Gln)	Uncertain significance	GRCh37
+CD247	1005445	single nucleotide variant	NM_198053.3(CD247):c.148T>C (p.Phe50Leu)	Uncertain significance	GRCh37
+CD3G	1010005	single nucleotide variant	NM_000073.3(CD3G):c.437G>C (p.Arg146Thr)	Uncertain significance	GRCh37
+CD247	1025806	single nucleotide variant	NM_198053.3(CD247):c.220-3T>C	Uncertain significance	GRCh37
+CD3E	1023154	single nucleotide variant	NM_000733.4(CD3E):c.469G>T (p.Ala157Ser)	Uncertain significance	GRCh37
+CD3D	1016811	single nucleotide variant	NM_000732.6(CD3D):c.506G>A (p.Arg169Gln)	Uncertain significance	GRCh37
+CD3D	1022082	single nucleotide variant	NM_000732.6(CD3D):c.412G>A (p.Asp138Asn)	Uncertain significance	GRCh37
+CD3D	1020817	single nucleotide variant	NM_000732.6(CD3D):c.187C>T (p.Arg63Cys)	Uncertain significance	GRCh37
+CD3D	1017550	single nucleotide variant	NM_000732.6(CD3D):c.152T>C (p.Leu51Pro)	Uncertain significance	GRCh37
+CD3G	1020660	single nucleotide variant	NM_000073.3(CD3G):c.79+3A>G	Uncertain significance	GRCh37
+CD3E	1032457	single nucleotide variant	NM_000733.4(CD3E):c.221A>C (p.Asn74Thr)	Uncertain significance	GRCh37
+CD247	1035756	single nucleotide variant	NM_198053.3(CD247):c.310A>G (p.Lys104Glu)	Uncertain significance	GRCh37
+CD247	1040612	single nucleotide variant	NM_198053.3(CD247):c.274C>T (p.Arg92Trp)	Uncertain significance	GRCh37
+CD247	1038153	single nucleotide variant	NM_198053.3(CD247):c.250G>T (p.Asp84Tyr)	Uncertain significance	GRCh37
+CD3E	1041496	single nucleotide variant	NM_000733.4(CD3E):c.99G>C (p.Gln33His)	Uncertain significance	GRCh37
+CD3E	1037281	single nucleotide variant	NM_000733.4(CD3E):c.230G>A (p.Ser77Asn)	Uncertain significance	GRCh37
+CD3D	1042647	single nucleotide variant	NM_000732.6(CD3D):c.285C>A (p.Ser95Arg)	Uncertain significance	GRCh37
+CD3D	1037829	single nucleotide variant	NM_000732.6(CD3D):c.126A>G (p.Thr42=)	Likely benign	GRCh37
+CD3D	1043193	single nucleotide variant	NM_000732.6(CD3D):c.77T>C (p.Ile26Thr)	Uncertain significance	GRCh37
+CD3D	1043227	single nucleotide variant	NM_000732.6(CD3D):c.19C>T (p.Leu7Phe)	Uncertain significance	GRCh37
+CD247	1064382	Duplication	NC_000001.10:g.(?_167400898)_(167487722_?)dup	Uncertain significance	GRCh37
+CD247	1057409	single nucleotide variant	NM_198053.3(CD247):c.397C>T (p.Arg133Trp)	Uncertain significance	GRCh37
+CD247	1064375	single nucleotide variant	NM_198053.3(CD247):c.350A>G (p.Asp117Gly)	Uncertain significance	GRCh37
+CD247	1055965	single nucleotide variant	NM_198053.3(CD247):c.227A>G (p.Asn76Ser)	Conflicting classifications of pathogenicity	GRCh37
+CD3E	1051198	single nucleotide variant	NM_000733.4(CD3E):c.239A>C (p.Asp80Ala)	Uncertain significance	GRCh37
+CD3E	1056205	single nucleotide variant	NM_000733.4(CD3E):c.255G>T (p.Lys85Asn)	Uncertain significance	GRCh37
+CD3D	1056415	single nucleotide variant	NM_000732.6(CD3D):c.28C>G (p.Leu10Val)	Uncertain significance	GRCh37
+CD3G	1062542	single nucleotide variant	NM_000073.3(CD3G):c.38C>T (p.Ala13Val)	Uncertain significance	GRCh37
+CD3G	1053355	single nucleotide variant	NM_000073.3(CD3G):c.152A>G (p.Lys51Arg)	Uncertain significance	GRCh37
+CD3G	1059596	single nucleotide variant	NM_000073.3(CD3G):c.308-9T>G	Likely benign	GRCh37
+CD3G	1056865	single nucleotide variant	NM_000073.3(CD3G):c.521T>C (p.Leu174Pro)	Uncertain significance	GRCh37
+CD3D	1075708	Deletion	NM_000732.6(CD3D):c.51_52del (p.Gln18fs)	Pathogenic	GRCh37
+CD3G	1070478	single nucleotide variant	NM_000073.3(CD3G):c.178A>T (p.Lys60Ter)	Pathogenic	GRCh37
+CD247	1093434	single nucleotide variant	NM_198053.3(CD247):c.76C>T (p.Leu26=)	Likely benign	GRCh37
+CD3E	1085774	single nucleotide variant	NM_000733.4(CD3E):c.9G>A (p.Ser3=)	Likely benign	GRCh37
+CD3E	1095783	single nucleotide variant	NM_000733.4(CD3E):c.507C>A (p.Gly169=)	Likely benign	GRCh37
+CD3D	1090761	Microsatellite	NM_000732.6(CD3D):c.451-9_451-7del	Likely benign	GRCh37
+CD247	1115496	single nucleotide variant	NM_198053.3(CD247):c.336+20C>T	Likely benign	GRCh37
+CD247	1105601	single nucleotide variant	NM_198053.3(CD247):c.219+13C>T	Likely benign	GRCh37
+CD247	1111477	single nucleotide variant	NM_198053.3(CD247):c.58+11C>A	Likely benign	GRCh37
+CD3G	1104403	single nucleotide variant	NM_000073.3(CD3G):c.55+16G>A	Likely benign	GRCh37
+CD3G	1110222	single nucleotide variant	NM_000073.3(CD3G):c.72A>C (p.Ser24=)	Likely benign	GRCh37
+CD3G	1116724	single nucleotide variant	NM_000073.3(CD3G):c.72A>T (p.Ser24=)	Likely benign	GRCh37
+CD3G	1114340	single nucleotide variant	NM_000073.3(CD3G):c.393T>C (p.Val131=)	Likely benign	GRCh37
+CD247	1130102	single nucleotide variant	NM_198053.3(CD247):c.430-5G>A	Likely benign	GRCh37
+CD247	1121431	single nucleotide variant	NM_198053.3(CD247):c.58+9G>A	Likely benign	GRCh37
+CD3E	1120334	single nucleotide variant	NM_000733.4(CD3E):c.387G>A (p.Ser129=)	Likely benign	GRCh37
+CD3E	1128884	single nucleotide variant	NM_000733.4(CD3E):c.579A>G (p.Lys193=)	Likely benign	GRCh37
+CD3D	1132213	single nucleotide variant	NM_000732.6(CD3D):c.450+8T>C	Likely benign	GRCh37
+CD3D	1128088	single nucleotide variant	NM_000732.6(CD3D):c.156C>G (p.Leu52=)	Likely benign	GRCh37
+CD3D	1134284	single nucleotide variant	NM_000732.6(CD3D):c.56-7C>T	Likely benign	GRCh37
+CD3D	1127956	Deletion	NM_000732.6(CD3D):c.56-10del	Likely benign	GRCh37
+CD3D	1120579	single nucleotide variant	NM_000732.6(CD3D):c.51G>T (p.Ser17=)	Likely benign	GRCh37
+CD3G	1139841	single nucleotide variant	NM_000073.3(CD3G):c.55+8C>T	Likely benign	GRCh37
+CD3G	1140354	single nucleotide variant	NM_000073.3(CD3G):c.189C>T (p.Gly63=)	Likely benign	GRCh37
+CD3G	1134617	single nucleotide variant	NM_000073.3(CD3G):c.484-4C>G	Likely benign	GRCh37
+CD3E	1145633	single nucleotide variant	NM_000733.4(CD3E):c.353-6C>T	Likely benign	GRCh37
+CD3E	1144224	single nucleotide variant	NM_000733.4(CD3E):c.353-4A>C	Likely benign	GRCh37
+CD3G	1156640	single nucleotide variant	NM_000073.3(CD3G):c.69G>A (p.Gln23=)	Likely benign	GRCh37
+CD3G	1153228	single nucleotide variant	NM_000073.3(CD3G):c.114A>G (p.Glu38=)	Likely benign	GRCh37
+CD247	1170137	single nucleotide variant	NM_198053.3(CD247):c.486C>T (p.Pro162=)	Benign	GRCh37
+CD247	1169301	single nucleotide variant	NM_198053.3(CD247):c.301-14G>A	Benign/Likely benign	GRCh37
+CD247	1166019	single nucleotide variant	NM_198053.3(CD247):c.219+16C>A	Benign/Likely benign	GRCh37
+CD3D	1170068	single nucleotide variant	NM_000732.6(CD3D):c.275-18T>C	Benign	GRCh37
+CD3G	1168135	single nucleotide variant	NM_000073.3(CD3G):c.439+11G>A	Benign/Likely benign	GRCh37
+CD247	1178674	single nucleotide variant	NM_198053.3(CD247):c.219+121C>T	Likely benign	GRCh37
+CD3E	1178693	single nucleotide variant	NM_000733.4(CD3E):c.-60+49A>G	Benign	GRCh37
+CD247	1179252	single nucleotide variant	NM_198053.3(CD247):c.163-33G>A	Benign	GRCh37
+CD247	1188114	single nucleotide variant	NM_198053.3(CD247):c.301-318C>T	Likely benign	GRCh37
+CD247	1192703	single nucleotide variant	NM_198053.3(CD247):c.300+121A>G	Benign	GRCh37
+CD247	1203968	single nucleotide variant	NM_198053.3(CD247):c.430-128T>A	Likely benign	GRCh37
+CD3D	1204731	single nucleotide variant	NM_000732.6(CD3D):c.55+289C>T	Likely benign	GRCh37
+CD3D	1203803	single nucleotide variant	NC_000011.10:g.118343086G>A	Likely benign	GRCh37
+CD247	1213169	single nucleotide variant	NM_198053.3(CD247):c.220-28G>A	Likely benign	GRCh37
+CD3D	1215407	single nucleotide variant	NC_000011.10:g.118342813G>A	Likely benign	GRCh37
+CD247	1217835	single nucleotide variant	NM_198053.3(CD247):c.430-141G>A	Likely benign	GRCh37
+CD247	1223432	Deletion	NM_198053.3(CD247):c.*243_*251del	Likely benign	GRCh37
+CD3E	1228519	single nucleotide variant	NM_000733.4(CD3E):c.568-282A>G	Benign	GRCh37
+CD247	1234236	single nucleotide variant	NM_198053.3(CD247):c.219+275A>G	Benign	GRCh37
+CD3E	1235448	single nucleotide variant	NM_000733.4(CD3E):c.567+137G>A	Benign	GRCh37
+CD247	1237879	single nucleotide variant	NM_198053.3(CD247):c.58+59G>C	Benign	GRCh37
+CD3E	1241178	single nucleotide variant	NM_000733.4(CD3E):c.567+283T>C	Benign	GRCh37
+CD3E	1241608	single nucleotide variant	NM_000733.4(CD3E):c.86-39T>A	Benign	GRCh37
+CD247	1248909	single nucleotide variant	NC_000001.11:g.167518643C>T	Benign	GRCh37
+CD3E	1257079	single nucleotide variant	NM_000733.4(CD3E):c.86-67G>A	Benign	GRCh37
+CD247	1258636	single nucleotide variant	NM_198053.3(CD247):c.59-199G>A	Benign	GRCh37
+CD247	1258083	single nucleotide variant	NM_198053.3(CD247):c.220-186G>T	Benign	GRCh37
+CD247	1259945	single nucleotide variant	NM_198053.3(CD247):c.337-191T>C	Benign	GRCh37
+CD3D	1257778	Microsatellite	NM_000732.6(CD3D):c.406+34GT[15]	Benign	GRCh37
+CD3E	1264033	single nucleotide variant	NM_000733.4(CD3E):c.71-100T>C	Benign	GRCh37
+CD3E	1264272	single nucleotide variant	NM_000733.4(CD3E):c.86-208T>C	Benign	GRCh37
+CD247	1265565	single nucleotide variant	NM_198053.3(CD247):c.393+45C>T	Benign	GRCh37
+CD247	1266856	single nucleotide variant	NM_198053.3(CD247):c.430-271G>A	Benign	GRCh37
+CD3D	1267430	Microsatellite	NM_000732.6(CD3D):c.406+34GT[19]	Benign	GRCh37
+CD247	1275568	single nucleotide variant	NM_198053.3(CD247):c.337-312T>C	Benign	GRCh37
+CD247	1276831	single nucleotide variant	NM_198053.3(CD247):c.163-237T>C	Benign	GRCh37
+CD3D	1276534	Microsatellite	NM_000732.6(CD3D):c.406+34GT[14]	Benign	GRCh37
+CD247	1281371	single nucleotide variant	NM_198053.3(CD247):c.58+158C>T	Benign	GRCh37
+CD247	1281408	single nucleotide variant	NC_000001.11:g.167518762T>A	Benign	GRCh37
+CD3D	1286140	single nucleotide variant	NC_000011.10:g.118342917C>T	Benign	GRCh37
+CD247	1287203	single nucleotide variant	NM_198053.3(CD247):c.429+278C>T	Benign	GRCh37
+CD3D	1287661	Microsatellite	NM_000732.6(CD3D):c.406+34GT[17]	Benign	GRCh37
+CD3E	1290102	single nucleotide variant	NM_000733.4(CD3E):c.353-151T>C	Benign	GRCh37
+CD3E	1291548	single nucleotide variant	NM_000733.4(CD3E):c.85+41A>G	Benign	GRCh37
+CD3D	1291549	single nucleotide variant	NM_000732.6(CD3D):c.450+60C>G	Benign	GRCh37
+CD247	1291551	single nucleotide variant	NM_198053.3(CD247):c.300+290T>C	Benign	GRCh37
+CD3E	1291552	single nucleotide variant	NM_000733.4(CD3E):c.85+44G>A	Benign	GRCh37
+CD3E	1291553	single nucleotide variant	NM_000733.4(CD3E):c.521-23T>C	Benign	GRCh37
+CD3D	1291558	Microsatellite	NM_000732.6(CD3D):c.406+34GT[18]	Benign	GRCh37
+CD247	1292233	single nucleotide variant	NM_198053.3(CD247):c.300+25G>A	Benign	GRCh37
+CD3E	1294692	single nucleotide variant	NM_000733.4(CD3E):c.352+152C>T	Benign	GRCh37
+CD3E	1300877	single nucleotide variant	NM_000733.4(CD3E):c.49+191G>A	Likely benign	GRCh37
+CD3E	1321578	single nucleotide variant	NM_000733.4(CD3E):c.50-80C>A	Likely benign	GRCh37
+CD3E	1321599	single nucleotide variant	NM_000733.4(CD3E):c.353-72C>T	Likely benign	GRCh37
+CD3E	1343501	single nucleotide variant	NM_000733.4(CD3E):c.8C>T (p.Ser3Leu)	Uncertain significance	GRCh37
+CD3G	1504218	single nucleotide variant	NM_000073.3(CD3G):c.294A>T (p.Gln98His)	Uncertain significance	GRCh37
+CD3G	1381729	single nucleotide variant	NM_000073.3(CD3G):c.41T>A (p.Ile14Asn)	Uncertain significance	GRCh37
+CD3G	1491711	single nucleotide variant	NM_000073.3(CD3G):c.338C>T (p.Ala113Val)	Uncertain significance	GRCh37
+CD3E	1450776	single nucleotide variant	NM_000733.4(CD3E):c.409G>T (p.Asp137Tyr)	Uncertain significance	GRCh37
+CD3G	1397672	single nucleotide variant	NM_000073.3(CD3G):c.259T>C (p.Cys87Arg)	Uncertain significance	GRCh37
+CD3E	1465746	single nucleotide variant	NM_000733.4(CD3E):c.116C>A (p.Ser39Tyr)	Uncertain significance	GRCh37
+CD3D	1493596	single nucleotide variant	NM_000732.6(CD3D):c.91G>A (p.Asp31Asn)	Uncertain significance	GRCh37
+CD3G	1359225	single nucleotide variant	NM_000073.3(CD3G):c.16G>C (p.Gly6Arg)	Uncertain significance	GRCh37
+CD3D	1468778	single nucleotide variant	NM_000732.6(CD3D):c.407-2A>G	Likely pathogenic	GRCh37
+CD247	1468834	single nucleotide variant	NM_198053.3(CD247):c.269G>A (p.Arg90His)	Uncertain significance	GRCh37
+CD247	1440885	single nucleotide variant	NM_198053.3(CD247):c.26C>T (p.Ala9Val)	Uncertain significance	GRCh37
+CD3G	1452317	single nucleotide variant	NM_000073.3(CD3G):c.71C>G (p.Ser24Ter)	Pathogenic	GRCh37
+CD3G	1399463	single nucleotide variant	NM_000073.3(CD3G):c.529A>G (p.Asn177Asp)	Uncertain significance	GRCh37
+CD3D	1357662	single nucleotide variant	NM_000732.6(CD3D):c.163A>C (p.Ile55Leu)	Uncertain significance	GRCh37
+CD3E	1414672	single nucleotide variant	NM_000733.4(CD3E):c.88G>A (p.Gly30Ser)	Conflicting classifications of pathogenicity	GRCh37
+CD3E	1362616	single nucleotide variant	NM_000733.4(CD3E):c.448T>C (p.Tyr150His)	Uncertain significance	GRCh37
+CD3E	1388033	single nucleotide variant	NM_000733.4(CD3E):c.439C>G (p.Leu147Val)	Uncertain significance	GRCh37
+CD3D	1415416	single nucleotide variant	NM_000732.6(CD3D):c.373T>C (p.Phe125Leu)	Uncertain significance	GRCh37
+CD3E	1389596	single nucleotide variant	NM_000733.4(CD3E):c.323C>A (p.Ala108Glu)	Uncertain significance	GRCh37
+CD3E	1428378	single nucleotide variant	NM_000733.4(CD3E):c.464G>A (p.Arg155Lys)	Uncertain significance	GRCh37
+CD247	1428563	single nucleotide variant	NM_198053.3(CD247):c.155G>A (p.Arg52Lys)	Uncertain significance	GRCh37
+CD247	1416361	single nucleotide variant	NM_198053.3(CD247):c.289G>A (p.Gly97Arg)	Uncertain significance	GRCh37
+CD247	1364326	single nucleotide variant	NM_198053.3(CD247):c.253G>A (p.Val85Ile)	Uncertain significance	GRCh37
+CD3D	1499666	single nucleotide variant	NM_000732.6(CD3D):c.189C>T (p.Arg63=)	Likely benign	GRCh37
+CD3D	1391251	single nucleotide variant	NM_000732.6(CD3D):c.435T>A (p.Asn145Lys)	Uncertain significance	GRCh37
+CD3G	1473494	single nucleotide variant	NM_000073.3(CD3G):c.122C>G (p.Ser41Trp)	Uncertain significance	GRCh37
+CD3E	1498546	single nucleotide variant	NM_000733.4(CD3E):c.85+4A>G	Uncertain significance	GRCh37
+CD3G	1365816	single nucleotide variant	NM_000073.3(CD3G):c.161C>T (p.Thr54Ile)	Uncertain significance	GRCh37
+CD3D	1503308	single nucleotide variant	NM_000732.6(CD3D):c.41C>G (p.Thr14Ser)	Uncertain significance	GRCh37
+CD247	1367517	single nucleotide variant	NM_198053.3(CD247):c.235C>T (p.Arg79Ter)	Pathogenic	GRCh37
+CD3D	1367674	single nucleotide variant	NM_000732.6(CD3D):c.491G>C (p.Gly164Ala)	Uncertain significance	GRCh37
+CD247	1447805	single nucleotide variant	NM_198053.3(CD247):c.28G>T (p.Ala10Ser)	Uncertain significance	GRCh37
+CD3E	1475194	single nucleotide variant	NM_000733.4(CD3E):c.71-2A>G	Conflicting classifications of pathogenicity	GRCh37
+CD3D	1475297	single nucleotide variant	NM_000732.6(CD3D):c.275T>C (p.Met92Thr)	Uncertain significance	GRCh37
+CD3E	1487121	single nucleotide variant	NM_000733.4(CD3E):c.424G>C (p.Gly142Arg)	Uncertain significance	GRCh37
+CD3E	1378748	single nucleotide variant	NM_000733.4(CD3E):c.548T>C (p.Val183Ala)	Uncertain significance	GRCh37
+CD3D	1500528	single nucleotide variant	NM_000732.6(CD3D):c.278G>A (p.Cys93Tyr)	Uncertain significance	GRCh37
+CD3D	1502045	single nucleotide variant	NM_000732.6(CD3D):c.167C>T (p.Thr56Ile)	Uncertain significance	GRCh37
+CD247	1394874	single nucleotide variant	NM_198053.3(CD247):c.167G>T (p.Ser56Ile)	Uncertain significance	GRCh37
+CD3E	1396554	single nucleotide variant	NM_000733.4(CD3E):c.568-10T>G	Likely benign	GRCh37
+CD3G	1461017	single nucleotide variant	NM_000073.3(CD3G):c.466A>C (p.Asn156His)	Uncertain significance	GRCh37
+CD3E	1517459	single nucleotide variant	NM_000733.4(CD3E):c.508G>A (p.Gly170Ser)	Uncertain significance	GRCh37
+CD3G	1435289	single nucleotide variant	NM_000073.3(CD3G):c.163T>A (p.Trp55Arg)	Uncertain significance	GRCh37
+CD3D	1421439	single nucleotide variant	NM_000732.6(CD3D):c.55+5G>A	Conflicting classifications of pathogenicity	GRCh37
+CD3E	1421470	single nucleotide variant	NM_000733.4(CD3E):c.313C>A (p.Pro105Thr)	Uncertain significance	GRCh37
+CD3D	1368266	single nucleotide variant	NM_000732.6(CD3D):c.67A>C (p.Lys23Gln)	Uncertain significance	GRCh37
+CD3D	1395852	single nucleotide variant	NM_000732.6(CD3D):c.418C>G (p.Gln140Glu)	Uncertain significance	GRCh37
+CD3D	1479199	single nucleotide variant	NM_000732.6(CD3D):c.343A>T (p.Thr115Ser)	Uncertain significance	GRCh37
+CD3D	1370612	single nucleotide variant	NM_000732.6(CD3D):c.450+14G>T	Likely benign	GRCh37
+CD3G	1354605	Deletion	NM_000073.3(CD3G):c.368del (p.Ile123fs)	Uncertain significance	GRCh37
+CD3G	1382299	single nucleotide variant	NM_000073.3(CD3G):c.458T>C (p.Leu153Pro)	Uncertain significance	GRCh37
+CD3D	1508408	single nucleotide variant	NM_000732.6(CD3D):c.407-1G>A	Likely pathogenic	GRCh37
+CD3E	1345430	single nucleotide variant	NM_000733.4(CD3E):c.211G>A (p.Asp71Asn)	Uncertain significance	GRCh37
+CD3D	1520953	single nucleotide variant	NM_000732.6(CD3D):c.202C>G (p.Arg68Gly)	Uncertain significance	GRCh37
+CD3E	1347171	single nucleotide variant	NM_000733.4(CD3E):c.603C>T (p.Gly201=)	Likely benign	GRCh37
+CD247	1385849	single nucleotide variant	NM_198053.3(CD247):c.250G>A (p.Asp84Asn)	Uncertain significance	GRCh37
+CD3E	1375041	single nucleotide variant	NM_000733.4(CD3E):c.542C>G (p.Pro181Arg)	Uncertain significance	GRCh37
+CD3D	1403823	single nucleotide variant	NM_000732.6(CD3D):c.140C>T (p.Thr47Met)	Uncertain significance	GRCh37
+CD3G	1430850	single nucleotide variant	NM_000073.3(CD3G):c.497G>A (p.Arg166Gln)	Uncertain significance	GRCh37
+CD3D	1430925	Deletion	NM_000732.6(CD3D):c.235_237del (p.Tyr79del)	Uncertain significance	GRCh37
+CD3D	1375889	single nucleotide variant	NM_000732.6(CD3D):c.383A>T (p.His128Leu)	Uncertain significance	GRCh37
+CD3G	1457956	single nucleotide variant	NM_000073.3(CD3G):c.496C>T (p.Arg166Ter)	Pathogenic	GRCh37
+CD3G	1485385	single nucleotide variant	NM_000073.3(CD3G):c.101A>G (p.Tyr34Cys)	Uncertain significance	GRCh37
+CD3G	1387582	single nucleotide variant	NM_000073.3(CD3G):c.245G>A (p.Arg82Gln)	Uncertain significance	GRCh37
+CD3D	1402654	single nucleotide variant	NM_000732.6(CD3D):c.406+5G>A	Uncertain significance	GRCh37
+CD247	1484636	single nucleotide variant	NM_198053.3(CD247):c.175G>A (p.Ala59Thr)	Uncertain significance	GRCh37
+CD3D	1471490	single nucleotide variant	NM_000732.6(CD3D):c.148A>T (p.Thr50Ser)	Uncertain significance	GRCh37
+CD3E	1499134	single nucleotide variant	NM_000733.4(CD3E):c.520+5G>A	Uncertain significance	GRCh37
+CD3E	1499195	Duplication	NM_000733.4(CD3E):c.202_228dup (p.Gly68_Gly76dup)	Uncertain significance	GRCh37
+CD247	1516957	single nucleotide variant	NM_198053.3(CD247):c.251A>C (p.Asp84Ala)	Uncertain significance	GRCh37
+CD3E	1408843	single nucleotide variant	NM_000733.4(CD3E):c.59G>T (p.Trp20Leu)	Uncertain significance	GRCh37
+CD3G	1408937	Duplication	NC_000011.9:g.(?_118209877)_(118219785_?)dup	Uncertain significance	GRCh37
+CD3E	1420019	single nucleotide variant	NM_000733.4(CD3E):c.119T>C (p.Ile40Thr)	Uncertain significance	GRCh37
+CD247	1463121	single nucleotide variant	NM_198053.3(CD247):c.58+17G>A	Likely benign	GRCh37
+CD3G	1492719	single nucleotide variant	NM_000073.3(CD3G):c.484C>A (p.Pro162Thr)	Uncertain significance	GRCh37
+CD3D	1519670	single nucleotide variant	NM_000732.6(CD3D):c.356C>A (p.Ala119Asp)	Uncertain significance	GRCh37
+CD3D	1635601	single nucleotide variant	NM_000732.6(CD3D):c.15G>A (p.Thr5=)	Likely benign	GRCh37
+CD3E	1655990	single nucleotide variant	NM_000733.4(CD3E):c.352+9G>A	Likely benign	GRCh37
+CD3G	1671299	Deletion	NM_000073.3(CD3G):c.440-7del	Benign	GRCh37
+CD3E	1650023	single nucleotide variant	NM_000733.4(CD3E):c.495A>G (p.Gly165=)	Likely benign	GRCh37
+CD3E	1570470	single nucleotide variant	NM_000733.4(CD3E):c.353-18C>T	Likely benign	GRCh37
+CD247	1605344	single nucleotide variant	NM_198053.3(CD247):c.345G>A (p.Gln115=)	Likely benign	GRCh37
+CD3G	1548064	single nucleotide variant	NM_000073.3(CD3G):c.123G>A (p.Ser41=)	Likely benign	GRCh37
+CD3G	1574168	single nucleotide variant	NM_000073.3(CD3G):c.56-17C>A	Likely benign	GRCh37
+CD3G	1640592	single nucleotide variant	NM_000073.3(CD3G):c.231T>C (p.Asn77=)	Likely benign	GRCh37
+CD3G	1557905	single nucleotide variant	NM_000073.3(CD3G):c.56-17C>T	Likely benign	GRCh37
+CD3E	1625193	single nucleotide variant	NM_000733.4(CD3E):c.70+7T>C	Likely benign	GRCh37
+CD3E	1540333	single nucleotide variant	NM_000733.4(CD3E):c.71-15C>T	Likely benign	GRCh37
+CD247	1600956	single nucleotide variant	NM_198053.3(CD247):c.430-18G>A	Benign/Likely benign	GRCh37
+CD247	1617310	single nucleotide variant	NM_198053.3(CD247):c.219+13C>G	Likely benign	GRCh37
+CD3D	1555319	single nucleotide variant	NM_000732.6(CD3D):c.172C>T (p.Leu58=)	Likely benign	GRCh37
+CD3G	1611526	single nucleotide variant	NM_000073.3(CD3G):c.381C>T (p.Phe127=)	Likely benign	GRCh37
+CD3G	1577378	single nucleotide variant	NM_000073.3(CD3G):c.484-4C>A	Likely benign	GRCh37
+CD3D	1589056	single nucleotide variant	NM_000732.6(CD3D):c.55+12C>A	Likely benign	GRCh37
+CD247	1589228	single nucleotide variant	NM_198053.3(CD247):c.444C>T (p.Ala148=)	Likely benign	GRCh37
+CD3E	1636628	single nucleotide variant	NM_000733.4(CD3E):c.447C>T (p.Tyr149=)	Likely benign	GRCh37
+CD247	1584592	single nucleotide variant	NM_198053.3(CD247):c.394-10A>G	Likely benign	GRCh37
+CD3E	1584625	Deletion	NM_000733.4(CD3E):c.568-11_568-10del	Likely benign	GRCh37
+CD247	1586717	single nucleotide variant	NM_198053.3(CD247):c.301-15C>T	Likely benign	GRCh37
+CD3D	1626019	single nucleotide variant	NM_000732.6(CD3D):c.342C>T (p.Ala114=)	Likely benign	GRCh37
+CD247	1615348	single nucleotide variant	NM_198053.3(CD247):c.219+9G>A	Likely benign	GRCh37
+CD247	1616752	single nucleotide variant	NM_198053.3(CD247):c.429+16G>A	Likely benign	GRCh37
+CD3G	1610668	single nucleotide variant	NM_000073.3(CD3G):c.80-18C>T	Likely benign	GRCh37
+CD3D	1565732	single nucleotide variant	NM_000732.6(CD3D):c.81G>A (p.Glu27=)	Likely benign	GRCh37
+CD3D	1567417	single nucleotide variant	NM_000732.6(CD3D):c.378T>C (p.Ala126=)	Likely benign	GRCh37
+CD3E	1556622	single nucleotide variant	NM_000733.4(CD3E):c.353-5C>T	Likely benign	GRCh37
+CD3D	1586194	single nucleotide variant	NM_000732.6(CD3D):c.450+19G>A	Likely benign	GRCh37
+CD247	1633467	single nucleotide variant	NM_198053.3(CD247):c.337-14G>A	Likely benign	GRCh37
+CD3G	1648592	single nucleotide variant	NM_000073.3(CD3G):c.308-13C>T	Likely benign	GRCh37
+CD3G	1612448	Deletion	NM_000073.3(CD3G):c.440-19_440-18del	Likely benign	GRCh37
+CD3E	1528356	single nucleotide variant	NM_000733.4(CD3E):c.567+14G>A	Likely benign	GRCh37
+CD3G	1560346	single nucleotide variant	NM_000073.3(CD3G):c.55+14A>G	Likely benign	GRCh37
+CD3E	1561836	single nucleotide variant	NM_000733.4(CD3E):c.534G>A (p.Glu178=)	Likely benign	GRCh37
+CD247	1540888	single nucleotide variant	NM_198053.3(CD247):c.429+19C>T	Likely benign	GRCh37
+CD3E	1599656	single nucleotide variant	NM_000733.4(CD3E):c.85+16C>T	Benign/Likely benign	GRCh37
+CD3E	1603037	single nucleotide variant	NM_000733.4(CD3E):c.567+12T>C	Likely benign	GRCh37
+CD247	1545926	single nucleotide variant	NM_198053.3(CD247):c.58+12G>A	Likely benign	GRCh37
+CD3G	1617739	single nucleotide variant	NM_000073.3(CD3G):c.80-17G>A	Likely benign	GRCh37
+CD3G	1621225	single nucleotide variant	NM_000073.3(CD3G):c.307+18G>A	Likely benign	GRCh37
+CD3E	1623065	Deletion	NM_000733.4(CD3E):c.521-15del	Benign	GRCh37
+CD3E	1557542	single nucleotide variant	NM_000733.4(CD3E):c.353-13C>G	Likely benign	GRCh37
+CD247	1598416	single nucleotide variant	NM_198053.3(CD247):c.58+11C>T	Likely benign	GRCh37
+CD3D	1634334	single nucleotide variant	NM_000732.6(CD3D):c.255C>T (p.Thr85=)	Likely benign	GRCh37
+CD247	1550889	single nucleotide variant	NM_198053.3(CD247):c.337-15C>T	Likely benign	GRCh37
+CD3G	1658819	single nucleotide variant	NM_000073.3(CD3G):c.308-10T>G	Likely benign	GRCh37
+CD3E	1560854	single nucleotide variant	NM_000733.4(CD3E):c.85+7A>T	Likely benign	GRCh37
+CD3D	1662389	single nucleotide variant	NM_000732.6(CD3D):c.453C>T (p.Pro151=)	Likely benign	GRCh37
+CD3E	1562665	single nucleotide variant	NM_000733.4(CD3E):c.104-16C>T	Likely benign	GRCh37
+CD3E	1544848	single nucleotide variant	NM_000733.4(CD3E):c.462T>C (p.Asn154=)	Likely benign	GRCh37
+CD247	1546664	single nucleotide variant	NM_198053.3(CD247):c.219+16C>G	Likely benign	GRCh37
+CD3D	1534048	single nucleotide variant	NM_000732.6(CD3D):c.407-15C>T	Likely benign	GRCh37
+CD3E	1641973	single nucleotide variant	NM_000733.4(CD3E):c.85+17T>C	Likely benign	GRCh37
+CD247	1582179	single nucleotide variant	NM_198053.3(CD247):c.220-20C>T	Likely benign	GRCh37
+CD247	1606797	single nucleotide variant	NM_198053.3(CD247):c.429+12C>T	Likely benign	GRCh37
+CD3D	1614860	single nucleotide variant	NM_000732.6(CD3D):c.451-15C>T	Likely benign	GRCh37
+CD3G	1696073	single nucleotide variant	NM_000073.3(CD3G):c.431A>G (p.Gln144Arg)	Uncertain significance	GRCh37
+CD3G	1696074	single nucleotide variant	NM_000073.3(CD3G):c.271C>T (p.Gln91Ter)	Likely pathogenic	GRCh37
+CD247	1704630	Microsatellite	NM_198053.3(CD247):c.59-3_59-2del	Uncertain significance	GRCh37
+CD3G	1705260	single nucleotide variant	NM_000073.3(CD3G):c.484-1G>A	Likely pathogenic	GRCh37
+CD247	1706749	single nucleotide variant	NM_198053.3(CD247):c.59-176G>A	Likely benign	GRCh37
+CD3E	1707210	single nucleotide variant	NM_000733.4(CD3E):c.49+175G>A	Likely benign	GRCh37
+CD247	1707340	single nucleotide variant	NM_198053.3(CD247):c.220-184C>G	Likely benign	GRCh37
+CD3D	1713613	single nucleotide variant	NM_000732.6(CD3D):c.239A>G (p.Lys80Arg)	Uncertain significance	GRCh37
+CD3G	2139858	single nucleotide variant	NM_000073.3(CD3G):c.162A>G (p.Thr54=)	Likely benign	GRCh37
+CD3E	2141765	single nucleotide variant	NM_000733.4(CD3E):c.86-7T>C	Likely benign	GRCh37
+CD3D	2150111	single nucleotide variant	NM_000732.6(CD3D):c.344C>A (p.Thr115Asn)	Uncertain significance	GRCh37
+CD3D	2152873	single nucleotide variant	NM_000732.6(CD3D):c.458G>A (p.Arg153Gln)	Uncertain significance	GRCh37
+CD247	2153072	single nucleotide variant	NM_198053.3(CD247):c.429+15C>T	Likely benign	GRCh37
+CD3D	2159334	single nucleotide variant	NM_000732.6(CD3D):c.450+7G>A	Likely benign	GRCh37
+CD247	2160781	single nucleotide variant	NM_198053.3(CD247):c.219+10C>T	Likely benign	GRCh37
+CD247	2162606	single nucleotide variant	NM_198053.3(CD247):c.151C>T (p.Leu51=)	Likely benign	GRCh37
+CD3E	2171796	single nucleotide variant	NM_000733.4(CD3E):c.352+14C>T	Likely benign	GRCh37
+CD3D	2173729	single nucleotide variant	NM_000732.6(CD3D):c.213T>C (p.Tyr71=)	Likely benign	GRCh37
+CD247	2164051	single nucleotide variant	NM_198053.3(CD247):c.337-5T>C	Likely benign	GRCh37
+CD247	2164056	single nucleotide variant	NM_198053.3(CD247):c.162+15G>A	Likely benign	GRCh37
+CD247	2167681	single nucleotide variant	NM_198053.3(CD247):c.182C>T (p.Ala61Val)	Uncertain significance	GRCh37
+CD3G	2163727	single nucleotide variant	NM_000073.3(CD3G):c.111A>G (p.Gln37=)	Likely benign	GRCh37
+CD3G	2172334	single nucleotide variant	NM_000073.3(CD3G):c.364G>A (p.Glu122Lys)	Uncertain significance	GRCh37
+CD3E	2178334	single nucleotide variant	NM_000733.4(CD3E):c.71-17T>A	Likely benign	GRCh37
+CD3E	2179376	single nucleotide variant	NM_000733.4(CD3E):c.63G>A (p.Gly21=)	Likely benign	GRCh37
+CD3D	2192122	single nucleotide variant	NM_000732.6(CD3D):c.451-8T>C	Likely benign	GRCh37
+CD3E	2194142	single nucleotide variant	NM_000733.4(CD3E):c.481C>G (p.Pro161Ala)	Uncertain significance	GRCh37
+CD3G	2197642	single nucleotide variant	NM_000073.3(CD3G):c.80-18C>A	Likely benign	GRCh37
+CD247	2196646	single nucleotide variant	NM_198053.3(CD247):c.488C>G (p.Pro163Arg)	Uncertain significance	GRCh37
+CD3E	2196664	single nucleotide variant	NM_000733.4(CD3E):c.490C>G (p.Arg164Gly)	Uncertain significance	GRCh37
+CD3E	2421112	single nucleotide variant	NM_000733.4(CD3E):c.71-11T>C	Likely benign	GRCh37
+CD3D	2425706	single nucleotide variant	NM_000732.6(CD3D):c.407-17C>T	Likely benign	GRCh37
+CD3E	2423383	Deletion	NC_000011.9:g.(?_118175668)_(118179176_?)del	Pathogenic	GRCh37
+CD3G	2413366	single nucleotide variant	NM_000073.3(CD3G):c.80-19A>G	Likely benign	GRCh37
+CD247	2427629	Deletion	NC_000001.10:g.(?_167487625)_(167487702_?)del	Pathogenic	GRCh37
+CD247	2427630	Duplication	NC_000001.10:g.(?_167400918)_(167410024_?)dup	Uncertain significance	GRCh37
+CD247	2427631	Duplication	NC_000001.10:g.(?_167400918)_(168282240_?)dup	Uncertain significance	GRCh37
+CD3E	1900278	single nucleotide variant	NM_000733.4(CD3E):c.568-7C>A	Likely benign	GRCh37
+CD3G	1895976	single nucleotide variant	NM_000073.3(CD3G):c.307+9T>A	Likely benign	GRCh37
+CD3E	1898925	single nucleotide variant	NM_000733.4(CD3E):c.587G>A (p.Arg196Gln)	Uncertain significance	GRCh37
+CD3D	1904316	single nucleotide variant	NM_000732.6(CD3D):c.233T>C (p.Ile78Thr)	Uncertain significance	GRCh37
+CD3G	1911451	single nucleotide variant	NM_000073.3(CD3G):c.214T>A (p.Trp72Arg)	Uncertain significance	GRCh37
+CD247	1927347	single nucleotide variant	NM_198053.3(CD247):c.308G>A (p.Arg103Lys)	Uncertain significance	GRCh37
+CD3D	1929050	single nucleotide variant	NM_000732.6(CD3D):c.56-16A>G	Likely benign	GRCh37
+CD3E	1926981	single nucleotide variant	NM_000733.4(CD3E):c.85+13C>T	Likely benign	GRCh37
+CD247	1935351	single nucleotide variant	NM_198053.3(CD247):c.25G>A (p.Ala9Thr)	Uncertain significance	GRCh37
+CD3G	1942058	single nucleotide variant	NM_000073.3(CD3G):c.245G>C (p.Arg82Pro)	Uncertain significance	GRCh37
+CD3G	1945363	single nucleotide variant	NM_000073.3(CD3G):c.162A>C (p.Thr54=)	Likely benign	GRCh37
+CD3D	1945367	single nucleotide variant	NM_000732.6(CD3D):c.141G>A (p.Thr47=)	Likely benign	GRCh37
+CD3E	1946914	single nucleotide variant	NM_000733.4(CD3E):c.71G>T (p.Gly24Val)	Uncertain significance	GRCh37
+CD247	1947257	single nucleotide variant	NM_198053.3(CD247):c.394-19T>C	Likely benign	GRCh37
+CD247	1944212	single nucleotide variant	NM_198053.3(CD247):c.429+13G>A	Likely benign	GRCh37
+CD3G	1954180	single nucleotide variant	NM_000073.3(CD3G):c.12G>A (p.Gly4=)	Likely benign	GRCh37
+CD247	1958146	single nucleotide variant	NM_198053.3(CD247):c.291G>A (p.Gly97=)	Likely benign	GRCh37
+CD3G	1964376	Deletion	NM_000073.3(CD3G):c.70_79+5del	Likely pathogenic	GRCh37
+CD247	1976780	single nucleotide variant	NM_198053.3(CD247):c.365C>G (p.Ala122Gly)	Uncertain significance	GRCh37
+CD247	1964649	single nucleotide variant	NM_198053.3(CD247):c.45G>C (p.Gln15His)	Uncertain significance	GRCh37
+CD247	1966588	single nucleotide variant	NM_198053.3(CD247):c.381G>T (p.Gly127=)	Likely benign	GRCh37
+CD247	1966651	single nucleotide variant	NM_198053.3(CD247):c.44A>T (p.Gln15Leu)	Uncertain significance	GRCh37
+CD3G	1970078	single nucleotide variant	NM_000073.3(CD3G):c.192C>T (p.Phe64=)	Likely benign	GRCh37
+CD3E	1978349	single nucleotide variant	NM_000733.4(CD3E):c.420C>T (p.Ile140=)	Likely benign	GRCh37
+CD247	1990728	single nucleotide variant	NM_198053.3(CD247):c.328C>T (p.Leu110=)	Likely benign	GRCh37
+CD3G	1993104	Microsatellite	NM_000073.3(CD3G):c.357_358del (p.Phe120fs)	Pathogenic	GRCh37
+CD3E	2003558	single nucleotide variant	NM_000733.4(CD3E):c.89G>C (p.Gly30Ala)	Uncertain significance	GRCh37
+CD3G	1997728	single nucleotide variant	NM_000073.3(CD3G):c.338C>G (p.Ala113Gly)	Uncertain significance	GRCh37
+CD3G	1999516	single nucleotide variant	NM_000073.3(CD3G):c.168T>G (p.Phe56Leu)	Uncertain significance	GRCh37
+CD3G	2004804	single nucleotide variant	NM_000073.3(CD3G):c.174T>A (p.Asp58Glu)	Uncertain significance	GRCh37
+CD3E	1994075	single nucleotide variant	NM_000733.4(CD3E):c.575G>C (p.Arg192Pro)	Uncertain significance	GRCh37
+CD3E	2017358	single nucleotide variant	NM_000733.4(CD3E):c.234T>C (p.Asp78=)	Likely benign	GRCh37
+CD3D	2006756	single nucleotide variant	NM_000732.6(CD3D):c.11G>A (p.Ser4Asn)	Uncertain significance	GRCh37
+CD3G	2010246	single nucleotide variant	NM_000073.3(CD3G):c.484-13C>T	Likely benign	GRCh37
+CD247	2013577	single nucleotide variant	NM_198053.3(CD247):c.222G>A (p.Glu74=)	Likely benign	GRCh37
+CD3D	2024186	single nucleotide variant	NM_000732.6(CD3D):c.55+20G>C	Likely benign	GRCh37
+CD3G	2027150	Indel	NM_000073.3(CD3G):c.55+11_55+23delinsGGCTATCATTCTTCTTCAAGGTAAGGGCCTTC	Uncertain significance	GRCh37
+CD3G	2026619	single nucleotide variant	NM_000073.3(CD3G):c.55+11A>G	Likely benign	GRCh37
+CD3G	2026620	single nucleotide variant	NM_000073.3(CD3G):c.55+12C>G	Likely benign	GRCh37
+CD3G	2026621	single nucleotide variant	NM_000073.3(CD3G):c.55+15G>A	Likely benign	GRCh37
+CD3G	2026622	single nucleotide variant	NM_000073.3(CD3G):c.55+19T>C	Likely benign	GRCh37
+CD3E	2036511	single nucleotide variant	NM_000733.4(CD3E):c.71-8C>T	Likely benign	GRCh37
+CD3E	2035419	single nucleotide variant	NM_000733.4(CD3E):c.521-10T>A	Likely benign	GRCh37
+CD3E	2052117	single nucleotide variant	NM_000733.4(CD3E):c.521-4G>A	Likely benign	GRCh37
+CD3G	2053595	single nucleotide variant	NM_000073.3(CD3G):c.513C>G (p.Tyr171Ter)	Pathogenic	GRCh37
+CD247	2061545	single nucleotide variant	NM_198053.3(CD247):c.395G>A (p.Arg132His)	Uncertain significance	GRCh37
+CD247	2066425	single nucleotide variant	NM_198053.3(CD247):c.301-20C>T	Likely benign	GRCh37
+CD247	2070856	single nucleotide variant	NM_198053.3(CD247):c.206A>C (p.Asn69Thr)	Uncertain significance	GRCh37
+CD3E	2075515	single nucleotide variant	NM_000733.4(CD3E):c.353-5C>G	Likely benign	GRCh37
+CD247	2082521	single nucleotide variant	NM_198053.3(CD247):c.430-12C>G	Likely benign	GRCh37
+CD247	2078653	single nucleotide variant	NM_198053.3(CD247):c.51G>A (p.Pro17=)	Likely benign	GRCh37
+CD3G	2080151	single nucleotide variant	NM_000073.3(CD3G):c.193C>T (p.Leu65=)	Likely benign	GRCh37
+CD247	2085064	single nucleotide variant	NM_198053.3(CD247):c.58+6G>T	Uncertain significance	GRCh37
+CD3G	2097316	single nucleotide variant	NM_000073.3(CD3G):c.98T>C (p.Val33Ala)	Uncertain significance	GRCh37
+CD247	2094859	single nucleotide variant	NM_198053.3(CD247):c.191A>G (p.Tyr64Cys)	Uncertain significance	GRCh37
+CD3D	2098680	single nucleotide variant	NM_000732.6(CD3D):c.275-19C>T	Likely benign	GRCh37
+CD3E	2110085	single nucleotide variant	NM_000733.4(CD3E):c.58T>G (p.Trp20Gly)	Uncertain significance	GRCh37
+CD3G	2110132	single nucleotide variant	NM_000073.3(CD3G):c.386T>G (p.Leu129Arg)	Uncertain significance	GRCh37
+CD247	2115357	single nucleotide variant	NM_198053.3(CD247):c.430-6C>A	Uncertain significance	GRCh37
+CD247	2104434	single nucleotide variant	NM_198053.3(CD247):c.417T>C (p.Asp139=)	Likely benign	GRCh37
+CD247	2112523	single nucleotide variant	NM_198053.3(CD247):c.394-19T>G	Uncertain significance	GRCh37
+CD3E	2103577	single nucleotide variant	NM_000733.4(CD3E):c.50-7T>G	Likely benign	GRCh37
+CD247	2105314	single nucleotide variant	NM_198053.3(CD247):c.300+13C>G	Likely benign	GRCh37
+CD3G	2113843	single nucleotide variant	NM_000073.3(CD3G):c.136T>C (p.Cys46Arg)	Uncertain significance	GRCh37
+CD247	2120320	single nucleotide variant	NM_198053.3(CD247):c.401G>A (p.Arg134Lys)	Uncertain significance	GRCh37
+CD3D	2116511	single nucleotide variant	NM_000732.6(CD3D):c.174G>A (p.Leu58=)	Uncertain significance	GRCh37
+CD3D	2115956	single nucleotide variant	NM_000732.6(CD3D):c.451-9C>T	Likely benign	GRCh37
+CD3D	2126383	single nucleotide variant	NM_000732.6(CD3D):c.407C>G (p.Ala136Gly)	Uncertain significance	GRCh37
+CD3E	2126530	single nucleotide variant	NM_000733.4(CD3E):c.521-19T>C	Likely benign	GRCh37
+CD3E	2119063	single nucleotide variant	NM_000733.4(CD3E):c.30G>A (p.Leu10=)	Likely benign	GRCh37
+CD3D	2133775	single nucleotide variant	NM_000732.6(CD3D):c.343A>C (p.Thr115Pro)	Uncertain significance	GRCh37
+CD3D	2133603	Microsatellite	NM_000732.6(CD3D):c.407-19CT[3]	Likely benign	GRCh37
+CD3E	2132936	single nucleotide variant	NM_000733.4(CD3E):c.623G>A (p.Ter208=)	Likely benign	GRCh37
+CD3E	2233779	single nucleotide variant	NM_000733.4(CD3E):c.145T>A (p.Cys49Ser)	Uncertain significance	GRCh37
+CD3E	2236975	single nucleotide variant	NM_000733.4(CD3E):c.386C>T (p.Ser129Leu)	Uncertain significance	GRCh37
+CD3D	2275702	single nucleotide variant	NM_000732.6(CD3D):c.256G>A (p.Val86Met)	Uncertain significance	GRCh37
+CD247	2316414	single nucleotide variant	NM_198053.3(CD247):c.415G>A (p.Asp139Asn)	Uncertain significance	GRCh37
+CD3G	2338859	single nucleotide variant	NM_000073.3(CD3G):c.334G>A (p.Ala112Thr)	Uncertain significance	GRCh37
+CD3G	2429328	Deletion	NC_000011.9:g.(118215194_118219741)_(118224498_?)del	Likely pathogenic	GRCh37
+CD3G	2431635	Deletion	NM_000073.3:c.70_80del	Likely pathogenic	na
+CD3D	2439818	single nucleotide variant	NM_000732.6(CD3D):c.236A>G (p.Tyr79Cys)	Uncertain significance	GRCh37
+CD3D	2445767	single nucleotide variant	NM_000732.6(CD3D):c.55+6G>C	Uncertain significance	GRCh37
+CD3E	2445836	single nucleotide variant	NM_000733.4(CD3E):c.288T>A (p.Tyr96Ter)	Pathogenic/Likely pathogenic	GRCh37
+CD3D	2460273	single nucleotide variant	NM_000732.6(CD3D):c.188G>A (p.Arg63His)	Uncertain significance	GRCh37
+CD247	2485079	single nucleotide variant	NM_198053.3(CD247):c.315C>A (p.Asn105Lys)	Uncertain significance	GRCh37
+CD3E	2585418	single nucleotide variant	NM_000733.4(CD3E):c.409G>A (p.Asp137Asn)	Uncertain significance	GRCh37
+CD3D	2605830	single nucleotide variant	NM_000732.6(CD3D):c.210A>G (p.Ile70Met)	Likely benign	GRCh37
+CD3G	2612612	single nucleotide variant	NM_000073.3(CD3G):c.199G>A (p.Glu67Lys)	Uncertain significance	GRCh37
+CD3G	2620636	single nucleotide variant	NM_000073.3(CD3G):c.515G>T (p.Ser172Ile)	Uncertain significance	GRCh37
+CD3G	2642412	single nucleotide variant	NM_000073.3(CD3G):c.79+45C>T	Likely benign	GRCh37
+CD247	2681708	single nucleotide variant	NM_198053.3(CD247):c.71T>G (p.Phe24Cys)	Likely benign	GRCh37
+CD3D	2691273	Deletion	NM_000732.6(CD3D):c.107del (p.Asn36fs)	Pathogenic	GRCh37
+CD3G	2703772	single nucleotide variant	NM_000073.3(CD3G):c.282A>G (p.Ser94=)	Likely benign	GRCh37
+CD3E	2695048	Microsatellite	NM_000733.4(CD3E):c.131_132del (p.Thr44fs)	Pathogenic/Likely pathogenic	GRCh37
+CD3G	2696545	single nucleotide variant	NM_000073.3(CD3G):c.484-17T>A	Likely benign	GRCh37
+CD247	2696644	single nucleotide variant	NM_198053.3(CD247):c.300+11C>T	Likely benign	GRCh37
+CD3E	2700001	single nucleotide variant	NM_000733.4(CD3E):c.353-1G>A	Likely pathogenic	GRCh37
+CD3E	2694429	single nucleotide variant	NM_000733.4(CD3E):c.70+14T>G	Likely benign	GRCh37
+CD3D	2697867	Deletion	NM_000732.6(CD3D):c.9_10del (p.His3fs)	Pathogenic	GRCh37
+CD247	2701235	single nucleotide variant	NM_198053.3(CD247):c.337-18C>G	Likely benign	GRCh37
+CD3D	2701304	single nucleotide variant	NM_000732.6(CD3D):c.411C>A (p.Ala137=)	Likely benign	GRCh37
+CD3D	2704297	single nucleotide variant	NM_000732.6(CD3D):c.406+14C>T	Likely benign	GRCh37
+CD3E	2704450	Duplication	NM_000733.4(CD3E):c.353-4dup	Likely benign	GRCh37
+CD3E	2704456	single nucleotide variant	NM_000733.4(CD3E):c.190A>T (p.Lys64Ter)	Pathogenic	GRCh37
+CD3D	2717911	single nucleotide variant	NM_000732.6(CD3D):c.384T>C (p.His128=)	Likely benign	GRCh37
+CD3E	2708519	single nucleotide variant	NM_000733.4(CD3E):c.70+10G>A	Likely benign	GRCh37
+CD3E	2708832	single nucleotide variant	NM_000733.4(CD3E):c.520+1G>A	Likely pathogenic	GRCh37
+CD3E	2707619	single nucleotide variant	NM_000733.4(CD3E):c.353-4A>G	Likely benign	GRCh37
+CD3D	2716434	single nucleotide variant	NM_000732.6(CD3D):c.451-12C>T	Likely benign	GRCh37
+CD3E	2732572	single nucleotide variant	NM_000733.4(CD3E):c.258A>G (p.Glu86=)	Likely benign	GRCh37
+CD3E	2725198	single nucleotide variant	NM_000733.4(CD3E):c.585G>A (p.Gln195=)	Likely benign	GRCh37
+CD3E	2730318	single nucleotide variant	NM_000733.4(CD3E):c.50-17T>C	Likely benign	GRCh37
+CD247	2730319	single nucleotide variant	NM_198053.3(CD247):c.24C>T (p.Thr8=)	Likely benign	GRCh37
+CD3D	2733308	single nucleotide variant	NM_000732.6(CD3D):c.274+20T>G	Likely benign	GRCh37
+CD3D	2736334	single nucleotide variant	NM_000732.6(CD3D):c.396G>A (p.Arg132=)	Likely benign	GRCh37
+CD3E	2738174	single nucleotide variant	NM_000733.4(CD3E):c.342G>C (p.Leu114=)	Likely benign	GRCh37
+CD3D	2739601	Duplication	NM_000732.6(CD3D):c.18dup (p.Leu7fs)	Pathogenic/Likely pathogenic	GRCh37
+CD3D	2741424	single nucleotide variant	NM_000732.6(CD3D):c.55+8T>G	Likely benign	GRCh37
+CD3E	2746790	single nucleotide variant	NM_000733.4(CD3E):c.490C>A (p.Arg164=)	Likely benign	GRCh37
+CD3E	2735762	single nucleotide variant	NM_000733.4(CD3E):c.49+1G>C	Pathogenic	GRCh37
+CD3E	2735763	Deletion	NM_000733.4(CD3E):c.428del (p.Gly143fs)	Pathogenic	GRCh37
+CD3E	2741018	single nucleotide variant	NM_000733.4(CD3E):c.586C>A (p.Arg196=)	Likely benign	GRCh37
+CD3D	2740560	single nucleotide variant	NM_000732.6(CD3D):c.399G>C (p.Leu133=)	Likely benign	GRCh37
+CD3E	2740600	single nucleotide variant	NM_000733.4(CD3E):c.498G>C (p.Ala166=)	Likely benign	GRCh37
+CD3E	2742449	single nucleotide variant	NM_000733.4(CD3E):c.86-8A>G	Likely benign	GRCh37
+CD3D	2745999	Deletion	NM_000732.6(CD3D):c.55+20del	Likely benign	GRCh37
+CD3D	2743634	single nucleotide variant	NM_000732.6(CD3D):c.274+18C>A	Likely benign	GRCh37
+CD3D	2753154	single nucleotide variant	NM_000732.6(CD3D):c.162C>T (p.Asp54=)	Likely benign	GRCh37
+CD3E	2756645	single nucleotide variant	NM_000733.4(CD3E):c.49+8G>A	Likely benign	GRCh37
+CD3E	2761719	single nucleotide variant	NM_000733.4(CD3E):c.147C>T (p.Cys49=)	Likely benign	GRCh37
+CD3D	2746145	single nucleotide variant	NM_000732.6(CD3D):c.430A>C (p.Arg144=)	Likely benign	GRCh37
+CD3E	2746183	single nucleotide variant	NM_000733.4(CD3E):c.468G>A (p.Lys156=)	Likely benign	GRCh37
+CD3E	2752961	single nucleotide variant	NM_000733.4(CD3E):c.71-10T>C	Likely benign	GRCh37
+CD3D	2754021	single nucleotide variant	NM_000732.6(CD3D):c.237C>G (p.Tyr79Ter)	Pathogenic	GRCh37
+CD3E	2751785	single nucleotide variant	NM_000733.4(CD3E):c.568-16T>G	Benign	GRCh37
+CD3E	2753427	single nucleotide variant	NM_000733.4(CD3E):c.353-15C>T	Likely benign	GRCh37
+CD247	2757304	single nucleotide variant	NM_198053.3(CD247):c.59-6G>T	Likely benign	GRCh37
+CD3E	2758738	single nucleotide variant	NM_000733.4(CD3E):c.104-18T>C	Likely benign	GRCh37
+CD3E	2767567	Duplication	NM_000733.4(CD3E):c.568-3dup	Benign	GRCh37
+CD3D	2772015	single nucleotide variant	NM_000732.6(CD3D):c.346C>T (p.Leu116=)	Likely benign	GRCh37
+CD3E	2772253	single nucleotide variant	NM_000733.4(CD3E):c.86-15T>C	Likely benign	GRCh37
+CD3D	2772341	Duplication	NM_000732.6(CD3D):c.40_41dup (p.Leu15fs)	Pathogenic	GRCh37
+CD3D	2759883	single nucleotide variant	NM_000732.6(CD3D):c.274+2T>C	Likely pathogenic	GRCh37
+CD3D	2765131	single nucleotide variant	NM_000732.6(CD3D):c.407-18T>C	Likely benign	GRCh37
+CD3D	2766936	Deletion	NM_000732.6(CD3D):c.15del (p.Leu7fs)	Pathogenic	GRCh37
+CD3D	2767048	single nucleotide variant	NM_000732.6(CD3D):c.451-18T>C	Likely benign	GRCh37
+CD3D	2771923	single nucleotide variant	NM_000732.6(CD3D):c.27C>T (p.Gly9=)	Likely benign	GRCh37
+CD3E	2764809	single nucleotide variant	NM_000733.4(CD3E):c.568-9C>T	Likely benign	GRCh37
+CD3D	2769563	single nucleotide variant	NM_000732.6(CD3D):c.51G>A (p.Ser17=)	Likely benign	GRCh37
+CD3E	2772675	single nucleotide variant	NM_000733.4(CD3E):c.103+14T>A	Likely benign	GRCh37
+CD3E	2786487	single nucleotide variant	NM_000733.4(CD3E):c.49+1G>A	Pathogenic	GRCh37
+CD3E	2788273	single nucleotide variant	NM_000733.4(CD3E):c.353-15C>A	Likely benign	GRCh37
+CD3E	2787892	single nucleotide variant	NM_000733.4(CD3E):c.436C>T (p.Leu146=)	Likely benign	GRCh37
+CD3D	2777074	single nucleotide variant	NM_000732.6(CD3D):c.451-7C>G	Likely benign	GRCh37
+CD3D	2778650	single nucleotide variant	NM_000732.6(CD3D):c.56-15T>C	Likely benign	GRCh37
+CD247	2783835	single nucleotide variant	NM_198053.3(CD247):c.390C>T (p.Gly130=)	Uncertain significance	GRCh37
+CD3E	2779915	single nucleotide variant	NM_000733.4(CD3E):c.521-4G>T	Likely benign	GRCh37
+CD3E	2791634	Deletion	NM_000733.4(CD3E):c.353-5del	Benign	GRCh37
+CD3D	2802159	single nucleotide variant	NM_000732.6(CD3D):c.275-9C>T	Likely benign	GRCh37
+CD3D	2792778	single nucleotide variant	NM_000732.6(CD3D):c.274+15A>G	Likely benign	GRCh37
+CD3E	2792883	single nucleotide variant	NM_000733.4(CD3E):c.70+15C>T	Likely benign	GRCh37
+CD3E	2795747	single nucleotide variant	NM_000733.4(CD3E):c.475G>T (p.Ala159Ser)	Uncertain significance	GRCh37
+CD3D	2810710	single nucleotide variant	NM_000732.6(CD3D):c.406+1G>T	Likely pathogenic	GRCh37
+CD3D	2815726	single nucleotide variant	NM_000732.6(CD3D):c.30G>A (p.Leu10=)	Likely benign	GRCh37
+CD3E	2804949	single nucleotide variant	NM_000733.4(CD3E):c.567+7T>C	Likely benign	GRCh37
+CD3E	2806266	single nucleotide variant	NM_000733.4(CD3E):c.324G>T (p.Ala108=)	Likely benign	GRCh37
+CD3D	2811315	single nucleotide variant	NM_000732.6(CD3D):c.55+20G>A	Likely benign	GRCh37
+CD3E	2813201	single nucleotide variant	NM_000733.4(CD3E):c.104-12C>A	Likely benign	GRCh37
+CD3D	2804258	single nucleotide variant	NM_000732.6(CD3D):c.275-9C>G	Likely benign	GRCh37
+CD3E	2814303	single nucleotide variant	NM_000733.4(CD3E):c.50-4C>T	Likely benign	GRCh37
+CD3E	2817581	single nucleotide variant	NM_000733.4(CD3E):c.504T>G (p.Ala168=)	Likely benign	GRCh37
+CD3E	2819194	single nucleotide variant	NM_000733.4(CD3E):c.567+8G>T	Likely benign	GRCh37
+CD3D	2821002	single nucleotide variant	NM_000732.6(CD3D):c.84A>G (p.Glu28=)	Likely benign	GRCh37
+CD3D	2822544	single nucleotide variant	NM_000732.6(CD3D):c.138A>C (p.Gly46=)	Likely benign	GRCh37
+CD3D	2822781	single nucleotide variant	NM_000732.6(CD3D):c.486C>T (p.His162=)	Likely benign	GRCh37
+CD3D	2829609	single nucleotide variant	NM_000732.6(CD3D):c.407-10G>A	Likely benign	GRCh37
+CD3E	2822144	single nucleotide variant	NM_000733.4(CD3E):c.353-9C>T	Likely benign	GRCh37
+CD3E	2825452	single nucleotide variant	NM_000733.4(CD3E):c.520+19G>C	Likely benign	GRCh37
+CD3E	2827117	single nucleotide variant	NM_000733.4(CD3E):c.42C>T (p.Leu14=)	Likely benign	GRCh37
+CD3E	2827500	single nucleotide variant	NM_000733.4(CD3E):c.568-6C>G	Likely benign	GRCh37
+CD3G	2825288	single nucleotide variant	NM_000073.3(CD3G):c.80-10C>T	Likely benign	GRCh37
+CD3E	2826886	single nucleotide variant	NM_000733.4(CD3E):c.353-12C>T	Likely benign	GRCh37
+CD3D	2824653	single nucleotide variant	NM_000732.6(CD3D):c.303A>G (p.Pro101=)	Likely benign	GRCh37
+CD3D	2836217	single nucleotide variant	NM_000732.6(CD3D):c.465A>C (p.Arg155=)	Likely benign	GRCh37
+CD247	2837523	single nucleotide variant	NM_198053.3(CD247):c.337-4G>T	Likely benign	GRCh37
+CD3D	2839166	single nucleotide variant	NM_000732.6(CD3D):c.300T>C (p.Asp100=)	Likely benign	GRCh37
+CD3G	2833798	single nucleotide variant	NM_000073.3(CD3G):c.109C>T (p.Gln37Ter)	Pathogenic	GRCh37
+CD3E	2840462	single nucleotide variant	NM_000733.4(CD3E):c.520+20T>C	Likely benign	GRCh37
+CD3D	2831423	single nucleotide variant	NM_000732.6(CD3D):c.450+18G>A	Likely benign	GRCh37
+CD3D	2838513	single nucleotide variant	NM_000732.6(CD3D):c.406+12A>G	Likely benign	GRCh37
+CD247	2840093	single nucleotide variant	NM_198053.3(CD247):c.309G>A (p.Arg103=)	Likely benign	GRCh37
+CD3E	2849705	Microsatellite	NM_000733.4(CD3E):c.568-17_568-14del	Likely benign	GRCh37
+CD3E	2856311	single nucleotide variant	NM_000733.4(CD3E):c.288T>C (p.Tyr96=)	Likely benign	GRCh37
+CD3D	2845934	single nucleotide variant	NM_000732.6(CD3D):c.222T>C (p.Asn74=)	Likely benign	GRCh37
+CD3D	2843821	single nucleotide variant	NM_000732.6(CD3D):c.407-13C>G	Likely benign	GRCh37
+CD247	2845215	single nucleotide variant	NM_198053.3(CD247):c.348A>G (p.Lys116=)	Likely benign	GRCh37
+CD3E	2845278	single nucleotide variant	NM_000733.4(CD3E):c.282T>G (p.Gly94=)	Likely benign	GRCh37
+CD3G	2848491	single nucleotide variant	NM_000073.3(CD3G):c.174T>C (p.Asp58=)	Likely benign	GRCh37
+CD3E	2848574	single nucleotide variant	NM_000733.4(CD3E):c.568-14T>C	Likely benign	GRCh37
+CD3D	2859520	single nucleotide variant	NM_000732.6(CD3D):c.407-10G>T	Likely benign	GRCh37
+CD3E	2861545	single nucleotide variant	NM_000733.4(CD3E):c.429C>A (p.Gly143=)	Likely benign	GRCh37
+CD3E	2870121	single nucleotide variant	NM_000733.4(CD3E):c.353-6C>A	Likely benign	GRCh37
+CD3E	2864291	single nucleotide variant	NM_000733.4(CD3E):c.472A>T (p.Lys158Ter)	Pathogenic	GRCh37
+CD3D	2869561	single nucleotide variant	NM_000732.6(CD3D):c.271C>T (p.Arg91Ter)	Pathogenic	GRCh37
+CD3D	2860774	single nucleotide variant	NM_000732.6(CD3D):c.48C>T (p.Leu16=)	Likely benign	GRCh37
+CD3E	2862295	Deletion	NM_000733.4(CD3E):c.50-10del	Likely benign	GRCh37
+CD3D	2865305	single nucleotide variant	NM_000732.6(CD3D):c.108T>C (p.Asn36=)	Likely benign	GRCh37
+CD3D	2871336	single nucleotide variant	NM_000732.6(CD3D):c.406+7G>A	Likely benign	GRCh37
+CD3E	2872888	Duplication	NM_000733.4(CD3E):c.85+16_85+24dup	Likely benign	GRCh37
+CD3D	2881716	single nucleotide variant	NM_000732.6(CD3D):c.159A>T (p.Ser53=)	Likely benign	GRCh37
+CD3E	2874211	single nucleotide variant	NM_000733.4(CD3E):c.520+17C>T	Likely benign	GRCh37
+CD3E	2877731	single nucleotide variant	NM_000733.4(CD3E):c.103+8T>C	Likely benign	GRCh37
+CD3E	2875694	single nucleotide variant	NM_000733.4(CD3E):c.189T>C (p.Asp63=)	Likely benign	GRCh37
+CD247	2892432	single nucleotide variant	NM_198053.3(CD247):c.6G>A (p.Lys2=)	Likely benign	GRCh37
+CD3D	2893415	single nucleotide variant	NM_000732.6(CD3D):c.477G>A (p.Gln159=)	Likely benign	GRCh37
+CD247	2884483	single nucleotide variant	NM_198053.3(CD247):c.162+7A>G	Likely benign	GRCh37
+CD3E	2899332	single nucleotide variant	NM_000733.4(CD3E):c.15T>C (p.Thr5=)	Likely benign	GRCh37
+CD3E	2902865	single nucleotide variant	NM_000733.4(CD3E):c.517A>C (p.Arg173=)	Likely benign	GRCh37
+CD3E	2905509	single nucleotide variant	NM_000733.4(CD3E):c.70+11C>T	Likely benign	GRCh37
+CD3E	2901635	single nucleotide variant	NM_000733.4(CD3E):c.201C>T (p.Gly67=)	Likely benign	GRCh37
+CD3D	2903627	single nucleotide variant	NM_000732.6(CD3D):c.275-13C>T	Likely benign	GRCh37
+CD3E	2908914	single nucleotide variant	NM_000733.4(CD3E):c.104-6C>T	Likely benign	GRCh37
+CD3D	2909914	single nucleotide variant	NM_000732.6(CD3D):c.407-7C>T	Likely benign	GRCh37
+CD247	2902914	single nucleotide variant	NM_198053.3(CD247):c.15G>T (p.Ala5=)	Likely benign	GRCh37
+CD3D	2912701	single nucleotide variant	NM_000732.6(CD3D):c.444C>G (p.Val148=)	Likely benign	GRCh37
+CD3E	2917480	single nucleotide variant	NM_000733.4(CD3E):c.49+14A>G	Likely benign	GRCh37
+CD3D	2909574	single nucleotide variant	NM_000732.6(CD3D):c.274+16A>G	Likely benign	GRCh37
+CD3E	2909719	single nucleotide variant	NM_000733.4(CD3E):c.435G>A (p.Leu145=)	Likely benign	GRCh37
+CD3E	2914630	single nucleotide variant	NM_000733.4(CD3E):c.567+18T>A	Likely benign	GRCh37
+CD3E	2962946	Duplication	NM_000733.4(CD3E):c.86-10dup	Benign	GRCh37
+CD3D	2966146	single nucleotide variant	NM_000732.6(CD3D):c.381A>C (p.Gly127=)	Likely benign	GRCh37
+CD3E	2967725	single nucleotide variant	NM_000733.4(CD3E):c.417C>T (p.Cys139=)	Likely benign	GRCh37
+CD3D	2967760	single nucleotide variant	NM_000732.6(CD3D):c.406+14C>A	Likely benign	GRCh37
+CD3D	2960765	single nucleotide variant	NM_000732.6(CD3D):c.327C>T (p.Val109=)	Likely benign	GRCh37
+CD3D	2962597	single nucleotide variant	NM_000732.6(CD3D):c.480C>T (p.Tyr160=)	Likely benign	GRCh37
+CD3D	2960196	single nucleotide variant	NM_000732.6(CD3D):c.351C>T (p.Leu117=)	Likely benign	GRCh37
+CD3E	2963757	single nucleotide variant	NM_000733.4(CD3E):c.285T>C (p.Tyr95=)	Likely benign	GRCh37
+CD3E	2973170	single nucleotide variant	NM_000733.4(CD3E):c.210G>A (p.Glu70=)	Likely benign	GRCh37
+CD3E	2978439	single nucleotide variant	NM_000733.4(CD3E):c.353-6C>G	Likely benign	GRCh37
+CD3E	2980179	Microsatellite	NM_000733.4(CD3E):c.70+11CTTT[3]	Likely benign	GRCh37
+CD3E	2976594	single nucleotide variant	NM_000733.4(CD3E):c.521-9C>T	Likely benign	GRCh37
+CD3E	2974433	single nucleotide variant	NM_000733.4(CD3E):c.360G>A (p.Glu120=)	Likely benign	GRCh37
+CD3E	2979335	single nucleotide variant	NM_000733.4(CD3E):c.85+20A>C	Likely benign	GRCh37
+CD3D	2971957	single nucleotide variant	NM_000732.6(CD3D):c.404G>A (p.Gly135Glu)	Uncertain significance	GRCh37
+CD247	2973985	single nucleotide variant	NM_198053.3(CD247):c.163-13T>C	Likely benign	GRCh37
+CD3E	2983402	single nucleotide variant	NM_000733.4(CD3E):c.15T>G (p.Thr5=)	Likely benign	GRCh37
+CD3E	2991683	single nucleotide variant	NM_000733.4(CD3E):c.592C>T (p.Leu198=)	Likely benign	GRCh37
+CD3D	2982303	single nucleotide variant	NM_000732.6(CD3D):c.51G>C (p.Ser17=)	Likely benign	GRCh37
+CD3D	3000531	single nucleotide variant	NM_000732.6(CD3D):c.225G>A (p.Gly75=)	Likely benign	GRCh37
+CD247	3009080	single nucleotide variant	NM_198053.3(CD247):c.58+20G>C	Likely benign	GRCh37
+CD3E	3009131	single nucleotide variant	NM_000733.4(CD3E):c.520+10T>C	Likely benign	GRCh37
+CD3E	2999914	single nucleotide variant	NM_000733.4(CD3E):c.268T>C (p.Leu90=)	Likely benign	GRCh37
+CD3E	3001819	single nucleotide variant	NM_000733.4(CD3E):c.521-13C>T	Likely benign	GRCh37
+CD3D	3003540	single nucleotide variant	NM_000732.6(CD3D):c.55+16G>A	Likely benign	GRCh37
+CD3E	3006536	single nucleotide variant	NM_000733.4(CD3E):c.521-5C>T	Likely benign	GRCh37
+CD3E	2995886	single nucleotide variant	NM_000733.4(CD3E):c.521-9C>G	Likely benign	GRCh37
+CD247	3001144	single nucleotide variant	NM_198053.3(CD247):c.337-11C>A	Likely benign	GRCh37
+CD3E	3002893	single nucleotide variant	NM_000733.4(CD3E):c.30G>T (p.Leu10=)	Likely benign	GRCh37
+CD3E	3004598	Microsatellite	NM_000733.4(CD3E):c.353-11_353-7del	Likely benign	GRCh37
+CD247	3010713	single nucleotide variant	NM_198053.3(CD247):c.447C>T (p.Thr149=)	Likely benign	GRCh37
+CD247	3017378	single nucleotide variant	NM_198053.3(CD247):c.162+15G>T	Likely benign	GRCh37
+CD247	3015133	Microsatellite	NM_198053.3(CD247):c.394-6_394-4del	Likely benign	GRCh37
+CD3E	3009432	single nucleotide variant	NM_000733.4(CD3E):c.39C>T (p.Cys13=)	Likely benign	GRCh37
+CD3E	3011383	single nucleotide variant	NM_000733.4(CD3E):c.171A>C (p.Ile57=)	Likely benign	GRCh37
+CD3E	3064927	single nucleotide variant	NM_000733.4(CD3E):c.521-1G>A	Uncertain significance	GRCh37
+CD3D	3068902	Deletion	NM_000732.6(CD3D):c.453_454del (p.Leu152fs)	Uncertain significance	GRCh37
+CD3D	3140578	single nucleotide variant	NM_000732.6(CD3D):c.14C>T (p.Thr5Met)	Likely benign	GRCh37
+CD3D	3140579	single nucleotide variant	NM_000732.6(CD3D):c.167C>G (p.Thr56Arg)	Uncertain significance	GRCh37
+CD3D	3140582	single nucleotide variant	NM_000732.6(CD3D):c.248A>G (p.Glu83Gly)	Uncertain significance	GRCh37
+CD3D	3140583	single nucleotide variant	NM_000732.6(CD3D):c.461A>G (p.Asp154Gly)	Uncertain significance	GRCh37
+CD3G	3140585	single nucleotide variant	NM_000073.3(CD3G):c.409G>T (p.Ala137Ser)	Uncertain significance	GRCh37
+CD3E	3244672	Deletion	NC_000011.9:g.(?_118175668)_(118178043_?)del	Pathogenic	GRCh37
+CD3E	3244674	Duplication	NC_000011.9:g.(?_118175668)_(118186257_?)dup	Uncertain significance	GRCh37
+CD3E	3251734	Duplication	NM_000733.4(CD3E):c.*99_*102dup	Uncertain significance	GRCh37
+CD247	3264783	single nucleotide variant	NM_198053.3(CD247):c.474G>A (p.Met158Ile)	Uncertain significance	GRCh37
+CD247	3336382	single nucleotide variant	NM_198053.3(CD247):c.301C>A (p.Gln101Lys)	Uncertain significance	GRCh37
+CD247	3339434	single nucleotide variant	NM_198053.3(CD247):c.429+5G>A	Uncertain significance	GRCh37
+CD3E	3340358	Deletion	NM_000733.4(CD3E):c.173del (p.Leu58fs)	Pathogenic	GRCh37
+CD3E	3355378	single nucleotide variant	NM_000733.4(CD3E):c.577A>G (p.Lys193Glu)	Uncertain significance	GRCh37
+CD3E	3375017	single nucleotide variant	NM_000733.4(CD3E):c.550C>T (p.Pro184Ser)	Uncertain significance	GRCh37
+CD247	3487974	single nucleotide variant	NM_198053.3(CD247):c.410G>A (p.Gly137Glu)	Uncertain significance	GRCh37
+CD3E	3488086	single nucleotide variant	NM_000733.4(CD3E):c.547G>T (p.Val183Phe)	Uncertain significance	GRCh37
+CD3E	3488087	single nucleotide variant	NM_000733.4(CD3E):c.185A>T (p.Asn62Ile)	Uncertain significance	GRCh37
+CD3G	3488088	single nucleotide variant	NM_000073.3(CD3G):c.160A>G (p.Thr54Ala)	Uncertain significance	GRCh37
+CD3D	3599120	single nucleotide variant	NM_000732.6(CD3D):c.450+1G>A	Likely pathogenic	GRCh37
+CD3G	3599122	single nucleotide variant	NM_000073.3(CD3G):c.55+1G>T	Likely pathogenic	GRCh37
+CD3G	3599123	single nucleotide variant	NM_000073.3(CD3G):c.56-1G>A	Likely pathogenic	GRCh37
+CD3G	3605020	single nucleotide variant	NM_000073.3(CD3G):c.450G>A (p.Lys150=)	Likely benign	GRCh37
+CD3D	3613340	Duplication	NM_000732.6(CD3D):c.56-10dup	Benign	GRCh37
+CD3G	3612883	single nucleotide variant	NM_000073.3(CD3G):c.307+8A>G	Likely benign	GRCh37
+CD3E	3610943	single nucleotide variant	NM_000733.4(CD3E):c.104-19T>C	Likely benign	GRCh37
+CD3G	3623325	single nucleotide variant	NM_000073.3(CD3G):c.220C>G (p.Leu74Val)	Uncertain significance	GRCh37
+CD3D	3642774	single nucleotide variant	NM_000732.6(CD3D):c.451-14T>G	Likely benign	GRCh37
+CD3E	3635757	single nucleotide variant	NM_000733.4(CD3E):c.86-1G>A	Likely pathogenic	GRCh37
+CD3E	3637438	single nucleotide variant	NM_000733.4(CD3E):c.6G>A (p.Gln2=)	Likely benign	GRCh37
+CD3E	3639429	single nucleotide variant	NM_000733.4(CD3E):c.159T>A (p.Pro53=)	Likely benign	GRCh37
+CD3D	3640767	single nucleotide variant	NM_000732.6(CD3D):c.180G>A (p.Leu60=)	Likely benign	GRCh37
+CD3D	3633445	single nucleotide variant	NM_000732.6(CD3D):c.55+15G>A	Likely benign	GRCh37
+CD3E	3643234	single nucleotide variant	NM_000733.4(CD3E):c.103+14T>C	Likely benign	GRCh37
+CD3E	3647560	single nucleotide variant	NM_000733.4(CD3E):c.310A>T (p.Lys104Ter)	Pathogenic	GRCh37
+CD3G	3652400	single nucleotide variant	NM_000073.3(CD3G):c.2T>A (p.Met1Lys)	Likely pathogenic	GRCh37
+CD247	3652525	Deletion	NM_198053.3(CD247):c.220-14_220-12del	Likely benign	GRCh37
+CD3D	3654958	single nucleotide variant	NM_000732.6(CD3D):c.138A>G (p.Gly46=)	Likely benign	GRCh37
+CD3E	3656958	single nucleotide variant	NM_000733.4(CD3E):c.105A>G (p.Pro35=)	Likely benign	GRCh37
+CD247	3657785	single nucleotide variant	NM_198053.3(CD247):c.394-8A>T	Likely benign	GRCh37
+CD3E	3661687	single nucleotide variant	NM_000733.4(CD3E):c.71-13G>C	Likely benign	GRCh37
+CD3E	3674909	single nucleotide variant	NM_000733.4(CD3E):c.85+11T>G	Likely benign	GRCh37
+CD3D	3674913	single nucleotide variant	NM_000732.6(CD3D):c.345T>C (p.Thr115=)	Likely benign	GRCh37
+CD3E	3687898	single nucleotide variant	NM_000733.4(CD3E):c.353-8C>A	Likely benign	GRCh37
+CD3E	3675955	single nucleotide variant	NM_000733.4(CD3E):c.352+20C>G	Likely benign	GRCh37
+CD247	3679413	single nucleotide variant	NM_198053.3(CD247):c.300+7G>A	Likely benign	GRCh37
+CD3E	3683078	single nucleotide variant	NM_000733.4(CD3E):c.49+12G>T	Likely benign	GRCh37
+CD247	3690142	single nucleotide variant	NM_198053.3(CD247):c.411G>A (p.Gly137=)	Likely benign	GRCh37
+CD3G	3696742	single nucleotide variant	NM_000073.3(CD3G):c.80-6T>C	Likely benign	GRCh37
+CD3E	3691055	single nucleotide variant	NM_000733.4(CD3E):c.471C>A (p.Ala157=)	Likely benign	GRCh37
+CD3E	3696225	single nucleotide variant	NM_000733.4(CD3E):c.521-20T>G	Likely benign	GRCh37
+CD3D	3699321	single nucleotide variant	NM_000732.6(CD3D):c.178C>T (p.Leu60=)	Likely benign	GRCh37
+CD3E	3704733	single nucleotide variant	NM_000733.4(CD3E):c.521-18C>T	Likely benign	GRCh37
+CD3D	3708488	Indel	NM_000732.6(CD3D):c.56-17_56-16delinsGC	Uncertain significance	GRCh37
+CD3G	3704059	single nucleotide variant	NM_000073.3(CD3G):c.429C>G (p.Arg143=)	Likely benign	GRCh37
+CD247	3716617	single nucleotide variant	NM_198053.3(CD247):c.459C>T (p.Tyr153=)	Likely benign	GRCh37
+CD3G	3725233	single nucleotide variant	NM_000073.3(CD3G):c.439+8A>C	Likely benign	GRCh37
+CD3G	3728645	single nucleotide variant	NM_000073.3(CD3G):c.483+7G>T	Likely benign	GRCh37
+CD3E	3717696	single nucleotide variant	NM_000733.4(CD3E):c.334C>A (p.Leu112Ile)	Uncertain significance	GRCh37
+CD3E	3727918	single nucleotide variant	NM_000733.4(CD3E):c.104-8C>T	Likely benign	GRCh37
+CD3E	3722195	single nucleotide variant	NM_000733.4(CD3E):c.486G>C (p.Val162=)	Likely benign	GRCh37
+CD3G	3729882	single nucleotide variant	NM_000073.3(CD3G):c.484-17T>G	Likely benign	GRCh37
+CD3D	3829565	single nucleotide variant	NM_000732.6(CD3D):c.203G>A (p.Arg68Gln)	Uncertain significance	GRCh37
+CD3E	3829566	single nucleotide variant	NM_000733.4(CD3E):c.563A>G (p.Tyr188Cys)	Uncertain significance	GRCh37
+CD3G	3829568	single nucleotide variant	NM_000073.3(CD3G):c.455C>T (p.Thr152Ile)	Uncertain significance	GRCh37
+CD3D	3998251	single nucleotide variant	NM_000732.6(CD3D):c.221A>G (p.Asn74Ser)	Uncertain significance	GRCh37
+CD3E	3998252	single nucleotide variant	NM_000733.4(CD3E):c.235G>A (p.Glu79Lys)	Uncertain significance	GRCh37
+CD247	4222737	single nucleotide variant	NM_198053.3(CD247):c.479C>T (p.Ala160Val)	Uncertain significance	GRCh37
+CD3D	4222904	single nucleotide variant	NM_000732.6(CD3D):c.466G>C (p.Asp156His)	Uncertain significance	GRCh37
+CD3E	4222905	single nucleotide variant	NM_000733.4(CD3E):c.404T>C (p.Ile135Thr)	Uncertain significance	GRCh37
+CD3E	4222908	single nucleotide variant	NM_000733.4(CD3E):c.121T>C (p.Ser41Pro)	Uncertain significance	GRCh37
+CD3G	4222909	single nucleotide variant	NM_000073.3(CD3G):c.322A>T (p.Ile108Phe)	Uncertain significance	GRCh37
+CD247	4318807	single nucleotide variant	NM_198053.3(CD247):c.337-251G>T	-	GRCh37
+CD247	4318809	single nucleotide variant	NM_198053.3(CD247):c.336+155A>T	-	GRCh37
+CD247	4318812	single nucleotide variant	NM_198053.3(CD247):c.58+278C>T	-	GRCh37
+CD3E	4368076	single nucleotide variant	NM_000733.3(CD3E):c.-119C>A	-	GRCh37
+CD3E	4368077	single nucleotide variant	NM_000733.4(CD3E):c.54C>A (p.Gly18=)	-	GRCh37
+CD3E	4368078	single nucleotide variant	NM_000733.4(CD3E):c.124G>A (p.Gly42Arg)	-	GRCh37
+CD3E	4368079	single nucleotide variant	NM_000733.4(CD3E):c.302G>C (p.Arg101Thr)	-	GRCh37
+CD3E	4368080	single nucleotide variant	NM_000733.4(CD3E):c.497C>T (p.Ala166Val)	-	GRCh37
+CD3E	4368081	single nucleotide variant	NM_000733.4(CD3E):c.520+67G>A	-	GRCh37
+CD3E	4368083	single nucleotide variant	NM_000733.4(CD3E):c.567+52G>T	-	GRCh37
+CD3D	4368084	single nucleotide variant	NM_000732.6(CD3D):c.450+5G>A	-	GRCh37
+CD3D	4368085	single nucleotide variant	NM_000732.6(CD3D):c.450+3G>T	-	GRCh37
+CD3D	4368086	single nucleotide variant	NM_000732.6(CD3D):c.444C>A (p.Val148=)	-	GRCh37
+CD3D	4368087	single nucleotide variant	NM_000732.6(CD3D):c.406+34G>A	-	GRCh37
+CD3D	4368088	single nucleotide variant	NM_000732.6(CD3D):c.406+32T>G	-	GRCh37
+CD3D	4368089	single nucleotide variant	NM_000732.6(CD3D):c.361G>T (p.Gly121Ter)	-	GRCh37
+CD3G	4368090	single nucleotide variant	NM_000073.3(CD3G):c.79+2T>A	-	GRCh37
+CD3G	4368091	single nucleotide variant	NM_000073.3(CD3G):c.79+2T>C	-	GRCh37
+CD3G	4368092	single nucleotide variant	NM_000073.3(CD3G):c.80-218G>T	-	GRCh37
+CD3G	4368093	single nucleotide variant	NM_000073.3(CD3G):c.*451G>T	-	GRCh37
+CD3G	4368094	single nucleotide variant	NM_000073.3(CD3G):c.*525G>T	-	GRCh37
+CD3D	4607946	single nucleotide variant	NM_000732.6(CD3D):c.222T>A (p.Asn74Lys)	Uncertain significance	GRCh37
+CD3D	4607955	single nucleotide variant	NM_000732.6(CD3D):c.227C>T (p.Thr76Ile)	Uncertain significance	GRCh37
+CD247	4650542	single nucleotide variant	NM_198053.3(CD247):c.329T>A (p.Leu110Gln)	Uncertain significance	GRCh37
+CD3E	4689608	single nucleotide variant	NM_000733.4(CD3E):c.567G>A (p.Glu189=)	Uncertain significance	GRCh37
+CD3E	4691417	single nucleotide variant	NM_000733.4(CD3E):c.568-7C>T	Likely benign	GRCh37
+CD3D	4696463	single nucleotide variant	NM_000732.6(CD3D):c.12C>T (p.Ser4=)	Likely benign	GRCh37
+CD3D	4697729	single nucleotide variant	NM_000732.6(CD3D):c.275-5C>A	Likely benign	GRCh37
+CD3D	4695852	single nucleotide variant	NM_000732.6(CD3D):c.266A>G (p.His89Arg)	Uncertain significance	GRCh37
+CD247	4691975	single nucleotide variant	NM_198053.3(CD247):c.58+19C>T	Likely benign	GRCh37
+CD247	4703499	single nucleotide variant	NM_198053.3(CD247):c.330G>A (p.Leu110=)	Likely benign	GRCh37
+CD247	4704537	single nucleotide variant	NM_198053.3(CD247):c.163-15C>T	Likely benign	GRCh37
+CD247	4708915	single nucleotide variant	NM_198053.3(CD247):c.225C>T (p.Leu75=)	Likely benign	GRCh37
+CD3D	4723307	single nucleotide variant	NM_000732.6(CD3D):c.407-19C>T	Likely benign	GRCh37
+CD247	4713588	single nucleotide variant	NM_198053.3(CD247):c.301-14G>C	Likely benign	GRCh37
+CD3G	4720195	single nucleotide variant	NM_000073.3(CD3G):c.45T>A (p.Ile15=)	Likely benign	GRCh37
+CD3E	4721598	Duplication	NM_000733.4(CD3E):c.416dup (p.Cys139fs)	Pathogenic	GRCh37
+CD247	4721831	single nucleotide variant	NM_198053.3(CD247):c.99C>T (p.Tyr33=)	Likely benign	GRCh37
+CD3G	4709890	single nucleotide variant	NM_000073.3(CD3G):c.80-1G>C	Pathogenic	GRCh37
+CD3G	4712950	single nucleotide variant	NM_000073.3(CD3G):c.2T>C (p.Met1Thr)	Likely pathogenic	GRCh37
+CD3E	4730190	single nucleotide variant	NM_000733.4(CD3E):c.71-7T>C	Likely benign	GRCh37
+CD3G	4735146	single nucleotide variant	NM_000073.3(CD3G):c.308-5T>C	Likely benign	GRCh37
+CD247	4735344	single nucleotide variant	NM_198053.3(CD247):c.301-14G>T	Likely benign	GRCh37
+CD3D	4729451	single nucleotide variant	NM_000732.6(CD3D):c.407-12T>C	Likely benign	GRCh37
+CD3E	4730755	single nucleotide variant	NM_000733.4(CD3E):c.278G>A (p.Ser93Asn)	Uncertain significance	GRCh37
+CD3G	4736059	Deletion	NM_000073.3(CD3G):c.483+14_483+18del	Likely benign	GRCh37
+CD3G	4725672	single nucleotide variant	NM_000073.3(CD3G):c.468T>C (p.Asn156=)	Likely benign	GRCh37
+CD3G	4743761	single nucleotide variant	NM_000073.3(CD3G):c.540G>A (p.Arg180=)	Likely benign	GRCh37
+CD247	4736537	single nucleotide variant	NM_198053.3(CD247):c.58+14G>T	Likely benign	GRCh37
+CD3E	4739608	single nucleotide variant	NM_000733.4(CD3E):c.558A>G (p.Pro186=)	Likely benign	GRCh37
+CD3G	4738867	single nucleotide variant	NM_000073.3(CD3G):c.79+1G>A	Likely pathogenic	GRCh37
+CD3G	4746233	single nucleotide variant	NM_000073.3(CD3G):c.308-19T>C	Likely benign	GRCh37
+CD3G	4753621	single nucleotide variant	NM_000073.3(CD3G):c.494A>G (p.Asp165Gly)	Uncertain significance	GRCh37
+CD247	4750883	single nucleotide variant	NM_198053.3(CD247):c.219+18T>C	Likely benign	GRCh37
+CD3G	4762663	single nucleotide variant	NM_000073.3(CD3G):c.21G>T (p.Leu7=)	Likely benign	GRCh37
+CD247	4772734	single nucleotide variant	NM_198053.3(CD247):c.336+16C>T	Likely benign	GRCh37
+CD3G	4772835	single nucleotide variant	NM_000073.3(CD3G):c.55+17G>T	Likely benign	GRCh37
+CD247	4763615	single nucleotide variant	NM_198053.3(CD247):c.267A>G (p.Arg89=)	Likely benign	GRCh37
+CD3E	4781182	single nucleotide variant	NM_000733.4(CD3E):c.345G>A (p.Arg115=)	Likely benign	GRCh37
+CD247	4781339	single nucleotide variant	NM_198053.3(CD247):c.220-11A>G	Likely benign	GRCh37
+CD3G	4805115	single nucleotide variant	NM_000073.3(CD3G):c.55+20C>T	Likely benign	GRCh37
+CD247	4805036	single nucleotide variant	NM_198053.3(CD247):c.430-16T>C	Likely benign	GRCh37
+CD3G	4806498	single nucleotide variant	NM_000073.3(CD3G):c.308-12T>C	Likely benign	GRCh37
+CD3G	4797269	single nucleotide variant	NM_000073.3(CD3G):c.42C>T (p.Ile14=)	Likely benign	GRCh37
+CD247	4799389	single nucleotide variant	NM_198053.3(CD247):c.432T>G (p.Gly144=)	Likely benign	GRCh37
+CD247	4805925	single nucleotide variant	NM_198053.3(CD247):c.219+17G>C	Likely benign	GRCh37
+CD247	4820995	single nucleotide variant	NM_198053.3(CD247):c.300+183A>C	Likely benign	GRCh37
+CD3E	4838961	single nucleotide variant	NM_000733.4(CD3E):c.367A>T (p.Met123Leu)	Uncertain significance	GRCh37
+CD3G	4845742	Deletion	NM_000073.3(CD3G):c.56-2del	Likely pathogenic	GRCh37
+CD3E	4847052	single nucleotide variant	NM_000733.4(CD3E):c.567+5C>T	Conflicting classifications of pathogenicity	GRCh37
+CD3E	4848022	Duplication	NM_000733.4(CD3E):c.50-17dup	Likely benign	GRCh37
+CD3E	4853024	Deletion	NC_000011.9:g.(118175492_118175608)_(118186889_?)del	Pathogenic	GRCh37
+CD3D	4853026	Deletion	NC_000011.9:g.(?_118209789)_(118213421_?)del	Pathogenic	GRCh37
+CD247	4881701	single nucleotide variant	NM_198053.3(CD247):c.121A>G (p.Ile41Val)	Uncertain significance	GRCh37
+CD3E	4914206	single nucleotide variant	NM_000733.4(CD3E):c.50-1G>C	Uncertain significance	GRCh37
+CD3E	4914208	single nucleotide variant	NM_000733.4(CD3E):c.208G>A (p.Glu70Lys)	Uncertain significance	GRCh37
+CD3E	4914209	single nucleotide variant	NM_000733.4(CD3E):c.330T>C (p.Phe110=)	Likely benign	GRCh37
+CD3E	4914210	Deletion	NM_000733.4(CD3E):c.521-26_521-20del	Likely benign	GRCh37
+CD3E	4914212	single nucleotide variant	NM_000733.4(CD3E):c.593T>G (p.Leu198Arg)	Uncertain significance	GRCh37
+CD3D	4914213	Deletion	NM_000732.6(CD3D):c.459_470del (p.Asp154_Asp157del)	Uncertain significance	GRCh37
+CD3G	4914216	single nucleotide variant	NM_000073.3(CD3G):c.-18C>T	Uncertain significance	GRCh37
+CD247	4920431	single nucleotide variant	NM_198053.3(CD247):c.484C>T (p.Pro162Ser)	Uncertain significance	GRCh37
+CD247	4920438	Duplication	NM_198053.3(CD247):c.399_405dup (p.Lys136fs)	Likely pathogenic	GRCh37
+CD247	4920455	single nucleotide variant	NM_198053.3(CD247):c.220-10T>C	Uncertain significance	GRCh37
+CD247	4920466	single nucleotide variant	NM_198053.3(CD247):c.125A>G (p.Tyr42Cys)	Uncertain significance	GRCh37
+CD247	4920469	single nucleotide variant	NM_198053.3(CD247):c.58+16C>T	Likely benign	GRCh37
+CD247	4920485	single nucleotide variant	NM_198053.3(CD247):c.-6G>C	Uncertain significance	GRCh37
+CD3G	5020698	single nucleotide variant	NM_000073.3(CD3G):c.202G>A (p.Asp68Asn)	Uncertain significance	GRCh37
